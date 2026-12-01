@@ -1947,6 +1947,38 @@ model-viewer-embed {
   border: 0;
 }
 
+/* The "visited" dot (components/visited-dots.js). It is out of the flow, so a
+   link is the same size with or without it. :where() keeps this rule's
+   specificity at zero, so any link that already sets its own position keeps it.
+   The dot sits in padding each link already has: the left padding in a menu
+   drop-down, the right padding on a map node or atlas card. Top-level menu
+   links get no dot (they have no spare padding and would always be marked). */
+:where(a[data-visited]) {
+  position: relative;
+}
+
+.visited-dot {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.nav-dropdown .visited-dot {
+  left: 0.2rem;
+}
+
+.wm-node .visited-dot,
+.vd-card .visited-dot {
+  top: 0.8rem;
+  right: 0.1rem;
+  margin-top: 0;
+}
+
 .diagram-callout {
   position: absolute;
   z-index: var(--z-dropdown);

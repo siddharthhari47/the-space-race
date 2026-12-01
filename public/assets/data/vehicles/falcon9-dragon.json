@@ -1,0 +1,96 @@
+{
+  "id": "falcon9-dragon",
+  "name": "Falcon 9 with Dragon",
+  "wing": "space",
+  "group": "Rockets",
+  "tagline": "A reusable two-stage rocket and the capsule it launches, with their numbers taken from SpaceX's own pages.",
+  "readouts": [
+    {
+      "label": "Falcon 9 height",
+      "value": "70",
+      "unit": "m",
+      "note": "229.6 ft.",
+      "source": "spacex-falcon9",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Falcon 9 mass",
+      "value": "549,054",
+      "unit": "kg",
+      "note": "SpaceX gives 1,207,920 lb on the same line, which converts to about 547,900 kg, so its own two figures differ by 0.2 percent.",
+      "source": "spacex-falcon9",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "To low Earth orbit",
+      "value": "22,800",
+      "unit": "kg",
+      "note": "50,265 lb.",
+      "source": "spacex-falcon9",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "First-stage engines",
+      "value": "9",
+      "unit": "Merlin",
+      "note": "Burning liquid oxygen and RP-1 kerosene.",
+      "source": "spacex-falcon9",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Dragon height",
+      "value": "8.1",
+      "unit": "m",
+      "note": "26.7 ft.",
+      "source": "spacex-dragon",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Dragon passengers",
+      "value": "up to 7",
+      "unit": "people",
+      "note": "SpaceX's wording is up to 7 passengers to and from Earth orbit.",
+      "source": "spacex-dragon",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Cargo returned",
+      "value": "3,000",
+      "unit": "kg",
+      "note": "6,614 lb. Dragon can launch up to 6,000 kg.",
+      "source": "spacex-dragon",
+      "retrieved": "2026-12-01"
+    }
+  ],
+  "map": {
+    "mode": "none",
+    "reason": "SpaceX's pages give sizes, masses and payloads but no orbit, so a map would show a path the pages do not give."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "room",
+      "href": "/space-lab/rockets.html",
+      "title": "Rockets"
+    },
+    {
+      "kind": "exhibit",
+      "href": "/timeline/rocket-development.html#falcon-2017",
+      "title": "Falcon 9 launches SES-10"
+    }
+  ],
+  "sources": [
+    {
+      "id": "spacex-falcon9",
+      "title": "Falcon 9",
+      "url": "https://www.spacex.com/vehicles/falcon-9",
+      "publisher": "SpaceX"
+    },
+    {
+      "id": "spacex-dragon",
+      "title": "Dragon",
+      "url": "https://www.spacex.com/vehicles/dragon",
+      "publisher": "SpaceX"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "space-shuttle",
+  "name": "Space Shuttle",
+  "wing": "space",
+  "group": "Rockets",
+  "tagline": "The winged orbiter that launched like a rocket and landed like an aeroplane, with its numbers taken from NASA's Shuttle page.",
+  "readouts": [
+    {
+      "label": "Length",
+      "value": "56",
+      "unit": "m",
+      "note": "184 ft for the whole Shuttle with its tank and boosters. The orbiter alone is 122 ft (37 m).",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Orbiter wingspan",
+      "value": "23.8",
+      "unit": "m",
+      "note": "78 ft.",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Mass at liftoff",
+      "value": "2.0 million",
+      "unit": "kg",
+      "note": "About. NASA gives 4.5 million pounds, and says it varied with the payload and the supplies on board.",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Orbit height",
+      "value": "185 to 621",
+      "unit": "km",
+      "note": "NASA's table gives 115 to 386 statute miles. A later paragraph on the same page gives the design range as 115 to 400 miles (about 643 km at the top).",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Speed",
+      "value": "about 27,900",
+      "unit": "km/h",
+      "note": "NASA gives 17,321 mph.",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    },
+    {
+      "label": "Flights",
+      "value": "135",
+      "unit": "flights",
+      "note": "The first orbital flight, STS-1, was in 1981. STS-135 in July 2011 was the last.",
+      "source": "nasa-shuttle",
+      "retrieved": "2026-12-01"
+    }
+  ],
+  "map": {
+    "mode": "none",
+    "reason": "NASA's page gives the height of the orbit but not its inclination or a ground path, so a track drawn on a map would need a number the source does not give."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "room",
+      "href": "/space-lab/rockets.html",
+      "title": "Rockets"
+    },
+    {
+      "kind": "exhibit",
+      "href": "/timeline/rocket-development.html#shuttle-1972",
+      "title": "Rocket & Space Shuttle development"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-shuttle",
+      "title": "The Space Shuttle",
+      "url": "https://www.nasa.gov/reference/the-space-shuttle/",
+      "publisher": "NASA"
+    }
+  ]
+}

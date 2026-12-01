@@ -59,8 +59,35 @@
     align-items: start;
   }
 
+  /* The stage used to keep a fixed 4:3 shape while the panel beside it grew
+     to 850-1050 px on the predict, level 1 and level 2 steps. The row took the
+     panel's height and the stage, pinned to the top, left a 190-390 px empty
+     band under the plot. So here the stage fills the row, and its own floor
+     (about the old 4:3 height at this width) is what keeps it from collapsing
+     on the short steps. The canvas measures itself, so it is redrawn at
+     whatever height the row ends up.
+
+     Two more things make that safe. contain: size stops the canvas's own
+     pixel height from counting as the stage's content: without it a stage
+     stretched to 1018 px stayed 1018 px on the shorter steps, because the
+     canvas had been sized to it. And the canvas is capped at the visible
+     height and sticks under the header, so on a tall row the plot is not
+     centred below the fold; it stays in view while the panel scrolls.
+     overflow: clip, not hidden, so the canvas can still stick. */
   .wl-stage {
     box-shadow: 1px 0 0 var(--rule);
+    align-self: stretch;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: clamp(22rem, 52vw, 44rem);
+    contain: size;
+    overflow: clip;
+  }
+
+  .wl-stage canvas {
+    position: sticky;
+    top: 4rem;
+    height: min(100%, calc(100vh - 5rem));
   }
 
   .wl-panel {

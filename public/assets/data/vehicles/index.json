@@ -28,6 +28,22 @@
       "href": "/vehicles/saturn-v.html"
     },
     {
+      "id": "space-shuttle",
+      "name": "Space Shuttle",
+      "wing": "space",
+      "group": "Rockets",
+      "tagline": "The winged orbiter that launched like a rocket and landed like an aeroplane, with its numbers taken from NASA's Shuttle page.",
+      "href": "/vehicles/space-shuttle.html"
+    },
+    {
+      "id": "falcon9-dragon",
+      "name": "Falcon 9 with Dragon",
+      "wing": "space",
+      "group": "Rockets",
+      "tagline": "A reusable two-stage rocket and the capsule it launches, with their numbers taken from SpaceX's own pages.",
+      "href": "/vehicles/falcon9-dragon.html"
+    },
+    {
       "id": "hubble",
       "name": "Hubble Space Telescope",
       "wing": "space",

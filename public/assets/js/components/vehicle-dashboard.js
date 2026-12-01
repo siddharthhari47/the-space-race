@@ -23,6 +23,7 @@
 // the check can run them under plain Node.
 
 import { renderGeoMap } from "./geo-map.js";
+import { markVisited } from "./visited-dots.js";
 
 const BASE = "/assets/data/vehicles/";
 
@@ -189,6 +190,7 @@ if (typeof customElements !== "undefined") {
       Promise.all([load(`${BASE}${id}.json`), load(`${BASE}index.json`)])
         .then(([vehicle, index]) => {
           this.innerHTML = renderDashboard(vehicle, index);
+          markVisited(this);
         })
         .catch((err) => {
           // A swallowed error is how a malformed JSON entry would hide, so it is
@@ -211,6 +213,7 @@ if (typeof customElements !== "undefined") {
       load(`${BASE}index.json`)
         .then((index) => {
           this.innerHTML = renderAtlas(index);
+          markVisited(this);
         })
         .catch((err) => console.warn("vehicle-atlas: could not load the vehicle list.", err))
         .finally(() => this.removeAttribute("aria-busy"));

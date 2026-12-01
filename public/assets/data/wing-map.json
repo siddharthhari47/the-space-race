@@ -15,7 +15,7 @@
         { "id": "try-it", "label": "Try it", "note": "Short experiments. Change one number and see what follows.", "span": 6 }
       ],
       "pages": [
-        { "num": "S·01", "title": "Rockets", "href": "/space-lab/rockets.html", "desc": "Build a launch vehicle from stages and engines, fly it, and see whether it makes orbit.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v", "space-shuttle", "falcon-9"] },
+        { "num": "S·01", "title": "Rockets", "href": "/space-lab/rockets.html", "desc": "Build a launch vehicle from stages and engines, fly it, and see whether it makes orbit.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v", "space-shuttle", "falcon9-dragon"] },
         { "num": "S·02", "title": "Satellites", "href": "/space-lab/satellites.html", "desc": "Altitude, inclination, and the ground track that falls out of them.", "group": "rooms", "kind": "room", "vehicles": ["hubble", "iss", "sputnik-vostok", "cubesat"] },
         { "num": "S·03", "title": "CubeSats", "href": "/space-lab/cubesats.html", "desc": "Ten centimetres on a side, with an exploded view, a builder and live simulators.", "group": "rooms", "kind": "room", "vehicles": ["cubesat"] },
         { "num": "S·04", "title": "Spacecraft", "href": "/space-lab/spacecraft.html", "desc": "Power, thermal, attitude control: what it takes to stay alive out there.", "group": "rooms", "kind": "room", "vehicles": [] },

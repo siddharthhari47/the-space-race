@@ -12,6 +12,8 @@
 // a pure function (renderWingMap) with no DOM in it, which is what lets
 // tools/wing-map-check.mjs run it under plain Node.
 
+import { markVisited } from "./visited-dots.js";
+
 const DATA_URL = "/assets/data/wing-map.json";
 
 function esc(text) {
@@ -111,6 +113,7 @@ if (typeof customElements !== "undefined") {
           const html = renderWingMap(data, wing);
           if (!html) throw new Error(`no wing called "${wing}"`);
           this.innerHTML = html;
+          markVisited(this);
         })
         .catch(() => {
           this.innerHTML = `<p class="wm-status">The map could not be loaded. The menu at the top of the page lists the same pages.</p>`;

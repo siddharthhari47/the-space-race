@@ -49,17 +49,14 @@ export const NAV_ITEMS = [
         ],
       },
       // Vehicle dashboards are not on the wing map (the map is the wing's own
-      // pages); the group is here so a vehicle is one click from the wing menu.
-      // "All vehicles" opens the atlas of both wings. It used to be a sixth
-      // top-level item as well, which put every dashboard in the menu twice.
+      // pages). The group holds only "All vehicles", the atlas of both wings:
+      // listing every dashboard here as well grew Space Lab's group to seven
+      // entries by Phase 11, and the atlas already lists them with a line each.
+      // "All vehicles" also used to be a sixth top-level item; that went in Phase 9.
       {
         label: "Vehicles",
         items: [
           { label: "All vehicles", href: "/vehicles/index.html" },
-          { label: "International Space Station", href: "/vehicles/iss.html" },
-          { label: "Saturn V", href: "/vehicles/saturn-v.html" },
-          { label: "Hubble Space Telescope", href: "/vehicles/hubble.html" },
-          { label: "James Webb Space Telescope", href: "/vehicles/jwst.html" },
         ],
       },
     ],
@@ -109,8 +106,6 @@ export const NAV_ITEMS = [
         label: "Vehicles",
         items: [
           { label: "All vehicles", href: "/vehicles/index.html" },
-          { label: "Boeing 777-300ER", href: "/vehicles/b777-300er.html" },
-          { label: "Cargo aircraft", href: "/vehicles/cargo-aircraft.html" },
         ],
       },
     ],

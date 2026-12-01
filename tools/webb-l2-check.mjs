@@ -331,6 +331,12 @@ const GM_E = GM_S / RATIO;
     ok("the page says the real Webb flies a halo orbit, not on the point", /halo/i.test(html + page));
   }
   ok("the module says Earth alone, no Moon, in its own header", /Earth is used alone/.test(src));
+  // The wide-screen band: the stage stretches to the panel, the canvas must not
+  // feed its own height back into it (contain: size) and sticks so a tall row
+  // does not leave the plot below the fold. Only the CSS text is checked here;
+  // how it looks at 881 to 1900 px still needs eyes.
+  const css = readFileSync(new URL("../public/assets/css/webb-l2.css", import.meta.url), "utf8");
+  ok("the wide stage uses contain: size and a sticky capped canvas", /\.wl-stage \{[^}]*contain:\s*size/.test(css) && /\.wl-stage canvas \{[^}]*position:\s*sticky[^}]*height:\s*min\(100%/.test(css));
 }
 
 if (failures) {

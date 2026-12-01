@@ -122,34 +122,22 @@ for (const [wing, id] of Object.entries(wingToMenu)) {
   for (const h of inMap) if (!inMenu.has(h)) fail(`${h} is on the ${wing} map but not in the ${id} menu`);
   for (const h of inMenu) if (!inMap.has(h)) fail(`${h} is in the ${id} menu but not on the ${wing} map`);
 }
-// ---------- 4b. Each wing menu's Vehicles group matches the vehicle list ----------
+// ---------- 4b. Each wing menu's Vehicles group is just "All vehicles" ----------
+// The dashboards are listed on the atlas, not in the menu (Phase 11 trimmed the
+// Space Lab group from seven entries to one). Every dashboard must still be on
+// the atlas, so none is left without a way in.
 const vehicleIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC, "assets/data/vehicles/index.json"), "utf8"));
 for (const [wing, id] of Object.entries(wingToMenu)) {
-  const item = NAV_ITEMS.find((i) => i.id === id);
-  const group = (item.groups || []).find((g) => g.label === "Vehicles");
-  const want = vehicleIndex.vehicles.filter((v) => v.wing === wing).map((v) => v.href).sort();
-  const got = group ? group.items.map((c) => c.href).filter((h) => h !== "/vehicles/index.html").sort() : [];
-  if (want.length && !group) fail(`${id} menu has no Vehicles group, but ${want.length} vehicle(s) belong to it`);
-  else if (JSON.stringify(want) !== JSON.stringify(got)) fail(`${id} Vehicles group is [${got}] but vehicles/index.json says [${want}]`);
-  else ok(`${id} menu Vehicles group matches vehicles/index.json (${want.length})`);
-}
-// The atlas is reached from each wing's Vehicles group, not a top-level item.
-for (const id of Object.values(wingToMenu)) {
   const group = (NAV_ITEMS.find((i) => i.id === id).groups || []).find((g) => g.label === "Vehicles");
-  if (group && group.items[0]?.href !== "/vehicles/index.html") fail(`${id} Vehicles group should start with "All vehicles"`);
-}
-
-// Space Lab's Vehicles group: "All vehicles", then the dashboards in the order of
-// vehicles/index.json (Phase 10 added Saturn V, Hubble and Webb after the ISS).
-{
-  const group = (NAV_ITEMS.find((i) => i.id === "space-lab").groups || []).find((g) => g.label === "Vehicles");
+  const want = vehicleIndex.vehicles.filter((v) => v.wing === wing);
   const got = group ? group.items.map((c) => c.href) : [];
-  const want = ["/vehicles/index.html", ...vehicleIndex.vehicles.filter((v) => v.wing === "space").map((v) => v.href)];
-  if (JSON.stringify(got) !== JSON.stringify(want)) fail(`Space Lab Vehicles group is [${got}] but should be [${want}]`);
-  for (const h of ["/vehicles/saturn-v.html", "/vehicles/hubble.html", "/vehicles/jwst.html"]) {
-    if (!got.includes(h)) fail(`Space Lab Vehicles group is missing ${h}`);
-  }
-  if (got.length === want.length) ok(`Space Lab Vehicles group lists All vehicles and ${want.length - 1} dashboards in order`);
+  if (want.length && JSON.stringify(got) !== JSON.stringify(["/vehicles/index.html"]))
+    fail(`${id} Vehicles group is [${got}] but should be just "All vehicles"`);
+  else ok(`${id} menu Vehicles group is just "All vehicles" (${want.length} dashboards on the atlas)`);
+}
+{
+  const atlas = fs.readFileSync(path.join(PUBLIC, "vehicles/index.html"), "utf8");
+  for (const v of vehicleIndex.vehicles) if (!atlas.includes(v.href)) fail(`${v.href} is not linked from vehicles/index.html`);
 }
 
 // Every page in a wing's folder is on that wing's map.
@@ -216,6 +204,9 @@ const exempt = (href) =>
   href.startsWith("/blog/") ||
   href.startsWith("/timeline/") ||
   /404/.test(href);
+// A dashboard is reached through the atlas, which section 4b checks links every
+// one of them, so the atlas counts as a way in for /vehicles/ pages.
+for (const v of vehicleIndex.vehicles) reachable.add(v.href);
 const orphans = [];
 for (const f of walk(PUBLIC)) {
   const href = "/" + path.relative(PUBLIC, f).split(path.sep).join("/");

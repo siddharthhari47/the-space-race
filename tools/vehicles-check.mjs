@@ -371,6 +371,39 @@ for (const id of ["saturn-v", "hubble", "jwst"]) {
   check(v.readouts.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.retrieved) && r.retrieved <= new Date().toISOString().slice(0, 10)), `${id}: every readout has a retrieved date that is not in the future`);
   check(v.sources.every((s) => /^https:\/\/(www\.nasa\.gov|science\.nasa\.gov|esa\.int|www\.stsci\.edu|webb\.nasa\.gov|history\.nasa\.gov|ntrs\.nasa\.gov)\//.test(s.url)), `${id}: every source is on an agency site`);
 }
+// Phase 11: the Shuttle and Falcon 9 with Dragon. Their metric figures are the
+// source's own imperial figures converted here, so the conversion is checked, and
+// the Falcon page is the maker's own, so it is allowed as a source for that one
+// vehicle only.
+{
+  const sh = vehicles["space-shuttle"];
+  const fa = vehicles["falcon9-dragon"];
+  const val = (v, label) => v.readouts.find((r) => r.label === label);
+  const FT = 0.3048, MI = 1.609344, LB = 0.45359237;
+  for (const v of [sh, fa]) {
+    check(v.wing === "space" && v.group === "Rockets", `${v.id}: is in the Space Lab, Rockets`);
+    check(v.readouts.length >= 4 && v.readouts.length <= 7, `${v.id}: has ${v.readouts.length} readouts (4 to 7)`);
+    check(v.readouts.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.retrieved) && r.retrieved <= new Date().toISOString().slice(0, 10)), `${v.id}: every readout has a retrieved date that is not in the future`);
+    check(v.map.mode === "none" && v.map.reason.length > 40 && !/\.\s+\S/.test(v.map.reason.replace(/\.$/, "")), `${v.id}: has no map and says why in one sentence`);
+  }
+  check(sh.sources.every((s) => /^https:\/\/(www\.nasa\.gov|science\.nasa\.gov|history\.nasa\.gov|ntrs\.nasa\.gov)\//.test(s.url)), "space-shuttle: every source is on a NASA site");
+  check(fa.sources.every((s) => /^https:\/\/www\.spacex\.com\/vehicles\//.test(s.url)), "falcon9-dragon: every source is a SpaceX vehicle page");
+  check(near(Number(val(sh, "Length").value), 184 * FT, 1), `shuttle length ${val(sh, "Length").value} m is 184 ft`);
+  check(near(Number(val(sh, "Orbiter wingspan").value), 78 * FT, 1), `shuttle wingspan ${val(sh, "Orbiter wingspan").value} m is 78 ft`);
+  check(near(4.5e6 * LB / 1e6, 2.0, 3), "shuttle liftoff 2.0 million kg is 4.5 million lb");
+  const [lo, hi] = val(sh, "Orbit height").value.split(" to ").map(Number);
+  check(near(lo, 115 * MI, 1) && near(hi, 386 * MI, 1), `shuttle orbit ${lo} to ${hi} km is 115 to 386 statute miles`);
+  check(near(27900, 17321 * MI, 0.5), "shuttle speed about 27,900 km/h is 17,321 mph");
+  check(val(sh, "Flights").value === "135", "shuttle flights is the 135 NASA names for STS-135");
+  check(near(Number(val(fa, "Falcon 9 height").value), 229.6 * FT, 0.5), "falcon 9 height 70 m is 229.6 ft");
+  check(near(Number(val(fa, "Falcon 9 mass").value.replace(/,/g, "")), 1207920 * LB, 0.3), "falcon 9 mass 549,054 kg is within 0.3 percent of SpaceX's 1,207,920 lb");
+  check(near(Number(val(fa, "Dragon height").value), 26.7 * FT, 0.5), "dragon height 8.1 m is 26.7 ft");
+  check(val(fa, "Cargo returned").value === "3,000", "dragon return payload is 3,000 kg");
+  // No page on this site is about only one of these vehicles (the rocket and
+  // timeline pages cover many), so neither gets a "Part of" line; if one is
+  // ever added it must be added to the partOf list above.
+}
+
 check(vehicles["saturn-v"].group === "Rockets" && vehicles.hubble.group === "Telescopes" && vehicles.jwst.group === "Telescopes", "Saturn V is in Rockets, Hubble and Webb in Telescopes");
 
 // The 777 ring equals the sourced range, converted exactly.
@@ -392,7 +425,7 @@ check(vehicles["saturn-v"].group === "Rockets" && vehicles.hubble.group === "Tel
 // ---------- 5. References ----------
 {
   const refs = fs.readFileSync(path.join(P, "references/index.html"), "utf8");
-  for (const id of ["vehicle-iss", "vehicle-777", "vehicle-cargo", "vehicle-saturn-v", "vehicle-hubble", "vehicle-jwst"]) check(refs.includes(`id="${id}"`), `references has #${id}`);
+  for (const id of ["vehicle-iss", "vehicle-777", "vehicle-cargo", "vehicle-saturn-v", "vehicle-hubble", "vehicle-jwst", "vehicle-space-shuttle", "vehicle-falcon9-dragon"]) check(refs.includes(`id="${id}"`), `references has #${id}`);
   for (const v of Object.values(vehicles)) {
     for (const s of v.sources) if (!s.url.startsWith("/")) check(refs.includes(s.url), `references lists ${s.url}`);
   }

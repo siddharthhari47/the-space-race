@@ -1,4 +1,5 @@
 import { NAV_ITEMS } from "./nav-data.js";
+import { recordThisPage, markVisited } from "./visited-dots.js";
 
 function renderItem(item, current) {
   const isCurrent = item.id === current;
@@ -120,6 +121,14 @@ class SiteHeader extends HTMLElement {
     `;
 
     this._wireUp();
+
+    // After the menu exists: note this page as opened, then dot the menu links
+    // to pages opened before. Storage trouble is handled inside; it never
+    // reaches here.
+    recordThisPage();
+    // Only the drop-down pages, not the top-level words: nearly every returning
+    // visitor has opened a section, so a dot there would always be on.
+    this.querySelectorAll(".nav-dropdown").forEach((menu) => markVisited(menu));
   }
 
   _wireUp() {
