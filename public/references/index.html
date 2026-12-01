@@ -835,6 +835,50 @@
       </info-card>
     </feature-grid>
 
+    <section-header id="webb-l2" eyebrow="Checked 14 November 2026" title="Space Lab: Park a telescope at L2"></section-header>
+    <p class="lab-intro">Sources for the <a href="../space-lab/webb-l2.html">Park a telescope at L2 exhibit</a>. Every constant is stored in <code>systems/webb-l2.js</code> with where it came from, and the page marks each number as a model value (worked out by the exhibit) or a real number (quoted below). The model is tested in <code>tools/webb-l2-check.mjs</code>. It is a simplified model of the Sun and Earth alone, and what it chooses and leaves out is set out in the last card.</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: Webb&rsquo;s Orbit" href="https://science.nasa.gov/mission/webb/orbit/">
+        Webb is at the second Sun-Earth Lagrange point, L2, 1.5 million km (1 million miles) from the Earth, and it orbits the Sun, not the Earth. It does not sit still on L2 but moves around it in a halo of about six months. The page says L1, L2 and L3 are only metastable and objects there drift away unless given small regular thrusts, while L4 and L5 are stable. The sunshield works because the Sun, Earth and Moon all have to be in the same direction from Webb. The telescope is kept at about &minus;225&deg;C. The exhibit&rsquo;s 1.5 million km check, its prediction answers and its level 3 reasoning all come from here. Hubble goes in and out of the Earth&rsquo;s shadow every 90 minutes; that is the only figure the exhibit takes for low orbit from this page.
+      </info-card>
+      <info-card title="NASA: Webb&rsquo;s sunshield" href="https://science.nasa.gov/mission/webb/webbs-sunshield/">
+        Five layers, 21.197 m by 14.162 m. The hot side is modelled at up to 383 K and the cold side down to 36 K; the telescope has to stay under 50 K. Quoted in the results table only.
+      </info-card>
+      <info-card title="NASA: Webb fact sheet" href="https://science.nasa.gov/mission/webb/fact-sheet/">
+        Launched 25 December 2021 at 12:20 UTC on an Ariane 5 ECA; a mission of five to ten years; sunshield temperatures given both as about 185 F (85 C) hot side to -388 F (-233 C) cold side and as the layer figures of 383 K and 36 K (the exhibit uses the 383 K and 36 K figures, which match the sunshield page); Hubble at 560 km, which the exhibit uses as its low-orbit comparison.
+      </info-card>
+      <info-card title="NASA: Webb launch" href="https://science.nasa.gov/mission/webb/launch/">
+        The launch date and time again, and a journey to L2 of 29 days.
+      </info-card>
+      <info-card title="NASA Webb blog: orbital insertion burn" href="https://science.nasa.gov/blogs/webb/2022/01/24/orbital-insertion-burn-a-success-webb-arrives-at-l2/">
+        On 24 January 2022 a burn of 297 seconds, about 1.6 m/s, put Webb into its halo orbit around L2.
+      </info-card>
+      <info-card title="STScI: JWST orbit" href="https://jwst-docs.stsci.edu/jwst-observatory-characteristics/jwst-orbit">
+        The halo orbit lies 250,000 to 832,000 km from L2 and takes about six months. Webb reaches at most 1.8 million km from the Earth; the Earth-Sun angle seen from Webb stays under 33&deg;. The orbit is unstable, and station-keeping burns come at a minimum of 21 days apart, nominally 42. The exhibit uses these in the results table and the level 2 text; it does not use them to shape the model.
+      </info-card>
+      <info-card title="STScI: JWST field of regard" href="https://jwst-docs.stsci.edu/jwst-observatory-characteristics/jwst-target-viewing-constraints/jwst-field-of-regard-for">
+        The telescope may point 85&deg; to 135&deg; from the Sun, which covers about 39% of the sky on any day and all of it over six months. Level 3 takes the two limits from here without deriving them. The model&rsquo;s 39.7% is the area of that band on a sphere, not a separate result.
+      </info-card>
+      <info-card title="STScI: JWST propulsion" href="https://jwst-docs.stsci.edu/jwst-observatory-hardware/jwst-spacecraft-bus/jwst-propulsion">
+        The propellant was loaded for 10.5 years; four years in, the page says what is left supports more than 20 additional years. Station-keeping uses small thrusters.
+      </info-card>
+      <info-card title="Dichmann, Alberding and Yu: Stationkeeping Monte Carlo Simulation for the James Webb Space Telescope (ISSFD 24, 2014)" href="https://www.issfd.org/ISSFD_2014/ISSFD24_Paper_S13-1_dichmann.pdf">
+        A planned station-keeping cadence of 21 days, a manoeuvre of the order of 10 to 12 cm/s (the paper says &ldquo;on the order of 12 cm/sec&rdquo; in one place and a typical 10 cm/sec in another; 12 cm/s is its threshold for the choice of thruster and for skipping a burn), and a budget of 25.5 m/s over 10.5 years, which is 2.43 m/s a year. A pre-launch plan. The post-launch report in the next card gives 26.5 m/s and 2.5 m/s a year, a slightly different allotment, and the exhibit uses that one.
+      </info-card>
+      <info-card title="Richon, Petersen and Nicholson: Flight dynamics for JWST (AAS 22-611, preprint)" href="https://ntrs.nasa.gov/api/citations/20220010259/downloads/Final%20AAS_22-611%20Flight%20Dynamics%20Planning%20and%20Operations%20Support%20for%20the%20JWST%20Mission.pdf">
+        After launch: 26.5 m/s allotted for station-keeping over 10.5 years (2.5 m/s a year); the four station-keeping burns it lists for 2022 (SK-001, 003, 005 and 006; 002 and 004 were skipped), of 10.49, 8.78, 8.70 and 3.18 cm/s; and propellant for more than 20 years. The exhibit&rsquo;s real-numbers panel and results table use these.
+      </info-card>
+      <info-card title="NASA Planetary Fact Sheets: Earth, Sun and Moon" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">
+        Earth: semi-major axis 149.598 million km, equatorial radius 6378.137 km, sidereal year 365.256 days. Sun (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">sun fact sheet</a>): GM 132,712 million km&sup3;/s&sup2;, radius 695,700 km, and a mass ratio to the Earth of 332,900. Moon (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">moon fact sheet</a>): semi-major axis 384,400 km. These set the model.
+      </info-card>
+      <info-card title="NASA WMAP: The observatory at L2" href="https://map.gsfc.nasa.gov/mission/observatory_l2.html">
+        WMAP, launched 30 June 2001, orbited the Sun-Earth L2 with the Sun, Earth and Moon behind it, the same arrangement Webb uses. Cited only as an earlier example of a spacecraft at L2.
+      </info-card>
+      <info-card title="What the exhibit chooses or leaves out">
+        The model is the planar circular restricted three-body problem with the Sun and the Earth alone: the Moon is not in it, the Earth&rsquo;s orbit is a circle, motion is in one plane, and nothing pushes on the probe but gravity and the thrusters. Real L2 is also pushed by sunlight on the shield (STScI says this raises the station-keeping rate), by the Moon, and by the Earth&rsquo;s orbit not being a circle; none of these are in the model. The model puts L2 at 1,501,603 km, and the textbook Hill shortcut at 1,496,627 km; NASA&rsquo;s 1.5 million km agrees to its rounding. The real Webb is not on L2 but flies a large halo orbit around it, and the exhibit says so. Every number marked model is computed by <code>systems/webb-l2.js</code> using a fixed-step fourth-order Runge-Kutta integrator whose result changes by under 1% when the step is halved. The rules of the game are the exhibit&rsquo;s own: the 100 km box, the 2 cm/s nudge, a disturbance every 21 days (the cadence is NASA&rsquo;s planning figure, the size is not), the year as the time limit, the 150,000 km and 100,000 km lines in level 1, and the marks&rsquo; colours. The size of the disturbances is chosen so a tidy rule can hold the box, so the exhibit&rsquo;s delta-v is not comparable with Webb&rsquo;s. Level 3&rsquo;s low-orbit sketch is a model of the Earth filling the sky from 560 km, not a copy of any telescope&rsquo;s view. No picture of Webb is used.
+      </info-card>
+    </feature-grid>
+
     <section-header eyebrow="Print &amp; Papers" title="Books"></section-header>
     <feature-grid columns="3">
       <info-card title="Book citations" status="coming-soon">
@@ -1051,6 +1095,69 @@
       <p>All fourteen events on the <a href="../timeline/rocket-development.html">development timeline</a> list their sources beside them and in a references list at the foot of that page. Checked 17 October 2026: Goddard (16 March 1926, 2.5-second flight), the first successful A-4 (3 October 1942, fourth test vehicle), Sputnik 1 (4 October 1957), Apollo 4 (9 November 1967, all objectives achieved), the Shuttle decision (5 January 1972), Enterprise (12 August 1977), STS-1 (12 April 1981, Young and Crippen), Challenger (28 January 1986, 73 seconds), STS-26 (29 September 1988), Columbia (1 February 2003, seven crew), STS-114 (26 July 2005), STS-135 (21 July 2011; 135 missions over 30 years), SES-10 (30 March 2017) and Artemis I (16 November 2022).</p>
       <p>For SES-10 the three sources do different jobs. The SpaceX mission page supports the launch date only. The SES half-year 2017 results give 30 March 2017 and call it the first geostationary satellite launched on a flight-proven first-stage booster. SpaceX’s Falcon Payload User’s Guide, in its reusability paragraph, says SpaceX pioneered reusability with the first re-flight of an orbital class rocket in 2017.</p>
     </section>
+
+    <section-header id="vehicle-iss" eyebrow="Checked 20 November 2026" title="Vehicles: International Space Station"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/iss.html">International Space Station dashboard</a>. Every number on it is in <code>assets/data/vehicles/iss.json</code> beside the source it came from and the date it was read (20 November 2026).</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: International Space Station" href="https://www.nasa.gov/reference/international-space-station/">
+        Altitude of 370 to 460 kilometres, inclination of 51.6 degrees and a crew of seven. NASA gives a range for altitude because the station sinks slowly and is boosted back up, so the dashboard shows the range and not one figure. This page also rounds the pressurised volume to about 900 cubic metres and the mass to over 400,000 kilograms; the facts-and-figures page below gives exact values, and the dashboard shows those and says the two differ.
+      </info-card>
+      <info-card title="NASA: Space Station facts and figures" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/">
+        Speed of 5 miles per second (shown as &ldquo;about 5&rdquo;, because NASA rounds it; a circular orbit at 370 to 460 kilometres is about 7.7 km/s by the standard formula, a figure worked out here), mass of 925,335 pounds (419,725 kilograms) and a pressurised volume of 35,491 cubic feet (1,005 cubic metres). The metric values are NASA&rsquo;s own.
+      </info-card>
+      <info-card title="NASA JSC: Space Station Orbit Tutorial" href="https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm">
+        An orbital period between 90 and 93 minutes, depending on altitude. Worked out from the two-body formula, a circular orbit takes 91.9 minutes at 370 kilometres and 93.8 at 460, so NASA&rsquo;s range is approximate; the dashboard says so. The ground track on the map is computed, not copied: a circular orbit at 415 kilometres (the middle of NASA&rsquo;s 370 to 460 range; the A day on the ISS exhibit uses 400 kilometres, its own choice) inclined 51.6 degrees, using the same equations as the Satellites room. It is labelled as a model on the page.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="vehicle-777" eyebrow="Checked 20 November 2026" title="Vehicles: Boeing 777-300ER"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/b777-300er.html">Boeing 777-300ER dashboard</a>. Numbers are in <code>assets/data/vehicles/b777-300er.json</code>, read on 20 November 2026.</p>
+    <feature-grid columns="3">
+      <info-card title="Boeing: 777-200LR / 777-300ER / 777 Freighter Airplane Characteristics for Airport Planning, D6-58329-2, Revision G, December 2024" href="https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf">
+        Length 73.86 metres (242 ft 4 in), wingspan 64.80 metres (212 ft 7 in), maximum design takeoff weight 351,534 kilograms (775,000 lb) and the GE90-115 engine for the -300ER (115,300 lb thrust; the engine table on page 1-3 writes it GE90-115B1 and the chart headings write GE90-115BL). The same document shows one typical two-class layout of 339 seats (56 first, 283 economy), where Boeing&rsquo;s 777 page gives 350 to 425 as a range. The table text in the PDF extracts badly, so the figures were checked against the drawing page.
+      </info-card>
+      <info-card title="Boeing: 777 family" href="https://www.boeing.com/commercial/777">
+        A range of up to 7,500 nautical miles and 350 to 425 seats in two classes for the 777-300ER. Boeing gives the range as &ldquo;up to&rdquo; and does not say on that page what payload or reserves it assumes, so the ring on the map is a plain distance, 13,890 kilometres (7,500 &times; 1.852), and the page says it is not what a flight would plan. That ring is more than a quarter of the way round the Earth, so on the flat map it runs edge to edge round the south pole.
+      </info-card>
+      <info-card title="FAA: Airport data for JFK and HNL" href="https://nfdc.faa.gov/nfdcApps/services/ajv5/airportDisplay.jsp?airportId=JFK">
+        The airport position (the Latitude/Longitude line in each page&rsquo;s summary) for New York (JFK) and Honolulu (HNL), which place the example route. The Honolulu page is <a href="https://nfdc.faa.gov/nfdcApps/services/ajv5/airportDisplay.jsp?airportId=HNL">the same address with airportId=HNL</a>. The pairing of those two airports is this site&rsquo;s own choice, not a claim about any airline&rsquo;s schedule, and the line is a great circle, not a flown track.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="vehicle-cargo" eyebrow="Checked 20 November 2026" title="Vehicles: Cargo aircraft"></section-header>
+    <p class="lab-intro">The <a href="../vehicles/cargo-aircraft.html">Cargo aircraft dashboard</a> has no outside numbers on purpose. The 3D model is a stylised freighter, not a real type, so it has no range, runway length or route that would be true.</p>
+    <feature-grid columns="3">
+      <info-card title="This site: Interactive Cargo Aircraft Explorer" href="../flight-lab/interactive-cargo-aircraft.html">
+        The four turboprops, the high full-span wing and the nine markers (seven on the model&rsquo;s own geometry, two placed by estimate) are read from that page and its model description. No performance figure is shown, and no map, because a map would need a number from a real aircraft. The cargo missions use their own teaching assumptions, listed in their own sections here.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="vehicle-saturn-v" eyebrow="Checked 30 November 2026" title="Vehicles: Saturn V"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/saturn-v.html">Saturn V dashboard</a>. Every number on it is in <code>assets/data/vehicles/saturn-v.json</code> beside the source it came from and the date it was read (30 November 2026). It has no map because none of its figures is a position or a range.</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: What Was the Saturn V?" href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/">
+        Height of 111 metres (363 feet), a fuelled liftoff mass of 2.8 million kilograms, 34.5 million newtons of thrust at launch, about 118,000 kilograms to Earth orbit and about 43,500 kilograms to the Moon. Three stages on the Apollo missions and two on the Skylab launch; first launched in 1967 (Apollo 4) and last in 1973 (Skylab). This is a NASA page written for students, so its figures are rounded.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="vehicle-hubble" eyebrow="Checked 30 November 2026" title="Vehicles: Hubble Space Telescope"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/hubble.html">Hubble dashboard</a>. Every number on it is in <code>assets/data/vehicles/hubble.json</code> beside the source it came from and the date it was read (30 November 2026).</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: About Hubble" href="https://science.nasa.gov/mission/hubble/overview/about-hubble/">
+        Orbit at about 300 miles (483 km), inclined 28.5 degrees to the equator, about 95 minutes per orbit, about 17,000 mph (27,000 km/h), a 2.4 metre primary mirror, a length of 13.2 metres and a mass of about 12,200 kilograms after the last servicing mission. The ground track on the map is computed, not copied: a circular orbit at 483 kilometres inclined 28.5 degrees, using the same equations as the Satellites room. It is labelled as a model on the page. NASA&rsquo;s James Webb mission page (<a href="https://science.nasa.gov/mission/webb/">science.nasa.gov/mission/webb</a>) gives 560 kilometres for Hubble&rsquo;s height, so NASA&rsquo;s pages differ; the dashboard uses the Hubble page and says so.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="vehicle-jwst" eyebrow="Checked 30 November 2026" title="Vehicles: James Webb Space Telescope"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/jwst.html">James Webb Space Telescope dashboard</a>. Every number on it is in <code>assets/data/vehicles/jwst.json</code> beside the source it came from and the date it was read (30 November 2026). It has no map, because Webb orbits the Sun at L2 and not the Earth; the <a href="#webb-l2">L2 exhibit sources</a> above cover that.</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: Webb fact sheet" href="https://science.nasa.gov/mission/webb/fact-sheet/">
+        Launched 25 December 2021 on an Ariane 5 ECA; a primary mirror of about 6.5 metres in 18 segments; a sunshield of 21.197 by 14.162 metres; wavelengths of 0.6 to 28.5 microns; an operating temperature under 50 K; 1.5 million kilometres from Earth at L2.
+      </info-card>
+      <info-card title="NASA: James Webb Space Telescope" href="https://science.nasa.gov/mission/webb/">
+        The five-layer sunshield, and that Webb orbits the Sun 1.5 million kilometres from the Earth at the second Lagrange point (L2), not the Earth.
+      </info-card>
+    </feature-grid>
 
     <div class="continue-explore">
       <h2>Next Steps</h2>

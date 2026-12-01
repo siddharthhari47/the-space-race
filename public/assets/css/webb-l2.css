@@ -1,0 +1,534 @@
+/* Park a telescope at L2.
+
+   The stage, panel, instruments and exhibit headings come from museum.css.
+   This file adds what this page needs: a stage tall enough for the three
+   pictures, the prediction buttons, the step swapping in the panel, the
+   crew-day key, the pass chips and the results table. Class names start wl-. */
+
+
+.wl-head {
+  padding-top: clamp(1rem, 2.5vh, 1.75rem);
+  padding-bottom: 0;
+}
+
+.wl-head .world-title {
+  font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+  margin: 0.2rem 0 0.4rem;
+}
+
+.wl-head .world-lede {
+  max-width: 100ch;
+}
+
+@media (min-width: 881px) {
+  .wl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.2rem;
+  }
+
+  .wl-head .back-link,
+  .wl-head .tag {
+    margin: 0;
+  }
+
+  .wl-head .world-title,
+  .wl-head .world-lede {
+    flex: 1 1 100%;
+  }
+}
+
+.wl-exhibit {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 0;
+}
+
+/* Wide enough for a world map with a sky view and a day strip under it. */
+.wl-stage {
+  aspect-ratio: 4 / 3;
+  max-height: min(80vh, calc(100vh - 12rem));
+  min-height: 22rem;
+  border: 0;
+}
+
+@media (min-width: 881px) {
+  .wl-lab {
+    background: var(--w-bg);
+    align-items: start;
+  }
+
+  .wl-stage {
+    box-shadow: 1px 0 0 var(--rule);
+  }
+
+  .wl-panel {
+    align-self: stretch;
+  }
+}
+
+/* museum.css turns off touch scrolling on every stage canvas. Here a finger
+   on the picture still scrolls the page, except on the steps where a drag on
+   the picture moves something (the speed strip, the map pin, the day strip). */
+.wl-stage canvas {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.wl-stage canvas:focus-visible {
+  /* The stage clips an outline drawn outside the picture. */
+  outline-offset: -4px;
+}
+
+.wl-stage[data-drag] canvas {
+  touch-action: none;
+}
+
+.wl-panel {
+  border: 0;
+  background: var(--ink-panel);
+}
+
+.wl-step[hidden],
+.wl-results[hidden],
+.wl-hint[hidden],
+.wl-circ[hidden],
+.wl-chips[hidden],
+.wl-step [hidden] {
+  display: none;
+}
+
+.wl-step {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.wl-q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--type-hi);
+}
+
+.wl-q:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 4px;
+}
+
+.wl-ask {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wl-ask-q,
+.wl-ask-hint {
+  margin: 0;
+  color: var(--type);
+  font-size: 0.95rem;
+}
+
+.wl-ask-hint {
+  color: var(--type-dim);
+  font-size: 0.85rem;
+}
+
+.wl-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wl-options-1 { grid-template-columns: minmax(0, 1fr); }
+.wl-options-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wl-options-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.wl-opt {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+}
+
+.wl-opt[aria-pressed="true"] {
+  border-color: var(--w-accent);
+  color: var(--type-hi);
+  background: var(--w-accent-soft);
+}
+
+.wl-opt[aria-pressed="true"]:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.wl-step .ctrl {
+  min-height: 2.75rem;
+}
+
+.wl-go {
+  min-height: 3rem;
+  width: 100%;
+}
+
+.wl-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.wl-sunrise {
+  min-height: 3.4rem;
+  font-size: 1.1rem;
+  border-color: #ffd27a;
+  color: #ffd27a;
+}
+
+.wl-text {
+  margin: 0;
+  color: var(--type);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.wl-shot:empty,
+.wl-score:empty {
+  display: none;
+}
+
+.wl-shot,
+.wl-score,
+.wl-l3 {
+  border-left: 2px solid var(--rule-bright);
+  padding-left: 0.7rem;
+}
+
+.wl-l3[data-state="good"] { border-left-color: #7cf0be; }
+.wl-l3[data-state="none"] { border-left-color: #ffd27a; }
+
+.wl-circ {
+  border-left: 2px solid #ffd27a;
+  padding-left: 0.8rem;
+}
+
+.wl-hint {
+  border-left: 2px solid #ffd27a;
+  padding-left: 0.8rem;
+  color: var(--type);
+}
+
+.wl-legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--type-dim);
+}
+
+.wl-k-short { color: #ff8f8f; }
+.wl-k-mid { color: #ffd27a; }
+.wl-k-long { color: #7cf0be; }
+
+.wl-leo {
+  min-height: 2.75rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+}
+
+.wl-leo[aria-pressed="true"] {
+  border-color: var(--w-accent);
+  background: var(--w-accent-soft);
+  color: var(--type-hi);
+}
+
+.wl-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--type);
+}
+
+.wl-key li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.wl-swatch {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  transform: translateY(0.1rem);
+}
+
+.wl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wl-chip {
+  flex: 1 1 8.5rem;
+  min-height: 2.75rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.wl-chip[data-visible="true"] {
+  border-color: #7cf0be;
+}
+
+.wl-chip[aria-pressed="true"] {
+  background: var(--w-accent-soft);
+  color: var(--type-hi);
+}
+
+.wl-skip {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* A text link, but a 44 px tall target on a phone. */
+.wl-skip a {
+  display: inline-block;
+  padding: 0.8rem 0;
+}
+
+.wl-link {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.7rem 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Results ---------- */
+
+.wl-score-line {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--type-hi);
+}
+
+.wl-scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.wl-pred {
+  border-left: 2px solid var(--rule-bright);
+  padding: 0.1rem 0 0.1rem 0.8rem;
+}
+
+.wl-pred[data-state="good"] { border-left-color: #7cf0be; }
+.wl-pred[data-state="bad"]  { border-left-color: #ff8f8f; }
+
+.wl-pred-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--type-faint);
+}
+
+.wl-table th.num,
+.wl-table td.num {
+  text-align: right;
+}
+
+.wl-table th:last-child,
+.wl-table td:last-child {
+  padding-right: 1.1rem;
+}
+
+.wl-table tbody th {
+  font-weight: 500;
+  text-align: left;
+}
+
+.wl-table-note {
+  margin: 0.6rem 0 1.5rem;
+  color: var(--type-faint);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 880px) {
+  .wl-stage {
+    max-height: none;
+    min-height: 0;
+  }
+
+  /* On the three working steps the picture stays at the top of the screen,
+     so a slider can be moved with the result in view. */
+  .wl-stage[data-sticky] {
+    position: sticky;
+    top: 3.6rem;
+    z-index: 5;
+    aspect-ratio: auto;
+    height: min(46vh, 21rem);
+  }
+
+  .wl-step .wl-q,
+  .wl-step button,
+  .wl-step lab-control,
+  .wl-step .wl-go {
+    scroll-margin-top: calc(3.6rem + min(46vh, 21rem) + 0.75rem);
+  }
+
+  html:has(.wl-stage[data-sticky]) {
+    scroll-padding-top: calc(3.6rem + min(46vh, 21rem) + 0.75rem);
+  }
+
+  .wl-exhibit {
+    padding-top: 1rem;
+  }
+
+  .wl-q {
+    font-size: 1.1rem;
+  }
+
+  .wl-scores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .wl-options-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .wl-table,
+  .wl-table tbody,
+  .wl-table tr,
+  .wl-table th,
+  .wl-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .wl-table thead {
+    display: none;
+  }
+
+  .wl-table tr {
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--rule-bright);
+  }
+
+  .wl-table tbody th {
+    padding: 0 0 0.4rem;
+    border: 0;
+  }
+
+  .wl-table td,
+  .wl-table td.num {
+    padding: 0.15rem 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .wl-table td::before {
+    content: attr(data-label) ": ";
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--type-faint);
+  }
+}
+
+@media (max-width: 480px) {
+  .wl-head {
+    padding-top: 1.75rem;
+  }
+
+  .wl-head .world-title {
+    font-size: 2.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .wl-head .world-lede {
+    font-size: 1rem;
+  }
+
+  .wl-stage {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .wl-stage[data-sticky] {
+    aspect-ratio: auto;
+  }
+
+  .stage-caption {
+    font-size: 0.68rem;
+  }
+}
+
+/* Level 2 outcome and the real-numbers note. */
+.wl-score[data-state="good"] { border-left-color: #7cf0be; }
+.wl-score[data-state="bad"] { border-left-color: #ff8f8f; }
+
+.wl-real {
+  border-left: 2px solid #6ea8ff;
+  padding-left: 0.8rem;
+}
+
+/* Four nudge buttons in a cross. Each is 44 px or more so a thumb can hit
+   it, and the middle cell stays empty so the directions read as directions. */
+.wl-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3rem);
+  grid-template-rows: repeat(3, 3rem);
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.wl-pad .ctrl {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.wl-nudge-up { grid-column: 2; grid-row: 1; }
+.wl-nudge-left { grid-column: 1; grid-row: 2; }
+.wl-nudge-right { grid-column: 3; grid-row: 2; }
+.wl-nudge-down { grid-column: 2; grid-row: 3; }
+
+.wl-why {
+  border-left: 2px solid #7cf0be;
+  padding-left: 0.8rem;
+}
+
+/* On a phone the pad is one row, so Play and the four nudges both fit under
+   the stuck picture without scrolling. */
+@media (max-width: 520px) {
+  .wl-pad {
+    grid-template-columns: repeat(4, 3rem);
+    grid-template-rows: 3rem;
+  }
+  .wl-nudge-left { grid-column: 1; grid-row: 1; }
+  .wl-nudge-up { grid-column: 2; grid-row: 1; }
+  .wl-nudge-down { grid-column: 3; grid-row: 1; }
+  .wl-nudge-right { grid-column: 4; grid-row: 1; }
+}

@@ -3,6 +3,49 @@ import { NAV_ITEMS } from "./nav-data.js";
 function renderItem(item, current) {
   const isCurrent = item.id === current;
 
+  if (item.groups) {
+    // A wing: the map link first, then the wing's pages in labelled groups.
+    // The groups sit side by side on desktop and stack in the mobile accordion
+    // (style.css); the trigger, aria-expanded and Escape handling are the same
+    // as for a flat dropdown, so keyboard behaviour does not change.
+    return `
+      <li class="nav-item has-children">
+        <button
+          class="nav-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-${item.id}"
+          ${isCurrent ? 'aria-current="true"' : ""}
+        >
+          ${item.label}
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="nav-dropdown nav-mega" id="menu-${item.id}">
+          <a class="nav-wing-map" href="${item.overview.href}">${item.overview.label}<span aria-hidden="true"> &rarr;</span></a>
+          <div class="nav-groups">
+            ${item.groups
+              .map(
+                (group, i) => {
+              // In the phone drawer only the group holding the page you are on
+              // starts open, so on any other page every group heading shows at
+              // once instead of the first group's nine links pushing the rest
+              // off the screen.
+              const open = group.items.some((child) => child.href.split("#")[0] === location.pathname);
+              return `
+            <div class="nav-group" role="group" aria-labelledby="menu-${item.id}-g${i}"${open ? " data-open" : ""}>
+              <p class="nav-group-label" id="menu-${item.id}-g${i}">${group.label}</p>
+              <ul>
+                ${group.items.map((child) => `<li><a href="${child.href}">${child.label}</a></li>`).join("")}
+              </ul>
+            </div>`;
+              }
+              )
+              .join("")}
+          </div>
+        </div>
+      </li>`;
+  }
+
   if (item.children) {
     return `
       <li class="nav-item has-children">
@@ -112,6 +155,44 @@ class SiteHeader extends HTMLElement {
       });
     });
 
+    // In the phone drawer a wing's groups are a second accordion level, so a
+    // long wing does not push its later groups a screen down. On desktop every
+    // group is visible and its label is plain text: a disabled button there
+    // would be read out as a dimmed control for each heading, so the button is
+    // only put in when the drawer is showing. 900 px is the same breakpoint the
+    // drawer CSS uses (style.css, max-width: 900px).
+    const phone = window.matchMedia("(max-width: 900px)");
+    const labels = Array.from(this.querySelectorAll(".nav-group-label"));
+    labels.forEach((label) => {
+      label.dataset.text = label.textContent.trim();
+    });
+    const syncGroupLabels = () => {
+      labels.forEach((label) => {
+        const group = label.closest(".nav-group");
+        label.textContent = "";
+        if (phone.matches) {
+          const button = document.createElement("button");
+          button.className = "nav-group-toggle";
+          button.type = "button";
+          button.setAttribute("aria-expanded", String(group.hasAttribute("data-open")));
+          button.textContent = label.dataset.text;
+          label.append(button);
+        } else {
+          label.textContent = label.dataset.text;
+        }
+      });
+    };
+    syncGroupLabels();
+    phone.addEventListener("change", syncGroupLabels);
+    this.addEventListener("click", (event) => {
+      const button = event.target.closest && event.target.closest(".nav-group-toggle");
+      if (!button) return;
+      const group = button.closest(".nav-group");
+      const open = group.hasAttribute("data-open");
+      group.toggleAttribute("data-open", !open);
+      button.setAttribute("aria-expanded", String(!open));
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
 
@@ -129,8 +210,14 @@ class SiteHeader extends HTMLElement {
     });
 
     this.addEventListener("focusout", (event) => {
-      if (this.contains(event.relatedTarget)) return;
-      triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
+      // Close an open menu when focus leaves it, including when Tab moves on
+      // to the next menu's trigger, so two wing menus are never open at once.
+      const next = event.relatedTarget;
+      triggers.forEach((t) => {
+        if (t.getAttribute("aria-expanded") !== "true") return;
+        if (next && t.closest(".nav-item").contains(next)) return;
+        t.setAttribute("aria-expanded", "false");
+      });
     });
   }
 }

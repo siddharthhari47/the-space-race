@@ -923,6 +923,9 @@ footer.site-footer a {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
@@ -974,8 +977,8 @@ footer.site-footer a {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -2143,3 +2146,147 @@ simulation-container[data-status="live"]::part(panel) {
     right: auto;
   }
 }
+
+/* ---------- Nav: wing dropdowns with labelled groups ----------
+   A wing dropdown is a "Wing map" link on top and the wing's pages in short
+   groups beside each other. It reuses .nav-dropdown for positioning, the open
+   state and the hover bridge, so only the inside is described here. */
+.nav-dropdown.nav-mega {
+  width: max-content;
+  max-width: min(56rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem 1rem;
+}
+
+.nav-wing-map {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-groups {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.nav-group {
+  min-width: 11.5rem;
+}
+
+.nav-group-label {
+  margin: 0 0 0.3rem;
+  padding: 0 0.7rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* A wing dropdown is wide, and the wings sit near the right-hand end of the
+   bar, so centring it under its trigger pushed it off the screen. Hang it from
+   the trigger's right edge instead; it then opens leftwards into the page. */
+@media (min-width: 901px) {
+  .nav-dropdown.nav-mega {
+    left: auto;
+    right: 0;
+    transform: translateY(-4px);
+  }
+
+  .nav-item.has-children:hover .nav-dropdown.nav-mega,
+  .nav-trigger[aria-expanded="true"] + .nav-dropdown.nav-mega {
+    transform: translateY(0);
+  }
+}
+
+/* Desktop: the label is plain text; the button is only there for the drawer. */
+.nav-group-toggle {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.nav-group-toggle:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  /* The open-state rule for dropdowns is more specific than the mobile reset
+     above, so its translateX(-50%) would slide the list out of the panel. */
+  .nav-dropdown.nav-mega,
+  .nav-item.has-children:hover .nav-dropdown.nav-mega,
+  .nav-trigger[aria-expanded="true"] + .nav-dropdown.nav-mega {
+    transform: none;
+  }
+
+  .nav-dropdown.nav-mega {
+    width: auto;
+    max-width: none;
+    padding: 0 0 0 1rem;
+  }
+
+  .nav-wing-map {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.75rem 0.7rem;
+  }
+
+  .nav-groups {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .nav-group {
+    min-width: 0;
+  }
+
+  .nav-dropdown a {
+    padding: 0.7rem 0.7rem;
+  }
+
+  /* Each group is a small accordion in the drawer: label row opens its list. */
+  .nav-group-label {
+    padding: 0;
+  }
+
+  .nav-group-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.7rem;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+
+  .nav-group-toggle::after {
+    content: "+";
+    font-size: 1rem;
+  }
+
+  .nav-group[data-open] .nav-group-toggle::after {
+    content: "-";
+  }
+
+  .nav-group:not([data-open]) ul {
+    display: none;
+  }
+}
+

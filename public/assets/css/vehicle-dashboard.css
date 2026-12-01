@@ -1,0 +1,421 @@
+/* Vehicle dashboards (components/vehicle-dashboard.js, components/geo-map.js).
+
+   Phone first. The readouts are two columns at 375 px and three from 40rem up;
+   nothing in the page is wider than the screen, and the map scales as a
+   picture because it is an SVG with a viewBox. Every link and footnote marker
+   has a 44 px tall hit area, which is why they are padded blocks and not bare
+   inline text. The colours come from the world palette on the body
+   (data-world="space" or "aircraft", from museum.css), so a dashboard
+   looks like the wing it belongs to. */
+
+.vd-page main {
+  padding-bottom: 4rem;
+}
+
+/* The shared back-link is a bare 18 px line of text. Give it a 44 px hit area
+   and zeroes the margin the shared rule adds below it, since the header's own
+   top padding already spaces what follows. */
+body.vd-page[data-world] .back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+.vd-head {
+  padding: 2rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.vd-title {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--type-hi);
+}
+
+.vd-tagline {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--type);
+  line-height: 1.55;
+}
+
+.vd-section {
+  padding: 1.6rem 0 0.4rem;
+}
+
+.vd-section h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--w-accent);
+}
+
+/* ---------- Readouts ---------- */
+
+.vd-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .vd-readouts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vd-readout {
+  position: relative;
+  padding: 0.75rem 0.8rem 0.8rem;
+  border: 1px solid var(--rule-bright);
+  border-radius: 4px;
+  background: var(--w-panel, var(--ink-panel));
+  min-width: 0;
+}
+
+.vd-readout dt {
+  margin: 0 0 0.3rem;
+  padding-right: 2.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--type-dim);
+}
+
+.vd-readout dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.vd-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--type-hi);
+}
+
+.vd-unit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--type-dim);
+}
+
+.vd-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--type-dim);
+}
+
+/* The marker is small to read and 44 px square to press. It is pinned to the
+   top right of its card, and the card's label leaves room for it. */
+.vd-fn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--w-accent);
+  text-decoration: none;
+}
+
+.vd-fn:hover,
+.vd-fn:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Links ---------- */
+
+.vd-links {
+  display: grid;
+  gap: 1.1rem;
+}
+
+@media (min-width: 40rem) {
+  .vd-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vd-linkgroup h3,
+.vd-group {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--type-dim);
+}
+
+.vd-linkgroup ul,
+.vd-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vd-linkgroup a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0;
+  color: var(--type-hi);
+  text-decoration-color: var(--w-accent-line);
+  text-underline-offset: 0.25em;
+}
+
+.vd-linkgroup a:hover,
+.vd-linkgroup a:focus-visible {
+  color: var(--w-accent);
+}
+
+/* ---------- Sources ---------- */
+
+.vd-sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--type);
+}
+
+.vd-sources li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.vd-sources li:target {
+  background: var(--w-accent-soft);
+}
+
+.vd-sources a {
+  color: var(--w-accent);
+  /* A long URL wraps to two lines on a phone and is then only 36 px tall. The
+     block padding makes the link at least 44 px high either way. */
+  display: inline-block;
+  padding-block: 0.8rem;
+}
+
+.vd-srcnum {
+  font-family: var(--font-mono);
+  color: var(--type-dim);
+}
+
+.vd-nomap,
+.vd-fail {
+  max-width: 44rem;
+  color: var(--type);
+  line-height: 1.55;
+}
+
+.vd-fail {
+  color: var(--type-dim);
+}
+
+/* ---------- Atlas ---------- */
+
+.vd-wing {
+  padding: 1.6rem 0 0.4rem;
+}
+
+.vd-wing h2 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--w-accent);
+}
+
+.vd-cards {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .vd-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vd-card {
+  display: block;
+  min-height: 44px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--rule-bright);
+  border-radius: 4px;
+  background: var(--w-panel, var(--ink-panel));
+  text-decoration: none;
+}
+
+.vd-card:hover,
+.vd-card:focus-visible {
+  border-color: var(--w-accent);
+}
+
+.vd-card-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--type-hi);
+}
+
+.vd-card-tag {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--type-dim);
+}
+
+/* ---------- The "Part of" line on the pages that belong to a vehicle ---------- */
+
+.part-of {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--type-dim);
+}
+
+.part-of a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--w-accent);
+}
+
+/* ---------- Map ---------- */
+
+.gm {
+  margin: 0;
+}
+
+.gm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-bright);
+  border-radius: 4px;
+  background: var(--ink-void);
+}
+
+/* A dark wash so the lines read against bright cloud and desert. */
+.gm-shade {
+  fill: rgba(4, 6, 12, 0.35);
+}
+
+.gm-grid line {
+  stroke: rgba(238, 242, 248, 0.22);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 4;
+}
+
+.gm-track,
+.gm-route,
+.gm-ring {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.gm-track {
+  stroke: var(--w-accent);
+  stroke-width: 2;
+}
+
+.gm-route {
+  stroke: var(--w-accent);
+  stroke-width: 2.5;
+}
+
+.gm-ring {
+  stroke: var(--w-warm);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.gm-point circle {
+  fill: var(--ink-void);
+  stroke: var(--type-hi);
+  stroke-width: 2;
+}
+
+.gm-start circle {
+  stroke: var(--w-accent);
+}
+
+.gm-centre circle {
+  stroke: var(--w-warm);
+}
+
+.gm-point text {
+  font-family: var(--font-mono);
+  /* The SVG is drawn 720 units wide and shown about 330 px wide on a phone, so
+     12 units come out near 5 px, too small to read. 22 units is about 10 px at
+     375 px wide; the desktop size above 40rem stays at 12 because there the
+     map is wider than 720 px and 12 units is already about 15 px. */
+  font-size: 22px;
+  fill: var(--type-hi);
+  paint-order: stroke;
+  stroke: var(--ink-void);
+  stroke-width: 3px;
+}
+
+.gm-legend {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--type);
+}
+
+.gm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gm-key {
+  flex: none;
+  width: 1.6rem;
+  height: 0;
+  border-top: 3px solid var(--w-accent);
+}
+
+.gm-key-ring {
+  border-top: 3px dashed var(--w-warm);
+}
+
+.gm-cap {
+  margin: 0.6rem 0 0;
+  max-width: 44rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--type-dim);
+}
+
+@media (min-width: 40rem) {
+  .gm-point text {
+    font-size: 12px;
+  }
+}

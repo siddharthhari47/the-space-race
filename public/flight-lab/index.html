@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/museum.css" />
+  <link rel="stylesheet" href="../assets/css/wing-map.css" />
   <script type="module" src="/assets/js/components/index.js"></script>
   <script type="module" src="/assets/js/systems/instruments.js"></script>
   <script type="module" src="/assets/js/pages/aircraft-world.js" defer></script>
@@ -22,12 +23,13 @@
     <!-- ================= WORLD HEADER ================= -->
     <section class="world-head frame">
       <p class="tag tag-accent">Wing 02 · 0 – 20 km</p>
-      <h1 class="world-title">Aircraft</h1>
+      <h1 class="world-title">Flight Lab</h1>
       <p class="world-lede">
         An aeroplane is an argument about air. How much of it you have, how fast you move
         through it, and what it does to you when you run short. Every aircraft ever built is a
         different answer, and they all fit on one chart.
       </p>
+      <p><a class="ctrl" href="#rooms">Open the wing map &darr;</a></p>
     </section>
 
     <section class="exhibit frame"><p class="tag tag-accent">Pick your problem</p><div class="mission-choices"><article class="mission-choice"><p class="tag">Mission 01 · Cargo</p><h2>The cargo has to go.</h2><p>Load one aircraft, fix its balance, then take that exact manifest to a 450 m runway. Your choices carry through.</p><a class="ctrl ctrl-primary" href="cargo-mission.html" data-mission-entry>Take the cargo mission →</a></article><article class="mission-choice"><p class="tag">Mission 02 · Departure window</p><h2>The cargo stays. Pick your air.</h2><p>Start with a fixed, balanced load. Test three temperatures against one 650 m runway. Find out what changes when the cargo cannot.</p><a class="ctrl" href="departure-window.html">Try the departure window →</a></article></div></section><section class="exhibit frame"><p class="tag tag-accent">New experiment · loading &amp; balance</p><h2 class="exhibit-title">Same aircraft. Same weight. Very different afternoon.</h2><p class="exhibit-sub">Move the passengers and baggage, then find out why where you put them matters.</p><a class="ctrl" href="loading-and-balance.html#loading">Please stop moving the luggage →</a></section>
@@ -113,144 +115,26 @@
       </p>
     </section>
 
-    <!-- ================= EXHIBIT 02: FIXED WING ================= -->
+    <!-- ================= EXHIBIT 02: WING MAP ================= -->
     <section class="exhibit frame" id="rooms">
       <div class="exhibit-head reveal">
         <span class="exhibit-index">02</span>
         <div>
-          <h2 class="exhibit-title">Fixed wing</h2>
+          <h2 class="exhibit-title">Wing map</h2>
           <p class="exhibit-sub">
-            The theory first, then the machines that put it to use.
+            Every page in this wing, grouped: the rooms, the 3D aircraft, and the missions.
           </p>
         </div>
       </div>
-
-      <div class="rooms reveal">
-        <a class="room room-flagship" href="aerodynamics.html">
-          <span class="room-num">A·01</span>
-          <h3 class="room-name">Aerodynamics</h3>
-          <p class="room-note">
-            A wind tunnel with a working section you control. Raise the angle of attack, watch
-            lift build and then collapse, and see where the flow gives up.
-          </p>
-          <span class="room-kind">Interactive · flagship</span>
-        </a>
-
-        <a class="room" href="atmosphere-and-altitude.html">
-          <span class="room-num">A·02</span>
-          <h3 class="room-name">Atmosphere &amp; Altitude</h3>
-          <p class="room-note">Scrub altitude through the ISA; watch indicated and true airspeed pull apart.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="flight-dynamics.html">
-          <span class="room-num">A·03</span>
-          <h3 class="room-name">Flight Dynamics</h3>
-          <p class="room-note">The V-n diagram — how hard you may pull an airframe, and how fast.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="aircraft-systems.html">
-          <span class="room-num">A·04</span>
-          <h3 class="room-name">Aircraft Systems</h3>
-          <p class="room-note">Fuel, hydraulics, electrics, bleed air — the unglamorous half.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="interactive-aircraft.html">
-          <span class="room-num">A·05</span>
-          <h3 class="room-name">Airliner, in 3D</h3>
-          <p class="room-note">A 777-300ER you can rotate and take apart, eighteen components deep.</p>
-          <span class="room-kind">Interactive · 3D</span>
-        </a>
-
-        <a class="room" href="commercial-aircraft.html">
-          <span class="room-num">A·06</span>
-          <h3 class="room-name">Commercial Aircraft</h3>
-          <p class="room-note">The Airbus and Boeing rivalry, and what it did to the aeroplanes.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="interactive-cargo-aircraft.html">
-          <span class="room-num">A·07</span>
-          <h3 class="room-name">Freighter, in 3D</h3>
-          <p class="room-note">High wing, rear ramp, four turboprops — and why cargo looks like this.</p>
-          <span class="room-kind">Interactive · 3D</span>
-        </a>
-
-        <a class="room" href="private-aviation.html">
-          <span class="room-num">A·08</span>
-          <h3 class="room-name">Private Aviation</h3>
-          <p class="room-note">General aviation and business jets, flying above the airline traffic.</p>
-          <span class="room-kind">Written</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= EXHIBIT 03: ROTORCRAFT ================= -->
-    <section class="exhibit frame" id="rotorcraft">
-      <div class="exhibit-head reveal">
-        <span class="exhibit-index">03</span>
-        <div>
-          <h2 class="exhibit-title">Rotorcraft</h2>
-          <p class="exhibit-sub">
-            Everything above needs a runway and a hundred knots before the wing works. A rotor
-            makes its own airspeed, which buys hover and costs almost everything else.
-          </p>
-        </div>
-      </div>
-
-      <div class="rooms reveal">
-        <a class="room" href="helicopter-aerodynamics.html">
-          <span class="room-num">R·01</span>
-          <h3 class="room-name">Helicopter Aerodynamics</h3>
-          <p class="room-note">Collective, cyclic, and how a rotor makes lift with the aircraft standing still.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="interactive-helicopter.html">
-          <span class="room-num">R·02</span>
-          <h3 class="room-name">Helicopter, in 3D</h3>
-          <p class="room-note">A Merlin MK2 — rotor head, swashplate, tail rotor, and why it needs all three.</p>
-          <span class="room-kind">Interactive · 3D</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= EXHIBIT 04: FAST JETS ================= -->
-    <section class="exhibit frame" id="fighters">
-      <div class="exhibit-head reveal">
-        <span class="exhibit-index">04</span>
-        <div>
-          <h2 class="exhibit-title">Fast jets</h2>
-          <p class="exhibit-sub">
-            Built to change energy state quickly rather than carry people cheaply. The far right
-            of that chart, where the rules change.
-          </p>
-        </div>
-      </div>
-
-      <div class="rooms reveal">
-        <a class="room" href="fighter-aircraft.html">
-          <span class="room-num">F·01</span>
-          <h3 class="room-name">What Makes a Fighter Different</h3>
-          <p class="room-note">Thrust-to-weight above one, afterburners, and pointing the exhaust sideways.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="interactive-fighter-aircraft.html">
-          <span class="room-num">F·02</span>
-          <h3 class="room-name">Fighter, in 3D</h3>
-          <p class="room-note">An Su-35 — intakes, thrust-vectoring nozzles, and every control surface.</p>
-          <span class="room-kind">Interactive · 3D</span>
-        </a>
+      <div class="reveal">
+        <wing-map data-wing="aircraft"></wing-map>
       </div>
     </section>
 
     <!-- ================= CROSS-WING ================= -->
     <section class="exhibit frame">
       <div class="exhibit-head reveal">
-        <span class="exhibit-index">05</span>
+        <span class="exhibit-index">03</span>
         <div>
           <h2 class="exhibit-title">The other wing</h2>
           <p class="exhibit-sub">

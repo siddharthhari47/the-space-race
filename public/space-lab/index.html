@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/museum.css" />
+  <link rel="stylesheet" href="../assets/css/wing-map.css" />
   <script type="module" src="/assets/js/components/index.js"></script>
   <script type="module" src="/assets/js/systems/instruments.js"></script>
   <script type="module" src="/assets/js/pages/space-world.js" defer></script>
@@ -22,13 +23,14 @@
     <!-- ================= WORLD HEADER ================= -->
     <section class="world-head frame">
       <p class="tag tag-accent">Wing 01 · 100 km and above</p>
-      <h1 class="world-title">Space</h1>
+      <h1 class="world-title">Space Lab</h1>
       <p><a href="../timeline/rocket-development.html">Rocket &amp; Space Shuttle development timeline →</a></p>
       <p class="world-lede">
         The hard part was never getting up there. A hundred kilometres is about an hour in a
         fast car, if you could drive straight up. The hard part is going sideways fast enough
         that when you fall, you keep missing.
       </p>
+      <p><a class="ctrl" href="#rooms">Open the wing map &darr;</a></p>
     </section>
 
     <!-- ================= EXHIBIT 01: ORBITS ================= -->
@@ -107,97 +109,19 @@
       </p>
     </section>
 
-    <!-- ================= EXHIBIT 02: ROOMS ================= -->
+    <!-- ================= EXHIBIT 02: WING MAP ================= -->
     <section class="exhibit frame" id="rooms">
       <div class="exhibit-head reveal">
         <span class="exhibit-index">02</span>
         <div>
-          <h2 class="exhibit-title">Rooms in this wing</h2>
+          <h2 class="exhibit-title">Wing map</h2>
           <p class="exhibit-sub">
-            Getting to orbit, staying there, and going further than orbit — in roughly that
-            order.
+            Every page in this wing, grouped. The rooms explain how things work; the experiments let you change a number and watch what follows.
           </p>
         </div>
       </div>
-
-      <div class="rooms reveal">
-        <a class="room room-flagship" href="rockets.html">
-          <span class="room-num">S·01</span>
-          <h3 class="room-name">Rockets</h3>
-          <p class="room-note">
-            Build a launch vehicle from stages and engines, then launch it and find out whether
-            it makes orbit. Most first attempts do not, and the reason is always the same
-            number.
-          </p>
-          <span class="room-kind">Interactive · flagship</span>
-        </a>
-
-        <a class="room" href="satellites.html">
-          <span class="room-num">S·02</span>
-          <h3 class="room-name">Satellites</h3>
-          <p class="room-note">Altitude, inclination, and the ground track that falls out of them.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="cubesats.html">
-          <span class="room-num">S·03</span>
-          <h3 class="room-name">CubeSats</h3>
-          <p class="room-note">Ten centimetres on a side, and a unit budget that refuses to negotiate.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="spacecraft.html">
-          <span class="room-num">S·04</span>
-          <h3 class="room-name">Spacecraft</h3>
-          <p class="room-note">Power, thermal, attitude control — what it takes to stay alive out there.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="space-stations.html">
-          <span class="room-num">S·05</span>
-          <h3 class="room-name">Space Stations</h3>
-          <p class="room-note">Living in orbit for months at a time, and the systems that allow it.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="planetary-missions.html">
-          <span class="room-num">S·06</span>
-          <h3 class="room-name">Planetary Missions</h3>
-          <p class="room-note">Rovers, landers and probes, and why the travel times are what they are.</p>
-          <span class="room-kind">Written</span>
-        </a>
-
-        <a class="room" href="mars-window.html">
-          <span class="room-num">S·07</span>
-          <h3 class="room-name">Hit the window to Mars</h3>
-          <p class="room-note">Pick a launch day, miss, and find out why Mars launches are about 26 months apart and the trip about 8.5 months.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-
-        <a class="room" href="solar-system-scale.html">
-          <span class="room-num">S·08</span>
-          <h3 class="room-name">The Solar System to scale</h3>
-          <p class="room-note">Walk from the Sun to Neptune with sizes and distances on one scale, and race a photon there at the real speed of light.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-        <a class="room" href="find-a-planet.html">
-          <span class="room-num">S·09</span>
-          <h3 class="room-name">Find a planet</h3>
-          <p class="room-note">Spot the dip in a star's light, measure it to get the planet's size, time the dips to get its year, and stack 400 days of data to find a planet the size of Earth.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-        <a class="room" href="reentry.html">
-          <span class="room-num">S·10</span>
-          <h3 class="room-name">Bring it home</h3>
-          <p class="room-note">Aim an Apollo capsule at the atmosphere on its way back from the Moon. Too shallow and it skips out, too steep and the load is too much: find the narrow way between, then see what rolling the lift does to it.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
-        <a class="room" href="iss-day.html">
-          <span class="room-num">S·11</span>
-          <h3 class="room-name">A day on the ISS</h3>
-          <p class="room-note">Throw something sideways from 400 km up and see why the crew float, watch sixteen sunrises go by in one crew day, then tap your own spot on the map to find when the station crosses your sky and is bright enough to see.</p>
-          <span class="room-kind">Interactive</span>
-        </a>
+      <div class="reveal">
+        <wing-map data-wing="space"></wing-map>
       </div>
     </section>
 

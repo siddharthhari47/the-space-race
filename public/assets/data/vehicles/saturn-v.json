@@ -1,0 +1,95 @@
+{
+  "id": "saturn-v",
+  "name": "Saturn V",
+  "wing": "space",
+  "group": "Rockets",
+  "tagline": "The rocket that sent the Apollo crews to the Moon, with its numbers taken from NASA's page for students.",
+  "readouts": [
+    {
+      "label": "Height",
+      "value": "111",
+      "unit": "m",
+      "note": "363 ft.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Mass at liftoff",
+      "value": "2.8 million",
+      "unit": "kg",
+      "note": "Fully fuelled. NASA gives 6.2 million pounds.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Thrust at launch",
+      "value": "34.5 million",
+      "unit": "newtons",
+      "note": "NASA gives 7.6 million pounds.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "To Earth orbit",
+      "value": "118,000",
+      "unit": "kg",
+      "note": "About. NASA gives 130 tons.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "To the Moon",
+      "value": "43,500",
+      "unit": "kg",
+      "note": "About. NASA gives 50 tons.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Stages",
+      "value": "3",
+      "unit": "stages",
+      "note": "On the Apollo missions. The Saturn V that launched Skylab had two.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Years flown",
+      "value": "1967 to 1973",
+      "unit": "",
+      "note": "The first launch was Apollo 4 in 1967 and the last was Skylab in 1973, both without a crew.",
+      "source": "nasa-saturn-v",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "map": {
+    "mode": "none",
+    "reason": "The NASA page behind these numbers gives the rocket's size, thrust and payload but no launch-site position or range, so any line drawn on a map would not come from a sourced figure."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "room",
+      "href": "/space-lab/rockets.html",
+      "title": "Rockets"
+    },
+    {
+      "kind": "exhibit",
+      "href": "/space-lab/reentry.html",
+      "title": "Bring it home"
+    },
+    {
+      "kind": "mission",
+      "href": "/index.html",
+      "title": "Apollo 11 tour (the homepage)"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-saturn-v",
+      "title": "What Was the Saturn V?",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/",
+      "publisher": "NASA STEM"
+    }
+  ]
+}

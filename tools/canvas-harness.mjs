@@ -247,6 +247,76 @@ async function reState(label) {
   }
 }
 
+/* ---------- Park a telescope at L2 canvas states ----------
+
+   The shapes pages/webb-l2.js hands its canvas, built from systems/webb-l2.js
+   so a model change that broke a view (a path with a NaN in it, an empty
+   trail) fails here without a browser. Releases, holds and the geometry are
+   real model runs. */
+const WL_STATES = [
+  "level 1 preview", "level 1 start", "level 1 running", "level 1 marks", "level 1 found", "level 2 start", "level 2 early", "level 2 drifting",
+  "level 2 held", "level 2 out", "level 3 allowed", "level 3 blocked",
+];
+
+async function wlState(label) {
+  const M = await import("../public/assets/js/systems/webb-l2.js");
+  const L = M.lagrange();
+  const toNd = (x, y) => [1 - M.MU + x / M.AU_KM, y / M.AU_KM];
+  const arrowsAt = (x, y) => {
+    const [a, b] = toNd(x, y);
+    const p = M.pulls(a, b, 0, 0);
+    const sc = (v) => [v[0] * M.A_UNIT_MS2, v[1] * M.A_UNIT_MS2];
+    return { sun: sc(p.sun), earth: sc(p.earth), frame: sc(p.frame), net: sc(p.net) };
+  };
+  const mm = (v) => (Math.hypot(v[0], v[1]) * 1000).toFixed(2);
+  const l1 = (x, y, marks, found) => {
+    const a = arrowsAt(x, y);
+    return {
+      mode: "l1", moonKm: M.MOON_ORBIT_KM, probe: { xKm: x, yKm: y }, dragging: false,
+      arrows: a, legend: { sun: mm(a.sun), earth: mm(a.earth), frame: mm(a.frame), net: mm(a.net) },
+      marks, run: null, found, l1Km: L.l1Km, l2Km: L.l2Km,
+    };
+  };
+  const mk = (x, y) => { const r = M.release(x, y); return { xKm: x, yKm: y, days: r.days, outcome: r.outcome, path: r.path }; };
+  const l2 = (hd, extra = {}) => ({
+    mode: "l2", boxKm: M.BOX_KM, pos: M.holdPosKm(hd), trail: hd.trail,
+    ahead: hd.outDay === null ? M.holdAhead(hd, 10) : null, out: hd.outDay !== null,
+    yearDays: Math.round(M.YEAR_DAYS), day: Math.min(Math.round(M.YEAR_DAYS), M.holdDay(hd)),
+    kicks: hd.kickLog.map((k) => k.t * M.TU_DAYS), nudges: hd.nudges.map((n) => n.t * M.TU_DAYS),
+    dv: hd.dvCms, nudgeCount: hd.nudges.length, flash: null, kickFlash: 0, ghostTrail: null,
+    unaided: M.unaidedYear().trail, speedCms: M.holdSpeedCms(hd), ...extra,
+  });
+  const l3 = (theta) => ({
+    mode: "l3", theta, allowed: theta >= M.FOR_MIN_DEG && theta <= M.FOR_MAX_DEG,
+    forMin: M.FOR_MIN_DEG, forMax: M.FOR_MAX_DEG, moonDeg: M.moonSpreadDeg(), haloDeg: M.REAL.earthSunMaxDeg,
+    skyPct: Math.round(M.skyFraction(M.FOR_MIN_DEG, M.FOR_MAX_DEG) * 1000) / 10,
+    leoAltKm: M.HUBBLE_ALT_KM, earthKm: M.EARTH_RADIUS_KM, leoHalfDeg: M.earthHalfAngleDeg(M.HUBBLE_ALT_KM),
+    leoSkyPct: Math.round(M.earthSkyFraction(M.HUBBLE_ALT_KM) * 100), leoMin: Math.round(M.lowOrbitPeriodMin(M.HUBBLE_ALT_KM)),
+  });
+  const none = { l1: false, l2: false };
+  switch (label) {
+    case "level 1 preview": return { ...l1(600000, 0, [], none), preview: true };
+    case "level 1 start": return l1(600000, 0, [], none);
+    case "level 1 running": {
+      // Part-way through a release that lingers, with the arrows on the moving probe.
+      const m = mk(L.l2Km + 15000, 5000);
+      const at = Math.floor((m.path.length - 1) * 0.6);
+      const [x, y] = m.path[at];
+      return { ...l1(x, y, [mk(600000, 0)], none), run: { path: m.path, at, day: at * M.SAMPLE_ND * M.TU_DAYS, fromX: m.xKm, fromY: m.yKm, leaveKm: M.LEAVE_KM } };
+    }
+    case "level 1 marks": return l1(-800000, 300000, [mk(600000, 0), mk(900000, 200000), mk(-400000, -300000), mk(1200000, -100000)], none);
+    case "level 1 found": return l1(L.l2Km + 20000, 0, [mk(L.l2Km, 0), mk(L.l1Km, 0), mk(L.l2Km + 60000, 30000)], { l1: true, l2: true });
+    case "level 2 start": return l2(M.makeHold());
+    case "level 2 drifting": { const h = M.makeHold(); M.advance(h, 120 / M.TU_DAYS, { stopAtExit: true }); return l2(h); }
+    case "level 2 held": { const h = M.autopilot(); return l2(h, { ghostTrail: M.unaidedYear().trail }); }
+    case "level 2 early": { const h = M.makeHold(); M.advance(h, 30 / M.TU_DAYS); return l2(h); }
+    case "level 2 out": { const h = M.unaidedYear(); return l2(h); }
+    case "level 3 allowed": return l3(110);
+    case "level 3 blocked": return l3(30);
+    default: throw new Error("unknown Webb L2 state " + label);
+  }
+}
+
 /* ---------- A day on the ISS canvas states ----------
 
    The shapes pages/iss-day.js hands its canvas, built here from
@@ -536,6 +606,15 @@ async function run() {
       mount: async (m, canvas) => {
         const st = await issState(label);
         return m.mountIssDay(canvas, { getState: () => st }).stage;
+      },
+    })),
+    // Park a telescope at L2, in each view the page can show.
+    ...WL_STATES.map((label) => ({
+      name: `webb-l2 (${label})`,
+      module: "../public/assets/js/experiences/webb-l2.js",
+      mount: async (m, canvas) => {
+        const st = await wlState(label);
+        return m.mountWebbL2(canvas, { getState: () => st }).stage;
       },
     })),
     {
@@ -877,6 +956,60 @@ ok    Stage clamps a backwards frame timestamp (dt = ${seen.map((d) => d.toFixed
     }
     if (bad) failures += bad;
     else console.log(`ok    iss-day labels: no overlaps, clipping or missing MODEL OUTPUT tag across ${runs} layouts`);
+  }
+
+  /* ---------- Park a telescope at L2: label overlap and clipping ----------
+
+     The same test as for the ISS page. The three views carry the pull
+     readouts, the box labels and the sky-sketch labels, and
+     on a phone the picture is stuck at the top of the screen at under half
+     its height. Every page state at the resting phone size, the stuck phone
+     size and the 1280 px size: fail on any overlap, any label box outside
+     the canvas, or a view without its MODEL OUTPUT tag. */
+  {
+    const boxOf = (t) => {
+      const left = t.align === "center" ? t.x - t.width / 2 : t.align === "right" ? t.x - t.width : t.x;
+      const top = t.base === "middle" ? t.y - t.size / 2 : t.base === "top" ? t.y : t.y - t.size;
+      return { left, right: left + t.width, top, bottom: top + t.size, str: t.str };
+    };
+    let bad = 0;
+    let runs = 0;
+    for (const [w, h, label] of [[343, 360, "375 resting"], [343, 336, "375 stuck"], [848, 576, "1280"]]) {
+      for (const state of WL_STATES) {
+        const dom = installDom({ width: w, height: h, dpr: 1 });
+        const canvas = dom.makeCanvas(w, h);
+        const mod = await import("../public/assets/js/experiences/webb-l2.js?lbl=" + Math.random());
+        const st = await wlState(state);
+        const stage = mod.mountWebbL2(canvas, { getState: () => st }).stage;
+        for (let i = 0; i < 3; i++) dom.step(16.7);
+        const before = canvas._rec.texts.length;
+        dom.step(16.7);
+        const frame = canvas._rec.texts.slice(before).map(boxOf).filter((b) => b.str !== "");
+        runs++;
+        if (frame.length === 0) { console.log(`FAIL  webb-l2 labels: no text drawn, ${state} @ ${label}`); bad++; }
+        if (!frame.some((b) => b.str === "MODEL OUTPUT")) {
+          console.log(`FAIL  webb-l2 ${state} @ ${label}: no MODEL OUTPUT label`);
+          bad++;
+        }
+        for (let i = 0; i < frame.length; i++) {
+          const a = frame[i];
+          if (a.left < 0 || a.top < 0 || a.right > w || a.bottom > h) {
+            console.log(`FAIL  webb-l2 labels, ${state} @ ${label}: "${a.str}" leaves the canvas`);
+            bad++;
+          }
+          for (let j = i + 1; j < frame.length; j++) {
+            const b = frame[j];
+            if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+              console.log(`FAIL  webb-l2 labels, ${state} @ ${label}: "${a.str}" overlaps "${b.str}"`);
+              bad++;
+            }
+          }
+        }
+        stage?.destroy?.();
+      }
+    }
+    if (bad) failures += bad;
+    else console.log(`ok    webb-l2 labels: no overlaps, clipping or missing MODEL OUTPUT tag across ${runs} layouts`);
   }
 
   console.log(failures === 0 ? "\nAll scenes clean." :`\n${failures} failing scene/size combinations.`);

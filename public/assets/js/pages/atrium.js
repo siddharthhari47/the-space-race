@@ -58,6 +58,14 @@ if (tourStart && tourControls) {
   // link, Tab moving focus to something below the fold), and that is a
   // takeover even though no wheel, touch or key event announced it.
   let lastSet = 0;
+  // The tour's own position, kept as a float and never read back from
+  // scrollY while the tour runs. The browser snaps the scroll offset to the
+  // device-pixel grid, and at a high refresh rate one frame's step is under a
+  // pixel (about 0.35 px at 240 Hz), so building each step from scrollY threw
+  // part of every step away and the losses added up: one headless
+  // Chrome recording had the autopilot covering 16 px/s instead of 83. Adding to our own number lets
+  // the fractions accumulate and scrollY just follows it.
+  let pos = 0;
   const destination = () => {
     const end = document.querySelector('[data-mission-end]');
     return Math.min(document.documentElement.scrollHeight - innerHeight,
@@ -74,8 +82,14 @@ if (tourStart && tourControls) {
     if (!running) return;
     const dt = previous ? Math.min((now - previous) / 1000, .05) : 0;
     previous = now;
+    // A jump that lands between two frames can reach this tick before its
+    // scroll event does, and setting pos now would throw the visitor back to
+    // where the tour was. scrollY only strays a pixel from lastSet on its own,
+    // so anything past the scroll listener's 40 px tolerance is a takeover.
+    if (Math.abs(scrollY - lastSet) > 40) { pause(); return; }
     const end = destination();
-    if (scrollY >= end - 2) {
+    // Test our own position: a snapped scrollY may never come within 2 px of end.
+    if (pos >= end - 2) {
       pause('The Moon. Worth the detour.');
       toggle.hidden = true;
       // The focused button was just hidden, which would drop focus to <body>
@@ -83,8 +97,9 @@ if (tourStart && tourControls) {
       exit.focus({ preventScroll: true });
       return;
     }
-    lastSet = Math.min(end, scrollY + speed * dt);
-    scrollTo({ top: lastSet, behavior: 'instant' });
+    pos = Math.min(end, pos + speed * dt);
+    lastSet = pos;
+    scrollTo({ top: pos, behavior: 'instant' });
     frame = requestAnimationFrame(tick);
   };
   const resume = () => {
@@ -95,7 +110,10 @@ if (tourStart && tourControls) {
     running = true;
     previous = 0;
     speed = Math.max(20, destination() / 180);
-    lastSet = scrollY;
+    // Start from wherever the visitor left the page, since they may have
+    // scrolled while the tour was paused.
+    pos = scrollY;
+    lastSet = pos;
     toggle.hidden = false;
     toggle.textContent = 'Pause tour';
     status.textContent = 'Apollo 11 · Autopilot on · Scroll to take over';

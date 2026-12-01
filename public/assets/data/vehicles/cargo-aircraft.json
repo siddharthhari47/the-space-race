@@ -1,0 +1,75 @@
+{
+  "id": "cargo-aircraft",
+  "name": "Cargo aircraft (generic)",
+  "wing": "aircraft",
+  "group": "Freighters",
+  "tagline": "A high-wing, four-propeller freighter model. It is not any real type, so it has no performance figures.",
+  "readouts": [
+    {
+      "label": "Engines",
+      "value": "4",
+      "unit": "turboprops",
+      "note": "Four propeller discs on the model.",
+      "source": "explorer",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Wing",
+      "value": "High, full span",
+      "unit": "",
+      "source": "explorer",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Markers on the model",
+      "value": "9",
+      "unit": "parts",
+      "note": "Seven sit on the model's own geometry; the flight deck and rear ramp are placed by estimate.",
+      "source": "explorer",
+      "retrieved": "2026-11-20"
+    }
+  ],
+  "map": {
+    "mode": "none",
+    "reason": "This model is a stylised shape, not a replica of a type, so it has no range, runway length or route that would be true. A map would need a number from a real aircraft. The cargo missions use their own teaching assumptions, listed on the References page, not this model's."
+  },
+  "model": {
+    "config": "cargo-aircraft",
+    "page": "/flight-lab/interactive-cargo-aircraft.html"
+  },
+  "links": [
+    {
+      "kind": "3D",
+      "href": "/flight-lab/interactive-cargo-aircraft.html",
+      "title": "Freighter, in 3D"
+    },
+    {
+      "kind": "mission",
+      "href": "/flight-lab/loading-and-balance.html",
+      "title": "Loading & Balance"
+    },
+    {
+      "kind": "mission",
+      "href": "/flight-lab/runway.html",
+      "title": "You have one runway"
+    },
+    {
+      "kind": "mission",
+      "href": "/flight-lab/cargo-mission.html",
+      "title": "Cargo mission"
+    },
+    {
+      "kind": "mission",
+      "href": "/flight-lab/departure-window.html",
+      "title": "Departure window"
+    }
+  ],
+  "sources": [
+    {
+      "id": "explorer",
+      "title": "Interactive Cargo Aircraft Explorer (page text and model description)",
+      "url": "/flight-lab/interactive-cargo-aircraft.html",
+      "publisher": "The Space Race"
+    }
+  ]
+}

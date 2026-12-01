@@ -1,0 +1,63 @@
+{
+  "note": "The list of vehicle dashboards. Read by components/vehicle-dashboard.js (the atlas), by the header menu check in tools/nav-check.mjs and by tools/vehicles-check.mjs. Each vehicle's facts, map and links are in its own file, named by id.",
+  "wings": {
+    "space": {
+      "label": "Space Lab",
+      "href": "/space-lab/index.html"
+    },
+    "aircraft": {
+      "label": "Flight Lab",
+      "href": "/flight-lab/index.html"
+    }
+  },
+  "vehicles": [
+    {
+      "id": "iss",
+      "name": "International Space Station",
+      "wing": "space",
+      "group": "Stations",
+      "tagline": "A crew of seven living in a lab larger than a six-bedroom house, going round the Earth about every 90 minutes.",
+      "href": "/vehicles/iss.html"
+    },
+    {
+      "id": "saturn-v",
+      "name": "Saturn V",
+      "wing": "space",
+      "group": "Rockets",
+      "tagline": "The rocket that sent the Apollo crews to the Moon, with its numbers taken from NASA's page for students.",
+      "href": "/vehicles/saturn-v.html"
+    },
+    {
+      "id": "hubble",
+      "name": "Hubble Space Telescope",
+      "wing": "space",
+      "group": "Telescopes",
+      "tagline": "A 2.4-metre telescope that goes round the Earth about every 95 minutes, above the air that blurs the view from the ground.",
+      "href": "/vehicles/hubble.html"
+    },
+    {
+      "id": "jwst",
+      "name": "James Webb Space Telescope",
+      "wing": "space",
+      "group": "Telescopes",
+      "tagline": "A telescope that follows the Earth round the Sun from 1.5 million km away, kept cold behind a five-layer sunshield.",
+      "href": "/vehicles/jwst.html"
+    },
+    {
+      "id": "b777-300er",
+      "name": "Boeing 777-300ER",
+      "wing": "aircraft",
+      "group": "Airliners",
+      "tagline": "The long twin-engine airliner, with its numbers taken from Boeing's own planning document.",
+      "href": "/vehicles/b777-300er.html"
+    },
+    {
+      "id": "cargo-aircraft",
+      "name": "Cargo aircraft (generic)",
+      "wing": "aircraft",
+      "group": "Freighters",
+      "tagline": "A high-wing, four-propeller freighter model. It is not any real type, so it has no performance figures.",
+      "href": "/vehicles/cargo-aircraft.html"
+    }
+  ]
+}

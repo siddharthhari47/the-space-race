@@ -1,0 +1,60 @@
+{
+  "note": "One entry per page of each wing. Read by components/wing-map.js to draw the maps on the two wing index pages, and by tools/nav-check.mjs. `span` is how many of 12 columns a region takes on a wide screen. `vehicles` are the ids of the vehicle dashboards (assets/data/vehicles/) that a page belongs to; tools/vehicles-check.mjs reads them.",
+  "kinds": {
+    "room": "Room",
+    "exhibit": "Exhibit",
+    "3D": "3D model",
+    "mission": "Mission",
+    "simulator": "Simulator"
+  },
+  "wings": {
+    "space": {
+      "title": "Space Lab",
+      "groups": [
+        { "id": "rooms", "label": "Rooms", "note": "Getting to orbit, staying there, and going further, in roughly that order.", "span": 6 },
+        { "id": "try-it", "label": "Try it", "note": "Short experiments. Change one number and see what follows.", "span": 6 }
+      ],
+      "pages": [
+        { "num": "S·01", "title": "Rockets", "href": "/space-lab/rockets.html", "desc": "Build a launch vehicle from stages and engines, fly it, and see whether it makes orbit.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v", "space-shuttle", "falcon-9"] },
+        { "num": "S·02", "title": "Satellites", "href": "/space-lab/satellites.html", "desc": "Altitude, inclination, and the ground track that falls out of them.", "group": "rooms", "kind": "room", "vehicles": ["hubble", "iss", "sputnik-vostok", "cubesat"] },
+        { "num": "S·03", "title": "CubeSats", "href": "/space-lab/cubesats.html", "desc": "Ten centimetres on a side, with an exploded view, a builder and live simulators.", "group": "rooms", "kind": "room", "vehicles": ["cubesat"] },
+        { "num": "S·04", "title": "Spacecraft", "href": "/space-lab/spacecraft.html", "desc": "Power, thermal, attitude control: what it takes to stay alive out there.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "num": "S·05", "title": "Space Stations", "href": "/space-lab/space-stations.html", "desc": "Living in orbit for months at a time, and the systems that allow it.", "group": "rooms", "kind": "room", "vehicles": ["iss"] },
+        { "num": "S·06", "title": "Planetary Missions", "href": "/space-lab/planetary-missions.html", "desc": "Rovers, landers and probes, and why the travel times are what they are.", "group": "rooms", "kind": "room", "vehicles": ["voyager-mars"] },
+        { "num": "S·07", "title": "Hit the window to Mars", "href": "/space-lab/mars-window.html", "desc": "Pick a launch day, miss, and find out why Mars launches are about 26 months apart.", "group": "try-it", "kind": "exhibit", "vehicles": ["voyager-mars"] },
+        { "num": "S·08", "title": "The Solar System to scale", "href": "/space-lab/solar-system-scale.html", "desc": "Walk from the Sun to Neptune on one scale and race a photon there at the real speed of light.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
+        { "num": "S·09", "title": "Find a planet", "href": "/space-lab/find-a-planet.html", "desc": "Spot the dip in a star's light, then measure the planet's size and time its year.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
+        { "num": "S·10", "title": "Bring it home", "href": "/space-lab/reentry.html", "desc": "Aim an Apollo capsule at the atmosphere on its way back from the Moon: too shallow skips, too steep overloads.", "group": "try-it", "kind": "exhibit", "vehicles": ["saturn-v"] },
+        { "num": "S·11", "title": "A day on the ISS", "href": "/space-lab/iss-day.html", "desc": "Sixteen sunrises in one crew day, and when the station crosses your sky.", "group": "try-it", "kind": "exhibit", "vehicles": ["iss"] },
+        { "num": "S·12", "title": "Park a telescope at L2", "href": "/space-lab/webb-l2.html", "desc": "Drop a probe on the Sun-Earth line and see where it stays, then park one at L2 for a year with as little thruster as you can.", "group": "try-it", "kind": "exhibit", "vehicles": ["jwst"] }
+      ]
+    },
+    "aircraft": {
+      "title": "Flight Lab",
+      "groups": [
+        { "id": "rooms", "label": "Rooms", "note": "The theory first, then the machines that put it to use.", "span": 6 },
+        { "id": "3d", "label": "3D aircraft", "note": "Models you can rotate and take apart.", "span": 3 },
+        { "id": "missions", "label": "Missions", "note": "Experiments that carry your decisions from one to the next.", "span": 3 }
+      ],
+      "pages": [
+        { "title": "Aerodynamics", "href": "/flight-lab/aerodynamics.html", "desc": "A wind tunnel you control: raise the angle of attack and watch lift build and then collapse.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "title": "Atmosphere & Altitude", "href": "/flight-lab/atmosphere-and-altitude.html", "desc": "Scrub altitude through the standard atmosphere and watch indicated and true airspeed pull apart.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "title": "Flight Dynamics", "href": "/flight-lab/flight-dynamics.html", "desc": "The V-n diagram: how hard you may pull an airframe, and how fast.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "title": "Aircraft Systems", "href": "/flight-lab/aircraft-systems.html", "desc": "Fuel, hydraulics, electrics, bleed air: the unglamorous half.", "group": "rooms", "kind": "room", "vehicles": ["b777-300er"] },
+        { "title": "Commercial Aircraft", "href": "/flight-lab/commercial-aircraft.html", "desc": "The Airbus and Boeing rivalry, and what it did to the aeroplanes.", "group": "rooms", "kind": "room", "vehicles": ["b777-300er"] },
+        { "title": "Military Aircraft", "href": "/flight-lab/military-aircraft.html", "desc": "Technology proven under military budgets before it reached airliners: the Me 262, the Bell X-1, the F-117.", "group": "rooms", "kind": "room", "vehicles": ["su-35"] },
+        { "title": "Private Aviation", "href": "/flight-lab/private-aviation.html", "desc": "General aviation and business jets, flying above the airline traffic.", "group": "rooms", "kind": "room", "vehicles": ["private-ga"] },
+        { "title": "Helicopter Aerodynamics", "href": "/flight-lab/helicopter-aerodynamics.html", "desc": "Collective, cyclic, and how a rotor makes lift with the aircraft standing still.", "group": "rooms", "kind": "room", "vehicles": ["merlin-mk2"] },
+        { "title": "What Makes a Fighter Different", "href": "/flight-lab/fighter-aircraft.html", "desc": "Thrust-to-weight above one, afterburners, and pointing the exhaust sideways.", "group": "rooms", "kind": "room", "vehicles": ["su-35"] },
+        { "title": "Airliner, in 3D", "href": "/flight-lab/interactive-aircraft.html", "desc": "A 777-300ER you can rotate and take apart, eighteen components deep.", "group": "3d", "kind": "3D", "vehicles": ["b777-300er"] },
+        { "title": "Freighter, in 3D", "href": "/flight-lab/interactive-cargo-aircraft.html", "desc": "High wing, rear ramp, four turboprops, and why cargo aircraft look like this.", "group": "3d", "kind": "3D", "vehicles": ["cargo-aircraft"] },
+        { "title": "Helicopter, in 3D", "href": "/flight-lab/interactive-helicopter.html", "desc": "A Merlin MK2: rotor head, swashplate, tail rotor, and why it needs all three.", "group": "3d", "kind": "3D", "vehicles": ["merlin-mk2"] },
+        { "title": "Fighter, in 3D", "href": "/flight-lab/interactive-fighter-aircraft.html", "desc": "An Su-35: intakes, thrust-vectoring nozzles, and every control surface.", "group": "3d", "kind": "3D", "vehicles": ["su-35"] },
+        { "title": "Loading & Balance", "href": "/flight-lab/loading-and-balance.html", "desc": "Move the passengers and baggage, then find out why where you put them matters.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
+        { "title": "You have one runway", "href": "/flight-lab/runway.html", "desc": "Hot day, heavy aircraft: find out which runs out first, your problems or your runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
+        { "title": "Cargo mission", "href": "/flight-lab/cargo-mission.html", "desc": "Load one aircraft, fix its balance, then take that manifest to a 450 m runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
+        { "title": "Departure window", "href": "/flight-lab/departure-window.html", "desc": "Test one fixed, balanced load at three temperatures against a 650 m runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] }
+      ]
+    }
+  }
+}

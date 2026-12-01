@@ -1,0 +1,301 @@
+/* Wing maps (components/wing-map.js).
+
+   The markup is a nested list, so everything here is drawing on top of it:
+   a region is a ruled box with its name in the top edge, the nodes in it sit
+   on a thin line like stops on a route, and the shape of the stop says what
+   kind of page it is (text says it as well, so colour and shape are never the
+   only signal). Under 640 px all of that is switched off and the same list
+   reads as a plain grouped list. */
+
+.wm {
+  display: block;
+  --wm-line: var(--rule-bright, #2a3852);
+}
+
+.wm ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wm-status {
+  color: var(--type-dim, #8592a8);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ---------- Legend ---------- */
+.wm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-bottom: 1rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--type-dim, #8592a8);
+}
+
+.wm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Regions ---------- */
+.wm-regions {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.4rem 1rem;
+}
+
+.wm-region {
+  grid-column: span var(--wm-span, 6);
+  position: relative;
+  border: 1px solid var(--rule);
+  background: var(--ink-deep);
+  padding: 1.1rem 1.1rem 0.6rem;
+  min-width: 0;
+}
+
+/* Corner ticks, so a region reads as an area on a plan. */
+.wm-region::before,
+.wm-region::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--w-accent);
+  pointer-events: none;
+}
+
+.wm-region::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.wm-region::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.wm-region-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--type-hi);
+  margin: 0 0 0.2rem;
+}
+
+.wm-region-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--type-dim, #8592a8);
+  margin: 0 0 0.9rem;
+  max-width: 52ch;
+}
+
+/* ---------- Nodes ---------- */
+.wm-nodes {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Two columns fill top to bottom so each one is a single unbroken line. */
+.wm-nodes[data-cols="2"] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(var(--wm-rows), auto);
+  grid-auto-flow: column;
+  column-gap: 1rem;
+}
+
+.wm-item {
+  position: relative;
+  min-width: 0;
+}
+
+/* The line the stops sit on. Each item draws its own piece, so a column of
+   items joins up without any item needing to know about the others. */
+.wm-item::before {
+  content: "";
+  position: absolute;
+  left: 0.82rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--wm-line);
+}
+
+.wm-item.wm-first::before {
+  top: 1.35rem;
+}
+
+.wm-item.wm-last::before {
+  bottom: calc(100% - 1.35rem);
+}
+
+.wm-node {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  column-gap: 0.7rem;
+  align-items: start;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem 0.75rem 0;
+  color: var(--type);
+  text-decoration: none;
+  position: relative;
+}
+
+.wm-node:hover,
+.wm-node:focus-visible {
+  text-decoration: none;
+}
+
+.wm-node:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: -2px;
+}
+
+.wm-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.wm-head {
+  display: flex;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--type-faint);
+  line-height: 1.3;
+  min-height: 0.8rem;
+}
+
+.wm-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--type-hi);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.wm-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--type-dim, #8592a8);
+}
+
+.wm-node:hover .wm-name,
+.wm-node:focus-visible .wm-name {
+  color: var(--w-accent);
+}
+
+.wm-node:hover .wm-mark,
+.wm-node:focus-visible .wm-mark {
+  background-color: var(--w-accent);
+}
+
+/* ---------- Kind markers ----------
+   Room: open square. Exhibit: filled circle. 3D model: diamond.
+   Mission: triangle. Simulator: ring. */
+.wm-mark {
+  display: block;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.15rem 0 0 0.3rem;
+  background-color: var(--ink-deep);
+  border: 2px solid var(--w-accent);
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+
+.wm-mark[data-kind="exhibit"],
+[data-kind="exhibit"] > .wm-mark {
+  border-radius: 50%;
+  background-color: var(--w-accent);
+}
+
+.wm-mark[data-kind="3D"],
+[data-kind="3D"] > .wm-mark {
+  transform: rotate(45deg) scale(0.82);
+  background-color: var(--w-accent);
+}
+
+.wm-mark[data-kind="mission"],
+[data-kind="mission"] > .wm-mark {
+  border: 0;
+  background-color: var(--w-accent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.wm-mark[data-kind="simulator"],
+[data-kind="simulator"] > .wm-mark {
+  border-radius: 50%;
+  border-width: 3px;
+}
+
+/* In the legend the marker stands alone, so it needs no gutter offset. */
+.wm-legend .wm-mark {
+  margin: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* ---------- Narrow: a grouped list ---------- */
+@media (max-width: 899px) {
+  .wm-region {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .wm-regions {
+    display: block;
+  }
+
+  .wm-region {
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-bottom: 1.6rem;
+  }
+
+  .wm-region::before,
+  .wm-region::after,
+  .wm-item::before {
+    display: none;
+  }
+
+  .wm-region-title {
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--w-accent);
+  }
+
+  .wm-nodes,
+  .wm-nodes[data-cols="2"] {
+    display: block;
+  }
+
+  .wm-node {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wm-legend {
+    display: none;
+  }
+}

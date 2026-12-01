@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park a telescope at L2 — The Space Race</title>
+  <meta name="description" content="Why the James Webb Space Telescope sits near a point 1.5 million km from Earth. Guess first, then drop a probe along the Sun-Earth line and watch where it stays, try to keep one parked for a simulated year with tiny thruster nudges, and see why one sunshield is enough." />
+  <link rel="icon" href="../assets/images/logo-header.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/museum.css" />
+  <link rel="stylesheet" href="../assets/css/vehicle-dashboard.css" />
+  <link rel="stylesheet" href="../assets/css/webb-l2.css" />
+  <script type="module" src="/assets/js/components/index.js"></script>
+  <script type="module" src="/assets/js/systems/instruments.js"></script>
+  <script type="module" src="/assets/js/pages/webb-l2.js" defer></script>
+</head>
+<body data-world="space">
+  <site-header current="space-lab"></site-header>
+
+  <main>
+    <section class="world-head frame wl-head">
+      <a class="back-link" href="index.html">&larr; Space</a>
+      <p class="part-of">Part of: <a href="/vehicles/jwst.html">James Webb Space Telescope</a></p>
+      <p class="tag tag-accent">S·12</p>
+      <h1 class="world-title">Park a telescope at L2</h1>
+      <p class="world-lede">
+        The James Webb Space Telescope does not orbit the Earth. It follows the Earth round
+        the Sun from a point about 1.5 million km out, on the side away from the Sun. Why
+        there? Drop a probe on the line between the Sun and the Earth and see where it
+        stays, try to keep one parked with tiny thruster nudges, then see what that spot
+        does for a sunshield.
+      </p>
+    </section>
+
+    <!-- ================= EXHIBIT 01: THE POINT ================= -->
+    <section class="exhibit frame wl-exhibit" id="point">
+      <div class="orbit-lab wl-lab">
+        <div class="stage wl-stage" data-level="predict">
+          <canvas id="wl-canvas" role="img" aria-label="The line from the Sun to the Earth, seen from a frame that turns with the Earth, with the Earth in the middle and a dashed circle for the Moon's orbit."></canvas>
+        </div>
+
+        <div class="panel wl-panel">
+          <div class="panel-head">
+            <span>Park a telescope at L2</span>
+            <span data-status>Predict</span>
+          </div>
+          <div class="panel-body">
+
+            <div class="wl-step" data-step="predict">
+              <h2 class="wl-q" tabindex="-1">Three guesses before you start</h2>
+              <p class="panel-note">
+                This is a <strong>simplified model</strong>: only the Sun and the Earth pull on
+                the probe (the Moon is left out), both on circles, all in one flat plane. Every
+                number the exhibit works out is a model value and is marked as one. Your answers
+                are kept until the end.
+              </p>
+              <div class="wl-ask">
+                <p class="wl-ask-q" id="q-dist">The James Webb Space Telescope is about this far from the Earth</p>
+                <div class="wl-options wl-options-2" role="group" aria-labelledby="q-dist">
+                  <button class="ctrl wl-opt" type="button" data-q="dist" data-v="leo" aria-pressed="false">a few hundred km, like Hubble</button>
+                  <button class="ctrl wl-opt" type="button" data-q="dist" data-v="moon" aria-pressed="false">about the Moon's distance, 384,000 km</button>
+                  <button class="ctrl wl-opt" type="button" data-q="dist" data-v="l2" aria-pressed="false">about 1.5 million km</button>
+                  <button class="ctrl wl-opt" type="button" data-q="dist" data-v="sun" aria-pressed="false">about 150 million km, as far as the Sun</button>
+                </div>
+              </div>
+              <div class="wl-ask">
+                <p class="wl-ask-q" id="q-drift">If its thrusters never fired, Webb would</p>
+                <div class="wl-options wl-options-2" role="group" aria-labelledby="q-drift">
+                  <button class="ctrl wl-opt" type="button" data-q="drift" data-v="stay" aria-pressed="false">stay where it is for ever</button>
+                  <button class="ctrl wl-opt" type="button" data-q="drift" data-v="drift" aria-pressed="false">slowly drift away</button>
+                  <button class="ctrl wl-opt" type="button" data-q="drift" data-v="earth" aria-pressed="false">fall straight back to the Earth</button>
+                  <button class="ctrl wl-opt" type="button" data-q="drift" data-v="sun" aria-pressed="false">be pulled into the Sun</button>
+                </div>
+              </div>
+              <div class="wl-ask">
+                <p class="wl-ask-q" id="q-shield">One sunshield is enough to keep Webb cold because</p>
+                <div class="wl-options wl-options-1" role="group" aria-labelledby="q-shield">
+                  <button class="ctrl wl-opt" type="button" data-q="shield" data-v="same" aria-pressed="false">the Sun, the Earth and the Moon are all on the same side of it</button>
+                  <button class="ctrl wl-opt" type="button" data-q="shield" data-v="shadow" aria-pressed="false">L2 is in the Earth's shadow, so there is no sunlight to block</button>
+                  <button class="ctrl wl-opt" type="button" data-q="shield" data-v="faint" aria-pressed="false">only the Sun matters; the Earth and Moon are too faint to bother it</button>
+                  <button class="ctrl wl-opt" type="button" data-q="shield" data-v="three" aria-pressed="false">it has one shield for each of the three, folded into one</button>
+                </div>
+              </div>
+              <button class="ctrl ctrl-primary wl-go" type="button" data-start disabled>Start level 1</button>
+            </div>
+
+            <div class="wl-step" data-step="l1" hidden>
+              <h2 class="wl-q" tabindex="-1">Level 1: where does it stay?</h2>
+              <p class="panel-note">
+                The picture turns with the Earth, so the Earth and the Sun stand still and the
+                Sun is off the left edge. One probe is held at rest here. <strong>Drag it, or use the
+                sliders or arrow keys, then let go</strong> and watch where it goes. Every release leaves a
+                mark: red if it was gone within 20 days, amber up to 90, green longer.
+                A run ends when the probe is 150,000 km from where you let go (the dashed
+                circle; the exhibit's own rule), and the clock beside it counts the days.
+                Touching the picture lets the probe go as soon as you lift your finger, so scroll
+                from the panel below. The arrows are the pulls on the probe, to a square-root scale so the small one can be
+                seen. The white one is the total. Where does the total fall to nothing?
+              </p>
+              <lab-control name="px" label="Along the Sun-Earth line (+ is away from the Sun)" unit="thousand km" min="-2000" max="2000" step="1" value="600"></lab-control>
+              <lab-control name="py" label="Off the line, sideways" unit="thousand km" min="-1000" max="1000" step="1" value="0"></lab-control>
+              <div class="wl-row">
+                <button class="ctrl ctrl-primary" type="button" data-release>Let go</button>
+                <button class="ctrl" type="button" data-skip-run>Skip the wait</button>
+              </div>
+              <p class="wl-text wl-shot" data-shot role="status" aria-live="polite"></p>
+              <p class="panel-note wl-hint" data-hint hidden></p>
+              <p class="wl-legend" aria-hidden="true"><span class="wl-k wl-k-short">&#9679; gone in under 20 days</span> <span class="wl-k wl-k-mid">&#9679; under 90</span> <span class="wl-k wl-k-long">&#9679; longer</span></p>
+              <button class="ctrl wl-leo" type="button" data-show-points hidden>Show me where the model puts them</button>
+              <p class="wl-text wl-why" data-why hidden></p>
+              <button class="ctrl wl-go" type="button" data-to-l2 disabled>Next: keep it parked (locked)</button>
+            </div>
+
+            <div class="wl-step" data-step="l2" hidden>
+              <h2 class="wl-q" tabindex="-1">Level 2: keep it parked</h2>
+              <p class="panel-note">
+                <strong>Keep the probe in the green box for a year</strong> and use as little
+                thruster as you can. Each nudge changes its speed by 2 cm/s.
+              </p>
+              <div class="wl-row">
+                <button class="ctrl ctrl-primary" type="button" data-play aria-pressed="false">Play</button>
+                <button class="ctrl" type="button" data-step7>Advance 7 days</button>
+                <button class="ctrl" type="button" data-step30>Advance 30 days</button>
+              </div>
+              <div class="wl-pad" role="group" aria-label="Thruster nudges, 2 centimetres a second each">
+                <button class="ctrl wl-nudge wl-nudge-up" type="button" data-nudge="+y" aria-label="Nudge up, 2 centimetres a second">&#9650;</button>
+                <button class="ctrl wl-nudge wl-nudge-left" type="button" data-nudge="-x" aria-label="Nudge left, toward the Earth and the Sun, 2 centimetres a second">&#9664;</button>
+                <button class="ctrl wl-nudge wl-nudge-right" type="button" data-nudge="+x" aria-label="Nudge right, away from the Earth and the Sun, 2 centimetres a second">&#9654;</button>
+                <button class="ctrl wl-nudge wl-nudge-down" type="button" data-nudge="-y" aria-label="Nudge down, 2 centimetres a second">&#9660;</button>
+              </div>
+              <lab-control name="speed2" label="Speed" unit="days per second" min="1" max="12" step="1" value="5"></lab-control>
+              <p class="panel-note">Arrow keys nudge too, when the picture or a button has the focus.</p>
+              <p class="panel-note">
+                The picture is a box about 200 km across, centred on L2, with the Earth
+                1.5 million km off the left edge. The probe starts exactly at L2. About every 21
+                days something nudges it a little (this exhibit's own random kicks, the same
+                every time you try). Left alone it drifts out. The hollow ring shows where it will be
+                in 10 days if nothing more happens.
+              </p>
+              <p class="wl-text wl-score" data-l2-score role="status" aria-live="polite"></p>
+              <p class="wl-text" data-l2-model></p>
+              <div class="wl-row" data-l2-after hidden>
+                <button class="ctrl" type="button" data-retry>Try again</button>
+                <button class="ctrl" type="button" data-show-unaided aria-pressed="false">Show no nudges</button>
+              </div>
+              <button class="ctrl" type="button" data-show-auto hidden>Show a tidy rule's path</button>
+              <p class="wl-text wl-real" data-l2-real hidden></p>
+              <button class="ctrl wl-go" type="button" data-to-l3 disabled>Next: one shield (finish a year first)</button>
+            </div>
+
+            <div class="wl-step" data-step="l3" hidden>
+              <h2 class="wl-q" tabindex="-1">Level 3: one shield</h2>
+              <p class="panel-note">
+                Two top-down sketches, directions only, not distances. Above, Webb at L2: the Sun,
+                the Earth and the Moon all lie in the one narrow wedge behind the shield.
+                Below, a telescope in low orbit, where the Earth is a large part of the sky and the Sun goes round
+                it every lap. <strong>Turn the telescope</strong> (drag the top sketch, use the slider, or the
+                left and right arrow keys) and find the edges of where Webb is allowed to look.
+                The exhibit does not work out why the limits are where they are; it takes them from STScI.
+              </p>
+              <lab-control name="theta" label="Angle from the Sun" unit="&deg;" min="0" max="180" step="1" value="60"></lab-control>
+              <p class="wl-text wl-l3" data-l3-text role="status" aria-live="polite"></p>
+              <p class="wl-text" data-l3-leo></p>
+              <button class="ctrl ctrl-primary wl-go" type="button" data-finish disabled>See how you did (find both edges first)</button>
+            </div>
+
+            <div class="wl-step" data-step="done" hidden>
+              <h2 class="result-verdict wl-q" data-state="good" tabindex="-1">That was a parking job</h2>
+              <p class="wl-text" data-done-text></p>
+              <div class="ctrl-row">
+                <a class="ctrl ctrl-primary" href="#results">See the results</a>
+                <button class="ctrl" type="button" data-restart>Play again</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-caption">
+        <span><strong>Simplified model</strong> the Sun and the Earth only (no Moon), circular orbits in one plane, no sunlight pressure on the probe</span>
+        <span><strong>Not Webb's orbit</strong> the real Webb flies a large halo orbit round L2, not on the point</span>
+        <span><a href="/references/index.html#webb-l2">Sources and constants</a></span>
+      </div>
+
+      <p class="wl-skip"><a href="#results" data-show-results>Skip the game and read the results</a></p>
+
+      <div class="visually-hidden" role="status" aria-live="polite" data-live></div>
+    </section>
+
+    <!-- ================= EXHIBIT 02: RESULTS ================= -->
+    <section class="exhibit frame wl-results" id="results" hidden>
+      <div class="exhibit-head">
+        <span class="exhibit-index">02</span>
+        <div>
+          <h2 class="exhibit-title" tabindex="-1">What you found</h2>
+        </div>
+      </div>
+
+      <div class="exhibit-body">
+        <p class="wl-score-line" data-score-line></p>
+        <div class="wl-scores">
+          <div class="wl-pred" data-score="dist">
+            <span class="wl-pred-label">How far out</span>
+            <p class="wl-text" data-score-text></p>
+          </div>
+          <div class="wl-pred" data-score="drift">
+            <span class="wl-pred-label">With no thrusters</span>
+            <p class="wl-text" data-score-text></p>
+          </div>
+          <div class="wl-pred" data-score="shield">
+            <span class="wl-pred-label">Why one shield</span>
+            <p class="wl-text" data-score-text></p>
+          </div>
+        </div>
+
+        <p class="note">
+          Seen from a frame that turns once a year with the Earth, the Sun and the Earth
+          stand still, and a probe feels three things: the Sun's pull, the Earth's pull, and
+          a push from the turning itself (the same one that throws you outward on a roundabout).
+          On the line through the Sun and the Earth there are three points where
+          the three add up to nothing. A probe placed there at rest stays at rest, so it goes round the Sun
+          once a year in step with the Earth. L2 is the one on the far side, and in this model it is
+          about 1.5 million km out.
+        </p>
+
+        <p class="note">
+          It is not a place to sit, though. On level 2 you saw a probe at L2 drift off however carefully it
+          was placed: a small error grows, in the model by a factor of two about every 16 days. NASA calls
+          these points metastable and says things at them drift away unless given small regular thrusts.
+          That is why Webb has a station-keeping plan, and why the real one flies a large halo orbit around
+          L2, not on it.
+        </p>
+
+        <p class="note">
+          Level 3 is the reason for the spot. Seen from L2 the Sun, the Earth and the Moon are all behind the
+          shield. In low orbit the Earth is a big part of the sky and goes round you every lap, so no shield
+          pointing one way could keep all three off. NASA says the sunshield works because the Sun, the Earth
+          and the Moon are all in the same direction from Webb, and notes that Hubble goes in and out of the
+          Earth's shadow every 90 minutes.
+        </p>
+
+        <div class="data-table-wrap">
+          <table class="data-table wl-table">
+            <caption class="visually-hidden">Numbers from this page's model next to numbers from NASA and STScI</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col" class="num">Model value</th>
+                <th scope="col" class="num">Real number</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody data-table></tbody>
+          </table>
+        </div>
+        <p class="wl-table-note">
+          Model values are worked out on this page and are not measurements of Webb. The
+          box on level 2, the size of a nudge, the size and seed of the disturbances and the
+          100,000 and 150,000 km rules on level 1 are this exhibit's own, chosen so a game of a
+          few minutes is possible. The disturbances are far smaller than Webb's real ones, so
+          the yearly delta-v you used is not comparable with Webb's.
+        </p>
+
+        <p class="note">
+          What the model leaves out: the Moon (the Earth is used alone), the other planets,
+          the push of sunlight on the sunshield (STScI says it raises the real station-keeping
+          rate), the tilt of the real orbit, and Webb's halo, which is a three-dimensional path of its
+          own. The probe is a point with no attitude.
+        </p>
+
+        <p class="finding">
+          L2 is a balance point where one shield covers the Sun, Earth and Moon, but a balance
+          that has to be tended: leave it alone and an error doubles about every 16 days.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

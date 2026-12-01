@@ -25,7 +25,12 @@ function buildCard(meta) {
   } else {
     card.setAttribute("status", "coming-soon");
   }
-  card.textContent = meta.description || "";
+  // Several simulators are also embedded in a lab room. Say so on the card, in
+  // plain text: the card is already one link, and a link inside a link is not
+  // valid HTML.
+  const where = (meta.alsoIn || []).map((r) => r.label).join(" and ");
+  const also = where ? ` Also inside ${where}.` : "";
+  card.textContent = (meta.description || "") + also;
   return card;
 }
 

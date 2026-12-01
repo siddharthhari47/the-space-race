@@ -1,0 +1,116 @@
+{
+  "id": "iss",
+  "name": "International Space Station",
+  "wing": "space",
+  "group": "Stations",
+  "tagline": "A crew of seven living in a lab larger than a six-bedroom house, going round the Earth about every 90 minutes.",
+  "readouts": [
+    {
+      "label": "Altitude",
+      "value": "370 to 460",
+      "unit": "km",
+      "note": "It sinks and is boosted back up, so there is no single figure.",
+      "source": "nasa-iss",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Inclination",
+      "value": "51.6",
+      "unit": "degrees",
+      "source": "nasa-iss",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Orbital period",
+      "value": "90 to 93",
+      "unit": "minutes",
+      "min": 90,
+      "max": 93,
+      "note": "NASA's range. A circular orbit at 370 km takes 91.9 minutes and one at 460 km takes 93.8, worked out here from the standard two-body formula, so the range is approximate.",
+      "source": "nasa-eol",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Speed",
+      "value": "about 5",
+      "unit": "miles per second",
+      "note": "NASA's rounded figure. A circular orbit at these heights is about 7.7 km/s, worked out here, not NASA's number.",
+      "source": "nasa-facts",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Crew",
+      "value": "7",
+      "unit": "people",
+      "note": "Often more for a few days at a handover.",
+      "source": "nasa-iss",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Mass",
+      "value": "419,725",
+      "unit": "kg",
+      "note": "NASA gives 925,335 pounds. NASA's other station page rounds this to over 400,000 kg; the figure changes as vehicles come and go.",
+      "source": "nasa-facts",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Pressurised volume",
+      "value": "1,005",
+      "unit": "cubic metres",
+      "note": "NASA gives 35,491 cubic feet. NASA's other station page rounds this to about 900 cubic metres; the figure changes as vehicles come and go.",
+      "source": "nasa-facts",
+      "retrieved": "2026-11-20"
+    }
+  ],
+  "map": {
+    "mode": "track",
+    "altKm": 415,
+    "incDeg": 51.6,
+    "orbits": 3,
+    "caption": "Computed from a circular-orbit model, not live. The altitude is 415 km, the middle of NASA's 370 to 460 km range (the A day on the ISS exhibit uses 400 km, its own choice), and the inclination is NASA's 51.6 degrees. The start point is arbitrary. The real station's track is not exactly this: its height changes and a real prediction uses its current orbit. For real sighting times, use NASA's Spot the Station (spotthestation.nasa.gov)."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "room",
+      "href": "/space-lab/space-stations.html",
+      "title": "Space Stations"
+    },
+    {
+      "kind": "room",
+      "href": "/space-lab/satellites.html",
+      "title": "Satellites"
+    },
+    {
+      "kind": "exhibit",
+      "href": "/space-lab/iss-day.html",
+      "title": "A day on the ISS"
+    },
+    {
+      "kind": "simulator",
+      "href": "/playground/docking-simulator.html",
+      "title": "Docking simulator"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-iss",
+      "title": "International Space Station",
+      "url": "https://www.nasa.gov/reference/international-space-station/",
+      "publisher": "NASA"
+    },
+    {
+      "id": "nasa-facts",
+      "title": "International Space Station Facts and Figures",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "publisher": "NASA"
+    },
+    {
+      "id": "nasa-eol",
+      "title": "Space Station Orbit Tutorial",
+      "url": "https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm",
+      "publisher": "NASA Johnson Space Center, Earth Science and Remote Sensing Unit"
+    }
+  ]
+}

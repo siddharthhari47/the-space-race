@@ -1,0 +1,89 @@
+{
+  "id": "jwst",
+  "name": "James Webb Space Telescope",
+  "wing": "space",
+  "group": "Telescopes",
+  "tagline": "A telescope that follows the Earth round the Sun from 1.5 million km away, kept cold behind a five-layer sunshield.",
+  "readouts": [
+    {
+      "label": "Distance from Earth",
+      "value": "1.5 million",
+      "unit": "km",
+      "note": "1 million miles. It orbits the Sun at the second Lagrange point, L2, not the Earth.",
+      "source": "nasa-webb",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Primary mirror",
+      "value": "6.5",
+      "unit": "m",
+      "note": "Approximately, in 18 segments.",
+      "source": "nasa-webb-fact",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Sunshield",
+      "value": "21.2 by 14.2",
+      "unit": "m",
+      "note": "NASA gives 21.197 m by 14.162 m (69.5 ft by 46.5 ft).",
+      "source": "nasa-webb-fact",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Sunshield layers",
+      "value": "5",
+      "unit": "layers",
+      "source": "nasa-webb",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Operating temperature",
+      "value": "under 50",
+      "unit": "kelvin",
+      "note": "NASA gives -370 F.",
+      "source": "nasa-webb-fact",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Wavelength range",
+      "value": "0.6 to 28.5",
+      "unit": "microns",
+      "source": "nasa-webb-fact",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Launched",
+      "value": "25 December 2021",
+      "unit": "",
+      "note": "On an Ariane 5 ECA rocket.",
+      "source": "nasa-webb-fact",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "map": {
+    "mode": "none",
+    "reason": "Webb orbits the Sun about 1.5 million km from the Earth at L2, not the Earth, so a ground track would show nothing true about it; the Park a telescope at L2 exhibit, linked below, shows where it sits."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "exhibit",
+      "href": "/space-lab/webb-l2.html",
+      "title": "Park a telescope at L2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-webb-fact",
+      "title": "Webb Fact Sheet",
+      "url": "https://science.nasa.gov/mission/webb/fact-sheet/",
+      "publisher": "NASA Science"
+    },
+    {
+      "id": "nasa-webb",
+      "title": "James Webb Space Telescope",
+      "url": "https://science.nasa.gov/mission/webb/",
+      "publisher": "NASA Science"
+    }
+  ]
+}

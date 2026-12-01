@@ -8,6 +8,11 @@
 // `module` and are embeddable anywhere via <simulation-container>; a few
 // (like aircraft-explorer) are full standalone pages with no mount()
 // module of their own, so they carry only `page`.
+//
+// `alsoIn`, when present, lists the lab rooms that embed this simulator (each
+// one really contains a <simulation-container> for it; tools/nav-check.mjs
+// checks that). The Playground page prints it on the card so a visitor who
+// found the simulator here knows the room it also lives in.
 export const SIMULATOR_REGISTRY = {
   "cubesat-exploded-view": {
     title: "CubeSat Exploded View",
@@ -16,6 +21,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/cubesat-exploded-view.html",
     status: "live",
     category: "space",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "cubesat-builder": {
     title: "Build a CubeSat",
@@ -24,6 +30,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/cubesat-builder.html",
     status: "live",
     category: "space",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "cubesat-mission-planner": {
     title: "CubeSat Mission Planner",
@@ -32,6 +39,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/cubesat-mission-planner.html",
     status: "live",
     category: "space",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "power-budget-simulator": {
     title: "Power Budget Simulator",
@@ -40,6 +48,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/power-budget-simulator.html",
     status: "live",
     category: "engineering",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "communications-simulator": {
     title: "Communications Simulator",
@@ -48,6 +57,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/communications-simulator.html",
     status: "live",
     category: "engineering",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "orbit-simulator": {
     title: "Satellite Orbit Simulator",
@@ -56,6 +66,7 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/orbit-simulator.html",
     status: "live",
     category: "space",
+    alsoIn: [{ label: "CubeSats", page: "/space-lab/cubesats.html" }],
   },
   "aircraft-explorer": {
     title: "Interactive Aircraft Explorer",
@@ -156,5 +167,6 @@ export const SIMULATOR_REGISTRY = {
     page: "/playground/docking-simulator.html",
     status: "live",
     category: "space",
+    alsoIn: [{ label: "Space Stations", page: "/space-lab/space-stations.html" }],
   },
 };

@@ -1,0 +1,91 @@
+{
+  "id": "hubble",
+  "name": "Hubble Space Telescope",
+  "wing": "space",
+  "group": "Telescopes",
+  "tagline": "A 2.4-metre telescope that goes round the Earth about every 95 minutes, above the air that blurs the view from the ground.",
+  "readouts": [
+    {
+      "label": "Altitude",
+      "value": "483",
+      "unit": "km",
+      "note": "About 300 miles. NASA's Webb mission page gives 560 km for Hubble, so NASA's own pages differ; this uses the Hubble page's figure.",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Inclination",
+      "value": "28.5",
+      "unit": "degrees",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Orbital period",
+      "value": "about 95",
+      "unit": "minutes",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Speed",
+      "value": "about 27,000",
+      "unit": "km/h",
+      "note": "NASA gives about 17,000 mph.",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Primary mirror",
+      "value": "2.4",
+      "unit": "m",
+      "note": "94.5 inches across.",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Length",
+      "value": "13.2",
+      "unit": "m",
+      "note": "43.5 ft.",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "Mass",
+      "value": "12,200",
+      "unit": "kg",
+      "note": "About, after the last servicing mission (SM4). NASA gives about 10,800 kg at launch.",
+      "source": "nasa-hubble",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "map": {
+    "mode": "track",
+    "altKm": 483,
+    "incDeg": 28.5,
+    "orbits": 3,
+    "caption": "Computed from a circular-orbit model, not live. The altitude is 483 km and the inclination is 28.5 degrees, both from NASA's Hubble page. The start point is arbitrary. The real telescope's track is not exactly this: its height is not fixed and a real prediction uses its current orbit."
+  },
+  "model": null,
+  "links": [
+    {
+      "kind": "room",
+      "href": "/space-lab/satellites.html",
+      "title": "Satellites"
+    },
+    {
+      "kind": "exhibit",
+      "href": "/space-lab/webb-l2.html",
+      "title": "Park a telescope at L2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-hubble",
+      "title": "About Hubble",
+      "url": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+      "publisher": "NASA Science"
+    }
+  ]
+}

@@ -109,3 +109,7 @@ Passed wing, loading, runway, cargo, departure, playback, storage, mission-entry
 Git publication includes the accumulated Apollo, widget, timeline and Flight Lab site source from prior releases as requested, plus this startup fix. Private PDFs, credentials, scratch rollbacks and review screenshots are excluded. Added output/ to local ignores. Local preview remains on127.0.0.1:5500. No automation is active.
 
 Release confirmed: dpl_4dhtSXQbcTosTzqnPbAiBkcpZGhV READY at https://the-space-race-nu.vercel.app. Live Departure startup gate unlocked and prediction/test produced697m at40C with the expected runway-exhausted result. Evidence: output/startup-live.png. Next work should follow combined user review; no additional aircraft physics or autonomous scope expansion is queued.
+
+## Flight Lab index: room cards replaced by the wing map, 14 November 2026
+
+The three flat card sections on `flight-lab/index.html` (Fixed wing, Rotorcraft, Fast jets) were replaced by one `<wing-map data-wing="aircraft">`, drawn from `assets/data/wing-map.json`. Reason: the same 17 pages were listed three ways (cards, the header menu, the mission strip) and military-aircraft had no card at all, so the map now lists every page of the wing once, grouped Rooms / 3D aircraft / Missions. The mission sections (Pick your problem, loading, runway, flight-path strip), the envelope exhibit, the mission pages and mission-storage.js were not touched.

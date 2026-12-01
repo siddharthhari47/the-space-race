@@ -1,0 +1,132 @@
+{
+  "id": "b777-300er",
+  "name": "Boeing 777-300ER",
+  "wing": "aircraft",
+  "group": "Airliners",
+  "tagline": "The long twin-engine airliner, with its numbers taken from Boeing's own planning document.",
+  "readouts": [
+    {
+      "label": "Length",
+      "value": "73.86",
+      "unit": "m",
+      "note": "242 ft 4 in.",
+      "source": "boeing-acap",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Wingspan",
+      "value": "64.80",
+      "unit": "m",
+      "note": "212 ft 7 in.",
+      "source": "boeing-acap",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Max design takeoff weight",
+      "value": "351,534",
+      "unit": "kg",
+      "note": "775,000 lb.",
+      "source": "boeing-acap",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Range",
+      "value": "up to 7,500",
+      "unit": "nautical miles",
+      "note": "13,890 km, Boeing's \"up to\" figure.",
+      "source": "boeing-777",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Seats, two-class",
+      "value": "350 to 425",
+      "unit": "seats",
+      "note": "From Boeing's 777 page. Its planning document shows one typical two-class layout of 339 (56 first, 283 economy).",
+      "source": "boeing-777",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Engines",
+      "value": "2 x GE90-115B",
+      "unit": "",
+      "note": "115,300 lb thrust class. Boeing's planning document writes the engine as GE90-115B1 in its engine table and GE90-115BL in its chart headings.",
+      "source": "boeing-acap",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Example route",
+      "value": "JFK to HNL",
+      "unit": "",
+      "note": "Airport positions are the FAA's; the pairing is this site's own choice.",
+      "source": "faa-airports",
+      "retrieved": "2026-11-20"
+    }
+  ],
+  "map": {
+    "mode": "route",
+    "from": {
+      "code": "JFK",
+      "name": "New York (JFK)",
+      "lat": 40.6399,
+      "lon": -73.7787
+    },
+    "to": {
+      "code": "HNL",
+      "name": "Honolulu (HNL)",
+      "lat": 21.3178,
+      "lon": -157.9203
+    },
+    "ring": {
+      "center": {
+        "code": "JFK",
+        "name": "New York (JFK)",
+        "lat": 40.6399,
+        "lon": -73.7787
+      },
+      "km": 13890,
+      "label": "13,890 km from New York (JFK)"
+    },
+    "caption": "An example route, great circle: the shortest line between two airports, not a schedule claim and not an airline's real track, which follows winds and airways. The ring is Boeing's up-to range of 7,500 nautical miles drawn as a plain distance from the same airport. It ignores winds, reserves and payload, so it is not what a flight would plan. The ring runs across the map from edge to edge, round the south pole, and the places on the New York side of it, north of the line, are within that distance."
+  },
+  "model": {
+    "config": "commercial",
+    "page": "/flight-lab/interactive-aircraft.html"
+  },
+  "links": [
+    {
+      "kind": "room",
+      "href": "/flight-lab/commercial-aircraft.html",
+      "title": "Commercial Aircraft"
+    },
+    {
+      "kind": "room",
+      "href": "/flight-lab/aircraft-systems.html",
+      "title": "Aircraft Systems"
+    },
+    {
+      "kind": "3D",
+      "href": "/flight-lab/interactive-aircraft.html",
+      "title": "Airliner, in 3D"
+    }
+  ],
+  "sources": [
+    {
+      "id": "boeing-acap",
+      "title": "777-200LR / 777-300ER / 777 Freighter Airplane Characteristics for Airport Planning, D6-58329-2, Rev G, December 2024 (page 1-3 engine table, sections 2.1.1 and 2.2.2)",
+      "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf",
+      "publisher": "Boeing"
+    },
+    {
+      "id": "boeing-777",
+      "title": "Boeing 777 family page, comparison table for the 777-300ER",
+      "url": "https://www.boeing.com/commercial/777",
+      "publisher": "Boeing"
+    },
+    {
+      "id": "faa-airports",
+      "title": "Airport data for JFK and HNL, airport position (latitude and longitude); the HNL page is the same address with airportId=HNL",
+      "url": "https://nfdc.faa.gov/nfdcApps/services/ajv5/airportDisplay.jsp?airportId=JFK",
+      "publisher": "Federal Aviation Administration"
+    }
+  ]
+}
