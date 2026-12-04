@@ -89,3 +89,15 @@ export function recordVisit(storage, path) {
   }
   return next;
 }
+
+// Empties the list. Returns true if the store is now empty, false if it could
+// not be reached (blocked) or refused the change.
+export function clearVisited(storage) {
+  if (!storage) return false;
+  try {
+    storage.removeItem(KEY);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}

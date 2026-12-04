@@ -12,6 +12,19 @@
 // model-explorer bundle and that model's GLB both stay unfetched on any page
 // that doesn't actually scroll to one of these, and a page with several
 // embeds only pays for the bundle once (the browser caches the module).
+// Part names are always visible and the markers are big enough to tap.
+// style.css hides each name until hover, so a visitor who never hovers
+// would see only unlabelled dots.
+if (!document.getElementById("explorer-labels-open")) {
+  const open = document.createElement("style");
+  open.id = "explorer-labels-open";
+  open.textContent =
+    ".explorer-hotspot-label{opacity:1!important;font-size:1rem!important;color:#fff!important}" +
+    ".explorer-hotspot-marker{width:44px!important;height:44px!important}" +
+    ".explorer-hotspot-dot{width:14px!important;height:14px!important}";
+  document.head.appendChild(open);
+}
+
 class ModelViewerEmbed extends HTMLElement {
   connectedCallback() {
     this.classList.add("model-viewer-embed");
@@ -23,6 +36,14 @@ class ModelViewerEmbed extends HTMLElement {
       );
     }
     this.innerHTML = `<div class="model-viewer-embed-placeholder">Loading 3D model&hellip;</div>`;
+
+    // Say how to use it, in plain words, right under the model.
+    if (!this._hint) {
+      this._hint = document.createElement("p");
+      this._hint.className = "model-viewer-hint";
+      this._hint.textContent = "Drag to turn the model. Tap a glowing circle to learn about that part.";
+      this.insertAdjacentElement("afterend", this._hint);
+    }
 
     this._observer = new IntersectionObserver(
       (entries) => {
@@ -39,6 +60,8 @@ class ModelViewerEmbed extends HTMLElement {
 
   disconnectedCallback() {
     this._observer?.disconnect();
+    this._hint?.remove();
+    this._hint = null;
   }
 
   async _mount() {

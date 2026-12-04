@@ -439,7 +439,7 @@ function startRace() {
   stopBtn.disabled = false;
   handFocus(raceBtn, stopBtn);
   raceBtn.disabled = true;
-  raceBtn.textContent = "Racing…";
+  raceBtn.textContent = "Walking…";
   setTop(S.kmToPx(r.km));
   writeRaceNote();
   say(fresh ? "A photon has left the Sun." : "The photon is moving again.");
@@ -503,7 +503,7 @@ function finishRace() {
   r.running = false;
   cancelAnimationFrame(raf);
   raceBtn.disabled = false;
-  raceBtn.textContent = "Race again";
+  raceBtn.textContent = "Walk it again: race a beam of light";
   handFocus(stopBtn, raceBtn);
   stopBtn.disabled = true;
   setTop(S.WALK_PX);
@@ -709,6 +709,17 @@ $("[data-skip-all]")?.addEventListener("click", (e) => {
   }
   openWalk(false);
   showResults(true);
+});
+$("[data-restart]")?.addEventListener("click", () => {
+  if (s.race.running) stopRace("");
+  s.race.started = false;
+  s.race.km = 0;
+  s.race.best = null;
+  raceBtn.disabled = false;
+  raceBtn.textContent = "Start the walk: race a beam of light";
+  stopBtn.disabled = true;
+  raceNote.textContent = "Back at the Sun. Press Start the walk, or scroll the strip yourself.";
+  jumpTo(0);
 });
 $("[data-again]")?.addEventListener("click", () => {
   if (s.race.running) stopRace("");

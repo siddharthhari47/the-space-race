@@ -42,39 +42,44 @@ function computePeriodSeconds(altitudeKm) {
 export function mount(container) {
   container.innerHTML = `
     <style>
-      .sim-orbit { font-size: 0.9rem; }
+      .sim-orbit { font-size: 1.05rem; }
+      .sim-hint { color: var(--text, #e8ecf5); margin: 0 0 1rem; }
+      .sim-reset{min-height:44px;padding:0.5rem 1.1rem;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent, #5eead4);background:transparent;color:var(--accent, #5eead4);cursor:pointer;margin-top:1rem}
       .orbit-svg { width: 100%; max-width: 320px; display: block; margin: 0 auto 1rem; }
       .orbit-earth { fill: #1e3a5f; stroke: var(--accent, #5eead4); stroke-width: 1.5; }
       .orbit-ellipse { fill: none; stroke: var(--border, #202a4a); stroke-width: 1.5; stroke-dasharray: 4 4; }
       .orbit-sat { fill: var(--accent-2, #fb923c); }
       .orbit-field { display: block; margin-bottom: 1rem; }
-      .orbit-field span { display: block; color: var(--text, #e8ecf5); font-size: 0.85rem; margin-bottom: 0.4rem; }
+      .orbit-field span { display: block; color: var(--text, #e8ecf5); font-size: 1.05rem; margin-bottom: 0.4rem; }
       .orbit-field span strong { color: var(--accent, #5eead4); }
       .orbit-field input[type="range"] { width: 100%; accent-color: var(--accent, #5eead4); }
       .orbit-readout { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border, #202a4a); }
-      .orbit-row { display: flex; justify-content: space-between; color: var(--text-dim, #9aa4c0); font-size: 0.85rem; margin-bottom: 0.3rem; }
+      .orbit-row { display: flex; justify-content: space-between; color: var(--text, #e8ecf5); font-size: 1.05rem; margin-bottom: 0.3rem; }
       .orbit-row strong { color: var(--text, #e8ecf5); }
-      .orbit-caption { color: var(--text-dim, #9aa4c0); font-size: 0.78rem; margin: 0.8rem 0 0; }
+      .orbit-caption { color: var(--text, #e8ecf5); font-size: 0.95rem; margin: 0.8rem 0 0; }
+      .orbit-field input[type="range"] { min-height: 44px; }
     </style>
     <div class="sim-orbit">
+      <p class="sim-hint">Move the sliders. The numbers below change as you move them.</p>
       <svg viewBox="0 0 400 400" class="orbit-svg" aria-hidden="true">
         <circle cx="200" cy="200" r="${EARTH_PX}" class="orbit-earth"></circle>
         <ellipse cx="200" cy="200" class="orbit-ellipse" data-orbit-path></ellipse>
         <circle r="5" class="orbit-sat" data-orbit-sat></circle>
       </svg>
       <label class="orbit-field">
-        <span>Altitude: <strong data-out="altitude">${DEFAULT_ALT_KM}</strong> km</span>
+        <span>Height above Earth (altitude): <strong data-out="altitude">${DEFAULT_ALT_KM}</strong> km</span>
         <input type="range" min="0" max="${SLIDER_MAX}" step="1" value="${sliderFromAltitude(DEFAULT_ALT_KM)}" data-field="altitude" aria-label="Altitude" aria-valuetext="${DEFAULT_ALT_KM} km" />
       </label>
       <label class="orbit-field">
-        <span>Inclination: <strong data-out="inclination">51.6</strong>°</span>
+        <span>Tilt of the orbit (inclination): <strong data-out="inclination">51.6</strong>°</span>
         <input type="range" min="0" max="180" step="0.1" value="51.6" data-field="inclination" />
       </label>
       <div class="orbit-readout">
-        <div class="orbit-row"><span>Orbital Period</span><strong data-out="period"></strong></div>
-        <div class="orbit-row"><span>Coverage</span><strong data-out="coverage"></strong></div>
+        <div class="orbit-row"><span>Time for one lap (orbital period)</span><strong data-out="period"></strong></div>
+        <div class="orbit-row"><span>Places it can pass over (latitude)</span><strong data-out="coverage"></strong></div>
       </div>
       <p class="orbit-caption">Defaults match the International Space Station's real orbit. The altitude slider is logarithmic and ends at geostationary, 35,786 km. A simplified 2D projection, not to scale.</p>
+      <button type="button" class="sim-reset" data-reset>Reset to start values</button>
     </div>
   `;
 
@@ -133,6 +138,13 @@ export function mount(container) {
     recomputeOrbit();
   });
   inclinationInput.addEventListener("input", recomputeOrbit);
+
+  container.querySelector('[data-reset]').addEventListener('click', () => {
+    altitude = DEFAULT_ALT_KM;
+    altitudeInput.value = String(sliderFromAltitude(DEFAULT_ALT_KM));
+    inclinationInput.value = '51.6';
+    recomputeOrbit();
+  });
 
   recomputeOrbit();
   rafId = requestAnimationFrame(frame);

@@ -33,6 +33,19 @@ const PLAYER_PARAMS = [
   "disablekb=1",
 ].join("&");
 
+// Card text a size anyone can read. style.css sets these smaller; this is
+// loaded with the component so the timeline pages do not need their own sheet.
+if (typeof document !== "undefined" && !document.getElementById("timeline-card-large")) {
+  const large = document.createElement("style");
+  large.id = "timeline-card-large";
+  large.textContent =
+    ".timeline-card p{font-size:1rem!important;line-height:1.55}" +
+    ".timeline-card h4{font-size:1.15rem!important}" +
+    ".timeline-date,.timeline-preview-caption{font-size:1rem!important}" +
+    ".timeline-cue{font-weight:600;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}";
+  document.head.appendChild(large);
+}
+
 const prefersReducedMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,7 +100,7 @@ class TimelineEvent extends HTMLElement {
       : "";
 
     const cue = video
-      ? `<span class="timeline-cue">Watch it happen &rarr;</span>`
+      ? `<span class="timeline-cue">Watch the clip &rarr;</span>`
       : `<span class="timeline-cue">Read the full story &rarr;</span>`;
 
     this.innerHTML = `

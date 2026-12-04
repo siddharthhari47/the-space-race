@@ -97,6 +97,7 @@ export const TIMELINE_EVENTS = [
     related: [
       { label: "Space Lab: Rockets", href: "/space-lab/rockets.html" },
       { label: "Space Lab: Spacecraft", href: "/space-lab/spacecraft.html" },
+      { label: "Apollo 11 in plain words", href: "/space-lab/apollo-11-story.html" },
     ],
   },
   {

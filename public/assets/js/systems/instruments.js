@@ -50,25 +50,37 @@ class LabControl extends HTMLElement {
       <div class="lab-control-head">
         <label class="lab-control-label" for="${id}">${label}</label>
         <span class="lab-control-value">
-          <span class="lab-control-number" data-number>${fmt(this._value, this.decimals)}</span>
+          <input class="lab-control-number" type="number" data-number
+                 aria-label="${label}, type a value"
+                 min="${this.min}" max="${this.max}" step="${this.step}"
+                 value="${fmt(this._value, this.decimals)}" />
           ${unit ? `<span class="lab-control-unit">${unit}</span>` : ""}
         </span>
       </div>
-      <input class="lab-control-slider" type="range" id="${id}"
-             min="${this.min}" max="${this.max}" step="${this.step}"
-             value="${this._value}" />
+      <div class="lab-control-row">
+        <button type="button" class="lab-control-step" data-dir="-1" aria-label="Decrease ${label}">&minus;</button>
+        <input class="lab-control-slider" type="range" id="${id}"
+               min="${this.min}" max="${this.max}" step="${this.step}"
+               value="${this._value}" />
+        <button type="button" class="lab-control-step" data-dir="1" aria-label="Increase ${label}">+</button>
+      </div>
       <div class="lab-control-scale" aria-hidden="true">
         <span>${fmt(this.min, this.decimals)}</span>
         <span>${fmt(this.max, this.decimals)}</span>
       </div>
     `;
 
-    this._input = this.querySelector("input");
+    this._input = this.querySelector("input[type=range]");
     this._number = this.querySelector("[data-number]");
 
-    this._input.addEventListener("input", () => {
+    const apply = (v) => {
+      if (!isFinite(v)) return;
+      v = Math.min(this.max, Math.max(this.min, v));
+      this._value = v;
+      this._input.value = String(v);
+      // Read back the slider's own value so it snaps to the step.
       this._value = parseFloat(this._input.value);
-      this._number.textContent = fmt(this._value, this.decimals);
+      this._number.value = fmt(this._value, this.decimals);
       this._paint();
       this.dispatchEvent(
         new CustomEvent("lab-input", {
@@ -76,7 +88,17 @@ class LabControl extends HTMLElement {
           detail: { name: this.name, value: this._value },
         })
       );
-    });
+    };
+
+    this._input.addEventListener("input", () => apply(parseFloat(this._input.value)));
+    // Typed value: apply when the box is left or Enter is pressed, so a
+    // half-typed number does not jerk the simulation around.
+    this._number.addEventListener("change", () => apply(parseFloat(this._number.value)));
+    this.querySelectorAll(".lab-control-step").forEach((b) =>
+      b.addEventListener("click", () =>
+        apply(this._value + parseFloat(b.dataset.dir) * this.step)
+      )
+    );
 
     this._paint();
   }
@@ -96,13 +118,14 @@ class LabControl extends HTMLElement {
     this._value = v;
     if (this._input) {
       this._input.value = String(v);
-      this._number.textContent = fmt(v, this.decimals);
+      this._number.value = fmt(v, this.decimals);
       this._paint();
     }
   }
 
   setDisabled(disabled) {
     if (this._input) this._input.disabled = disabled;
+    this.querySelectorAll("button, input").forEach((el) => (el.disabled = disabled));
     this.toggleAttribute("data-disabled", disabled);
   }
 }

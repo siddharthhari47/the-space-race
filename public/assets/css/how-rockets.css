@@ -1,0 +1,19 @@
+/* How a rocket gets to space: big text, numbered steps, nothing hidden. */
+.hr-steps { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.hr-step { max-width: 46rem; margin: 0 0 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule-bright); }
+.hr-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.25rem; height: 3.25rem; margin: 0 0 0.75rem;
+  font-family: var(--font-display); font-size: 1.75rem; font-weight: 700;
+  color: #0b1020; background: var(--w-accent, #5eead4); border-radius: 50%;
+}
+.hr-head { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; color: var(--type-hi); margin: 0 0 0.75rem; }
+.hr-step p { font-size: 1.2rem; line-height: 1.65; color: var(--type-hi); margin: 0 0 0.9rem; }
+.hr-step p.hr-see { font-size: 1.1rem; color: var(--type); margin: 1.25rem 0 0.5rem; }
+.hr-step .ctrl { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.15rem; text-decoration: none; margin: 0 0.6rem 0.6rem 0; }
+.hr-step a.hr-word { color: var(--w-accent, #5eead4); text-decoration: underline; }
+.hr-fig { max-width: 30rem; margin: 1rem 0 1.25rem; }
+.hr-fig svg { display: block; width: 100%; height: auto; background: rgba(255, 255, 255, 0.04); border: 2px solid var(--rule-bright); }
+.hr-fig figcaption { font-size: 1.05rem; line-height: 1.5; color: var(--type); margin-top: 0.5rem; }
+.hr-source { max-width: 46rem; font-size: 1.05rem; line-height: 1.6; color: var(--type); }
+.hr-source a { display: inline-block; padding: 0.6rem 0; }

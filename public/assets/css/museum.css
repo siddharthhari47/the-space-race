@@ -189,8 +189,8 @@ body[data-world] .nav-inner {
    than saying something about it: axis labels, panel titles, units. */
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--type-faint);
 }
@@ -256,7 +256,7 @@ body[data-world] .nav-inner {
 
 .exhibit-index {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--w-accent);
   padding-top: 0.55rem;
   border-top: 1px solid var(--w-accent-line);
@@ -356,7 +356,7 @@ body[data-world] .nav-inner {
   border: 1px solid var(--rule);
   border-top: 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   color: var(--type-faint);
   letter-spacing: 0.04em;
 }
@@ -382,7 +382,7 @@ body[data-world] .nav-inner {
   padding: 0.65rem 0.9rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -395,6 +395,40 @@ body[data-world] .nav-inner {
 }
 
 /* ---------- lab-control ---------- */
+
+/* Plain-words helpers used across the exhibits: a short summary box at the
+   top of a page, and a glossary list that is always open. */
+.plain-words {
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--w-accent, #5eead4);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--type-hi, #fff);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  max-width: 62rem;
+}
+
+.plain-words strong {
+  color: var(--w-accent, #5eead4);
+}
+
+.gloss {
+  margin: 1rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--type);
+}
+
+.gloss dt {
+  font-weight: 600;
+  color: var(--type-hi, #fff);
+  margin-top: 0.5rem;
+}
+
+.gloss dd {
+  margin: 0;
+}
 
 lab-control {
   display: block;
@@ -414,7 +448,8 @@ lab-control[data-disabled] {
 }
 
 .lab-control-label {
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--type);
   cursor: pointer;
 }
@@ -422,14 +457,49 @@ lab-control[data-disabled] {
 .lab-control-value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--type-hi);
   white-space: nowrap;
 }
 
+.lab-control-number {
+  width: 6.5em;
+  min-height: 44px;
+  font: inherit;
+  text-align: right;
+  color: var(--type-hi);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0 0.4rem;
+}
+
+.lab-control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-control-step {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font: 600 1.4rem/1 var(--font-mono);
+  color: var(--type-hi);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lab-control-step:hover,
+.lab-control-step:focus-visible {
+  border-color: var(--w-accent);
+}
+
 .lab-control-unit {
-  color: var(--type-faint);
-  font-size: 0.72rem;
+  color: var(--type);
+  font-size: 0.9rem;
   margin-left: 0.25rem;
 }
 
@@ -438,8 +508,10 @@ lab-control[data-disabled] {
 .lab-control-slider {
   -webkit-appearance: none;
   appearance: none;
+  flex: 1;
+  min-width: 0;
   width: 100%;
-  height: 22px;
+  height: 44px;
   background: transparent;
   cursor: grab;
   display: block;
@@ -472,9 +544,9 @@ lab-control[data-disabled] {
 .lab-control-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 4px;
-  height: 20px;
-  margin-top: -8px;
+  width: 12px;
+  height: 26px;
+  margin-top: -11px;
   background: var(--type-hi);
   border: 0;
   border-radius: 1px;
@@ -483,8 +555,8 @@ lab-control[data-disabled] {
 }
 
 .lab-control-slider::-moz-range-thumb {
-  width: 4px;
-  height: 20px;
+  width: 12px;
+  height: 26px;
   background: var(--type-hi);
   border: 0;
   border-radius: 1px;
@@ -500,8 +572,8 @@ lab-control[data-disabled] {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--type-faint);
+  font-size: 0.9rem;
+  color: var(--type);
   margin-top: 0.1rem;
 }
 
@@ -517,11 +589,9 @@ lab-readout {
 }
 
 .lab-readout-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--type-faint);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--type);
 }
 
 .lab-readout-value {
@@ -533,8 +603,8 @@ lab-readout {
 }
 
 .lab-readout-unit {
-  font-size: 0.66rem;
-  color: var(--type-faint);
+  font-size: 0.9rem;
+  color: var(--type);
   margin-left: 0.3rem;
 }
 
@@ -572,10 +642,13 @@ lab-readout[data-state="live"] {
 /* ---------- Buttons in exhibit context ---------- */
 
 .ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
   color: var(--type);
   background: transparent;
   border: 1px solid var(--rule-bright);
@@ -662,7 +735,7 @@ lab-readout[data-state="live"] {
 .data-table th {
   text-align: left;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -865,7 +938,7 @@ lab-readout[data-state="live"] {
 }
 
 .launch-count-eyebrow {
-  font-size: 0.6rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -889,7 +962,7 @@ lab-readout[data-state="live"] {
 }
 
 .launch-count-call {
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   margin-top: 0.5rem;
   /* Held to a measure so a long call wraps to two tidy lines instead of
@@ -1137,7 +1210,7 @@ lab-readout[data-state="live"] {
   width: min(30rem, calc(var(--frame) * 0.46));
   margin: 0;
   color: var(--type-faint);
-  font-size: 0.84rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
 }
 
@@ -1288,7 +1361,7 @@ lab-readout[data-state="live"] {
 .first-step-credit {
   display: block;
   margin-top: 0.6rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   opacity: 0.78;
 }
@@ -1537,14 +1610,14 @@ body[data-world="atrium"] main {
 
 .gateway-index {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   color: var(--type-faint);
   letter-spacing: 0.1em;
 }
 
 .gateway-regime {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -1562,7 +1635,7 @@ body[data-world="atrium"] main {
 }
 
 .gateway-line {
-  font-size: 0.88rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--type-dim);
   max-width: 32ch;
@@ -1570,7 +1643,7 @@ body[data-world="atrium"] main {
 
 .gateway-go {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -1595,7 +1668,7 @@ body[data-world="atrium"] main {
    most convincing thing here and therefore the one that most needs to say
    which parts are measured and which are staged. */
 .atrium-note {
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--type-faint);
   max-width: 62ch;
@@ -1737,7 +1810,7 @@ body[data-world="atrium"] main {
 
 .directory-list a {
   display: grid;
-  grid-template-columns: 3.4rem 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: 0.75rem;
   color: var(--type-hi);
@@ -1750,13 +1823,13 @@ body[data-world="atrium"] main {
 
 .d-num {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   color: var(--type-faint);
   letter-spacing: 0.06em;
 }
 
 .d-name {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 500;
   transition: color var(--t-tap) var(--ease-instrument);
 }
@@ -1771,18 +1844,17 @@ body[data-world="atrium"] main {
 
 .d-kind {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--type-faint);
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+  color: var(--type);
   border: 1px solid var(--rule-bright);
-  padding: 0.15rem 0.4rem;
+  padding: 0.15rem 0.5rem;
   white-space: nowrap;
 }
 
 .d-note {
   margin: 0.3rem 0 0 4.15rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--type-faint);
 }
@@ -1794,17 +1866,16 @@ body[data-world="atrium"] main {
   }
 
   .directory-list a {
-    grid-template-columns: 3.2rem 1fr;
+    grid-template-columns: 1fr;
   }
 
   .d-kind {
-    grid-column: 2;
     justify-self: start;
     margin-top: 0.25rem;
   }
 
   .d-note {
-    margin-left: 3.95rem;
+    margin-left: 0;
   }
 }
 
@@ -1855,7 +1926,7 @@ body[data-world="atrium"] main {
 
 .route-go {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--w-accent);
@@ -1917,7 +1988,7 @@ body[data-world="atrium"] main {
 }
 
 .panel-note {
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--type-dim);
   margin: 0;
@@ -1999,7 +2070,7 @@ body[data-world="atrium"] main {
 
 .room-num {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.1em;
   color: var(--type-faint);
 }
@@ -2023,7 +2094,7 @@ body[data-world="atrium"] main {
 
 .room-kind {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -2051,7 +2122,7 @@ body[data-world="atrium"] main {
 
 .ctrl-row-tight .ctrl {
   padding: 0.4rem 0.65rem;
-  font-size: 0.65rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.08em;
 }
 
@@ -2128,7 +2199,7 @@ body[data-world="atrium"] main {
 .lab-select {
   width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--type-hi);
   background: var(--ink-void);
   border: 1px solid var(--rule-bright);
@@ -2150,7 +2221,7 @@ body[data-world="atrium"] main {
 
 .engine-note {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--type-faint);
 }
@@ -2278,7 +2349,7 @@ body[data-world] .lab-page {
 
 body[data-world] .back-link {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -2289,6 +2360,38 @@ body[data-world] .back-link {
 body[data-world] .back-link:hover {
   color: var(--w-accent);
   text-decoration: none;
+}
+
+/* Easy-to-hit back link and in-page text links: 44 px tall, readable colour. */
+body[data-world] .back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--type-dim, var(--type-faint));
+}
+
+body[data-world] .stage-caption a,
+body[data-world] [class$="-skip"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Link lists and form controls: 44 px tall so they are easy to tap. */
+body[data-world] main li > a:only-child:not([class]) {
+  display: inline-block;
+  padding-block: 0.65rem;
+}
+
+body[data-world] main select,
+body[data-world] main summary {
+  min-height: 44px;
+}
+
+body[data-world] main summary {
+  padding-block: 0.6rem;
 }
 
 body[data-world] .lab-title {
@@ -2405,7 +2508,7 @@ body[data-world] .stat-value {
 
 body[data-world] stat-card .stat-label,
 body[data-world] .stat-label {
-  font-size: 0.76rem;
+  font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--type-faint);
 }
@@ -2430,7 +2533,7 @@ body[data-world] .callout {
 body[data-world] .callout-title,
 body[data-world] .callout h4 {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--w-accent);
@@ -2471,7 +2574,7 @@ body[data-world] .continue-explore {
 
 body[data-world] .continue-explore h2 {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -2545,20 +2648,21 @@ section-header[id] {
 .atrium-title-block .atrium-lede{font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.4}
 .atrium-title-block .atrium-lede strong{color:var(--type-hi);font-weight:500}
 .mission-invite{margin-top:1.3rem;display:flex;align-items:flex-start;flex-direction:column;gap:.8rem}
-.mission-start{display:inline-flex;gap:2rem;align-items:center;padding:.95rem 1.3rem;background:#e6bd79;color:#10131b;border:1px solid #ffe0a7;border-radius:5px;font-weight:700;text-decoration:none;box-shadow:0 0 36px #e6bd7920;transition:background .2s,box-shadow .2s}
+.mission-start{display:inline-flex;gap:2rem;align-items:center;min-height:52px;font-size:1.1rem;padding:.95rem 1.3rem;background:#e6bd79;color:#10131b;border:1px solid #ffe0a7;border-radius:5px;font-weight:700;text-decoration:none;box-shadow:0 0 36px #e6bd7920;transition:background .2s,box-shadow .2s}
 .mission-start:hover{background:#ffe0a7;box-shadow:0 0 40px #e6bd7945;color:#10131b}
-.mission-explore{font-size:.85rem;color:var(--type-dim);text-underline-offset:4px}
-.mission-route{font:clamp(.65rem,1vw,.78rem)/1.7 var(--font-mono);color:var(--type);margin:0}
+.mission-explore{display:inline-flex;align-items:center;min-height:52px;padding:.8rem 1.3rem;border:2px solid #e6bd79;border-radius:5px;font-size:1.1rem;font-weight:600;color:var(--type-hi);text-decoration:none}
+.mission-explore:hover{background:#e6bd7922;color:var(--type-hi)}
+.mission-route{font:clamp(.95rem,1.4vw,1rem)/1.9 var(--font-mono);color:var(--type);margin:0}
 .mission-route span{color:#e6bd79;margin:0 .3rem}
 /* The route is a row of chapter links; keep it looking like the plain mono line it was. */
-body[data-world] .mission-route a{color:inherit;text-decoration:none;border-bottom:1px dotted #596575;transition:color .2s,border-color .2s}
+body[data-world] .mission-route a{color:inherit;text-decoration:none;border-bottom:2px solid #8a97ab;transition:color .2s,border-color .2s}
 body[data-world] .mission-route a:hover{color:#ffe0a7;border-bottom-color:#e6bd79}
 body[data-world] .mission-route a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.mission-hint{font-size:.76rem;line-height:1.6;color:var(--type-dim);margin:0;max-width:34rem}
+.mission-hint{font-size:1rem;line-height:1.6;color:var(--type-dim);margin:0;max-width:34rem}
 .mission-controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:12px 16px;background:#0c1424f5;border:1px solid #596575;border-radius:10px;box-shadow:0 12px 50px #0009;color:#f1e8d7}
 .mission-controls[hidden]{display:none}
-.mission-control-label{font:12px/1.5 var(--font-mono);max-width:260px}
-.mission-controls button{font:inherit;font-size:12px;padding:10px 12px;min-height:44px;border:1px solid #708398;border-radius:5px;background:#192b3b;color:#fff;cursor:pointer}
+.mission-control-label{font:1rem/1.5 var(--font-mono);max-width:260px}
+.mission-controls button{font:inherit;font-size:1rem;padding:10px 12px;min-height:44px;border:1px solid #708398;border-radius:5px;background:#192b3b;color:#fff;cursor:pointer}
 .mission-start:focus-visible,.mission-controls button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:600px){.mission-controls{flex-wrap:wrap;justify-content:center}.mission-control-label{flex-basis:100%;max-width:none;text-align:center}.atrium-title-block .atrium-title{font-size:3.2rem}.mission-route span{margin:0 .1rem}}
 @media(prefers-reduced-motion:reduce){.mission-start{transition:none}}
@@ -2584,7 +2688,7 @@ body[data-world] .mission-invite a.mission-start{color:#10131b}
   min-height: 44px;
   padding: 0 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--type-dim);
@@ -2613,6 +2717,6 @@ body[data-world] .mission-invite a.mission-start{color:#10131b}
     padding: 0 0.6rem 0 0;
     margin-right: 0.9rem;
     letter-spacing: 0.05em;
-    font-size: 0.68rem;
+    font-size: var(--fs-small);
   }
 }

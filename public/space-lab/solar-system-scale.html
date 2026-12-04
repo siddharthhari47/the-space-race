@@ -27,6 +27,11 @@
         The Sun and the eight planets on one line, with the distances and the sizes drawn
         to the same scale. Most of it is empty, and light takes hours to cross it.
       </p>
+      <p class="plain-words">
+        <strong>In plain words:</strong> make two guesses, then walk from the Sun out to
+        Neptune and see how far apart everything is. If you would rather not play, press
+        &ldquo;Skip the guesses and read the numbers&rdquo; and the answers are written out for you.
+      </p>
     </section>
 
     <!-- ================= STEP 1: PREDICT ================= -->
@@ -90,18 +95,20 @@
           </div>
         </div>
         <p class="ss-gap" data-out="gap" aria-hidden="true"></p>
-        <div class="ss-race" role="group" aria-label="Race a photon">
-          <button class="ctrl ctrl-primary ss-race-go" type="button" data-race>Race a photon</button>
-          <div class="ss-speeds" role="group" aria-label="Photon speed">
+        <div class="ss-race" role="group" aria-label="Race a beam of light">
+          <button class="ctrl ctrl-primary ss-race-go" type="button" data-race>Start the walk: race a beam of light</button>
+          <span class="ss-speeds-label">How fast to walk</span>
+          <div class="ss-speeds" role="group" aria-label="How fast to walk">
             <button class="ctrl ss-speed" type="button" aria-pressed="true" data-speed="1">1&times;</button>
             <button class="ctrl ss-speed" type="button" aria-pressed="false" data-speed="10">10&times;</button>
             <button class="ctrl ss-speed" type="button" aria-pressed="false" data-speed="100">100&times;</button>
             <button class="ctrl ss-speed" type="button" aria-pressed="false" data-speed="1000">1000&times;</button>
           </div>
           <button class="ctrl ss-stop" type="button" data-stop disabled>Stop</button>
+          <button class="ctrl ss-restart" type="button" data-restart>Start over</button>
         </div>
         <p class="ss-race-note" data-race-note>
-          At 1&times; the photon moves at the real speed of light, which at this scale is
+          A photon is a single packet of light. At 1&times; it moves at the real speed of light, which at this scale is
           <span data-n="lightpx"></span> pixels a second. Scroll or press a key to take over.
         </p>
       </div>

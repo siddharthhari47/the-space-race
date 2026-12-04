@@ -14,8 +14,8 @@ class SimulationContainer extends HTMLElement {
         :host { all: initial; display: block; font-family: inherit; color: inherit; }
         .sim-panel { box-sizing: border-box; }
         .sim-title { font-family: "Space Grotesk", sans-serif; margin: 0 0 0.4rem; }
-        .sim-status { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
-        .sim-panel p { margin: 0.6rem 0 0; font-size: 0.9rem; }
+        .sim-status { font-size: 1rem; font-weight: 600; }
+        .sim-panel p { margin: 0.6rem 0 0; font-size: 1rem; }
       </style>
       <div part="panel" class="sim-panel">
         <div class="sim-status">Loading…</div>

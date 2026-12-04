@@ -35,7 +35,7 @@ const IDLE = {
 function setIdle() {
   for (const [k, el] of Object.entries(out)) if (el) el.value = IDLE[k];
   if (statusEl) {
-    statusEl.textContent = "Hover the chart";
+    statusEl.textContent = "Touch or point at the chart";
     statusEl.removeAttribute("data-state");
   }
 }

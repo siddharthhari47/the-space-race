@@ -12,6 +12,51 @@ const configModules = import.meta.glob<{ default: ModelExplorerConfig }>("./conf
   eager: true,
 });
 
+// Part names always visible, markers big enough to tap. style.css hides
+// each name until hover, which leaves a visitor who never hovers with
+// unlabelled dots. Done here so every explorer page and embed gets it,
+// not only the pages that remember to inject it themselves.
+if (!document.getElementById("explorer-labels-open")) {
+  const open = document.createElement("style");
+  open.id = "explorer-labels-open";
+  open.textContent =
+    ".explorer-hotspot-label{opacity:1!important;font-size:1rem!important;color:#fff!important}" +
+    ".explorer-hotspot-marker{width:44px!important;height:44px!important}" +
+    ".explorer-hotspot-dot{width:14px!important;height:14px!important}";
+  document.head.appendChild(open);
+}
+
+// Separate element (and id) on purpose: some pages and the embed script
+// inject "explorer-labels-open" themselves before this bundle runs, which
+// would make the guard above skip everything, including these rules.
+if (!document.getElementById("explorer-labels-phone")) {
+  const phone = document.createElement("style");
+  phone.id = "explorer-labels-phone";
+  phone.textContent =
+    /* Every marker shows its number, matched by numbers on the Parts
+       buttons. Names that would land on another name or marker are hidden
+       by the collision pass in HotspotMarkers. */
+    ".explorer-hotspot-label.is-clashing{visibility:hidden}" +
+    ".explorer-hotspot-dot{display:none!important}" +
+    ".explorer-hotspot-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#05070f;color:#fff;font:700 1rem/1 var(--font-body,sans-serif)}" +
+    ".explorer-hotspot-marker[aria-expanded=true] .explorer-hotspot-num{background:var(--accent,#5eead4);color:#05070f}" +
+    ".explorer-part-num{display:inline-block;min-width:1.6em;font-weight:700}" +
+    /* Phones: no floating names at all (they pile up); the selected part
+       keeps its name. */
+    "@media (max-width:720px){" +
+    ".explorer-canvas-region{aspect-ratio:1/1}" +
+    ".explorer-hotspot{position:relative}" +
+    /* Smaller markers on phones so close parts (rotor, swashplate, engine)
+       overlap less; the numbered Parts buttons below the canvas are the
+       main way to pick a part here, and they keep their 44 px size. */
+    ".explorer-hotspot-marker{width:30px!important;height:30px!important}" +
+    ".explorer-hotspot-num{width:22px;height:22px;font-size:0.8rem}" +
+    ".explorer-hotspot-label{display:none}" +
+    ".explorer-hotspot.is-selected .explorer-hotspot-label{display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;z-index:5}" +
+    "}";
+  document.head.appendChild(phone);
+}
+
 function resolveConfig(key: string): ModelExplorerConfig | undefined {
   return configModules[`./configs/${key}.ts`]?.default;
 }

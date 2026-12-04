@@ -21,6 +21,11 @@
         { "num": "S·04", "title": "Spacecraft", "href": "/space-lab/spacecraft.html", "desc": "Power, thermal, attitude control: what it takes to stay alive out there.", "group": "rooms", "kind": "room", "vehicles": [] },
         { "num": "S·05", "title": "Space Stations", "href": "/space-lab/space-stations.html", "desc": "Living in orbit for months at a time, and the systems that allow it.", "group": "rooms", "kind": "room", "vehicles": ["iss"] },
         { "num": "S·06", "title": "Planetary Missions", "href": "/space-lab/planetary-missions.html", "desc": "Rovers, landers and probes, and why the travel times are what they are.", "group": "rooms", "kind": "room", "vehicles": ["voyager-mars"] },
+        { "num": "S·14", "title": "How a rocket gets to space", "href": "/space-lab/how-rockets-work.html", "desc": "Six plain steps from the first push to coming home, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "num": "S·16", "title": "Where does space begin?", "href": "/space-lab/where-space-begins.html", "desc": "A ladder from the ground to the space station: where airliners fly, and why 100 km is a chosen line.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "num": "S·17", "title": "Apollo 11 in plain words", "href": "/space-lab/apollo-11-story.html", "desc": "The first Moon landing told in order as plain text, in six short steps, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v"] },
+        { "num": "S·15", "title": "See the space station", "href": "/space-lab/spot-the-station.html", "desc": "How to spot the station crossing the evening sky with your own eyes.", "group": "rooms", "kind": "room", "vehicles": [] },
+        { "num": "S·13", "title": "Space words", "href": "/space-lab/words.html", "desc": "Every space word the site uses, A to Z, in a sentence or two.", "group": "rooms", "kind": "room", "vehicles": [] },
         { "num": "S·07", "title": "Hit the window to Mars", "href": "/space-lab/mars-window.html", "desc": "Pick a launch day, miss, and find out why Mars launches are about 26 months apart.", "group": "try-it", "kind": "exhibit", "vehicles": ["voyager-mars"] },
         { "num": "S·08", "title": "The Solar System to scale", "href": "/space-lab/solar-system-scale.html", "desc": "Walk from the Sun to Neptune on one scale and race a photon there at the real speed of light.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
         { "num": "S·09", "title": "Find a planet", "href": "/space-lab/find-a-planet.html", "desc": "Spot the dip in a star's light, then measure the planet's size and time its year.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
@@ -37,6 +42,7 @@
         { "id": "missions", "label": "Missions", "note": "Experiments that carry your decisions from one to the next.", "span": 3 }
       ],
       "pages": [
+        { "title": "How a plane stays up", "href": "/flight-lab/how-planes-fly.html", "desc": "Six plain steps from the four forces to landing slowly, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": [] },
         { "title": "Aerodynamics", "href": "/flight-lab/aerodynamics.html", "desc": "A wind tunnel you control: raise the angle of attack and watch lift build and then collapse.", "group": "rooms", "kind": "room", "vehicles": [] },
         { "title": "Atmosphere & Altitude", "href": "/flight-lab/atmosphere-and-altitude.html", "desc": "Scrub altitude through the standard atmosphere and watch indicated and true airspeed pull apart.", "group": "rooms", "kind": "room", "vehicles": [] },
         { "title": "Flight Dynamics", "href": "/flight-lab/flight-dynamics.html", "desc": "The V-n diagram: how hard you may pull an airframe, and how fast.", "group": "rooms", "kind": "room", "vehicles": [] },

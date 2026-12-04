@@ -205,7 +205,7 @@
 
 .fp-formula {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--type-dim);
   overflow-wrap: anywhere;
@@ -260,7 +260,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.9rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -280,7 +280,7 @@
 .fp-sizes text {
   fill: var(--type-dim);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .fp-c-real {
@@ -298,7 +298,7 @@
 .fp-sizes figcaption {
   margin-top: 0.5rem;
   color: var(--type-faint);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 .fp-table th.num,
@@ -320,7 +320,7 @@
 .fp-table .fp-sep th {
   padding-top: 1.1rem;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.9rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -329,7 +329,7 @@
 .fp-table-note {
   margin: 0.6rem 0 1.5rem;
   color: var(--type-faint);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.55;
 }
 
@@ -394,6 +394,6 @@
   }
 
   .stage-caption {
-    font-size: 0.68rem;
+    font-size: 0.9rem;
   }
 }

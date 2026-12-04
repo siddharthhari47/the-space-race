@@ -3,6 +3,14 @@ class SiteFooter extends HTMLElement {
     this.innerHTML = `
       <footer class="site-footer">
         <div class="footer-links">
+          <a href="/index.html">Home</a>
+          <a href="/space-lab/index.html">Space Lab</a>
+          <a href="/space-lab/words.html">Space words</a>
+          <a href="/flight-lab/index.html">Flight Lab</a>
+          <a href="/vehicles/index.html">Vehicles</a>
+          <a href="/playground/index.html">Simulators</a>
+          <a href="/timeline/index.html">Timeline</a>
+          <a href="/blog/index.html">Blog</a>
           <a href="/about/index.html">About</a>
           <a href="/references/index.html">References</a>
           <a href="/engineering-lab/index.html">Engineering Lab</a>

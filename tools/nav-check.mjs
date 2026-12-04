@@ -74,10 +74,21 @@ for (const item of NAV_ITEMS) {
   if (dup.length) fail(`menu item ${item.id} lists ${[...new Set(dup)].join(", ")} twice`);
 }
 const topLabels = NAV_ITEMS.map((i) => i.label).join(", ");
-if (topLabels !== "Space Lab, Flight Lab, Simulators, Blog, About") fail(`top level is "${topLabels}"`);
+if (topLabels !== "Space Lab, Flight Lab, Vehicles, Simulators, Timeline, Blog, About") fail(`top level is "${topLabels}"`);
 else ok(`top level: ${topLabels}`);
-if (NAV_ITEMS.length > 6) fail(`the menu has ${NAV_ITEMS.length} top-level items; the limit is 6`);
-if (NAV_ITEMS.some((i) => /timeline/i.test(i.label) || i.href.startsWith("/timeline"))) fail("Timeline must stay out of the menu (see nav-data.js)");
+if (NAV_ITEMS.length > 7) fail(`the menu has ${NAV_ITEMS.length} top-level items; the limit is 7`);
+// Every word on the bar is a real link, and a wing's list opens on click only.
+for (const i of NAV_ITEMS) if (!i.href || i.href === "#") fail(`top-level item ${i.id} has no page to go to`);
+for (const i of NAV_ITEMS) for (const g of i.groups || []) if (g.items.length > 10) fail(`${i.id}: group "${g.label}" has ${g.items.length} links; keep a group to 10 or fewer`);
+{
+  const css = fs.readFileSync(path.join(PUBLIC, "assets/css/style.css"), "utf8");
+  if (/\.nav-item[^{,]*:hover[^{,]*\.nav-dropdown/.test(css)) fail("style.css opens a nav drop-down on :hover; lists must open on click or tap only");
+  else ok("no hover rule opens a nav drop-down");
+  const header = fs.readFileSync(path.join(PUBLIC, "assets/js/components/site-header.js"), "utf8");
+  if (!/class="nav-link" href=/.test(header)) fail("site-header.js: a wing name must be a link (class nav-link)");
+  if (!/>Menu</.test(header)) fail("site-header.js: the phone menu button needs the visible word Menu");
+  if (!/nav-close/.test(header)) fail("site-header.js: the phone drawer needs a visible Close menu button");
+}
 if (NAV_ITEMS.some((i) => i.href.startsWith("/engineering-lab"))) fail("Engineering Lab belongs in the footer, not the menu");
 
 // ---------- 2. Wing map data ----------
@@ -122,22 +133,33 @@ for (const [wing, id] of Object.entries(wingToMenu)) {
   for (const h of inMap) if (!inMenu.has(h)) fail(`${h} is on the ${wing} map but not in the ${id} menu`);
   for (const h of inMenu) if (!inMap.has(h)) fail(`${h} is in the ${id} menu but not on the ${wing} map`);
 }
-// ---------- 4b. Each wing menu's Vehicles group is just "All vehicles" ----------
-// The dashboards are listed on the atlas, not in the menu (Phase 11 trimmed the
-// Space Lab group from seven entries to one). Every dashboard must still be on
-// the atlas, so none is left without a way in.
+// ---------- 4b. Vehicles is a top-level link to the atlas ----------
+// The dashboards are listed on the atlas, not in the menu. The atlas has its
+// own place on the bar, so the wings no longer carry a one-link Vehicles group.
+// Every dashboard must still be on the atlas, so none is left without a way in.
 const vehicleIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC, "assets/data/vehicles/index.json"), "utf8"));
-for (const [wing, id] of Object.entries(wingToMenu)) {
-  const group = (NAV_ITEMS.find((i) => i.id === id).groups || []).find((g) => g.label === "Vehicles");
-  const want = vehicleIndex.vehicles.filter((v) => v.wing === wing);
-  const got = group ? group.items.map((c) => c.href) : [];
-  if (want.length && JSON.stringify(got) !== JSON.stringify(["/vehicles/index.html"]))
-    fail(`${id} Vehicles group is [${got}] but should be just "All vehicles"`);
-  else ok(`${id} menu Vehicles group is just "All vehicles" (${want.length} dashboards on the atlas)`);
+{
+  const v = NAV_ITEMS.find((i) => i.id === "vehicles");
+  if (!v || v.href !== "/vehicles/index.html") fail("the bar needs a Vehicles link to /vehicles/index.html");
+  else ok("Vehicles is a top-level link to the atlas");
+  for (const id of Object.values(wingToMenu)) {
+    const group = (NAV_ITEMS.find((i) => i.id === id).groups || []).find((g) => g.label === "Vehicles");
+    if (group) fail(`${id} menu still has a Vehicles group; the atlas is on the bar`);
+  }
 }
 {
   const atlas = fs.readFileSync(path.join(PUBLIC, "vehicles/index.html"), "utf8");
   for (const v of vehicleIndex.vehicles) if (!atlas.includes(v.href)) fail(`${v.href} is not linked from vehicles/index.html`);
+}
+
+// ---------- 4c. The homepage has a plain "Start here" card for every section ----------
+{
+  const home = fs.readFileSync(path.join(PUBLIC, "index.html"), "utf8");
+  const block = (home.match(/<nav class="start-here"[\s\S]*?<\/nav>/) || [""])[0];
+  if (!block) fail("index.html has no Start here cards");
+  for (const h of ["/space-lab/index.html", "/flight-lab/index.html", "/playground/index.html", "/vehicles/index.html", "/timeline/index.html", "/blog/index.html"])
+    if (!block.includes(`href="${h}"`)) fail(`the homepage Start here cards do not link to ${h}`);
+  if (block) ok("homepage Start here cards reach every wing hub, the atlas, simulators, timeline and blog");
 }
 
 // Every page in a wing's folder is on that wing's map.

@@ -161,7 +161,7 @@
 
 .wl-ask-hint {
   color: var(--type-dim);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .wl-options {
@@ -255,7 +255,7 @@
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   color: var(--type-dim);
 }
 
@@ -282,7 +282,7 @@
   padding: 0;
   display: grid;
   gap: 0.35rem;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--type);
 }
 
@@ -312,7 +312,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
 }
 
 .wl-chip[data-visible="true"] {
@@ -370,7 +370,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.9rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -394,7 +394,7 @@
 .wl-table-note {
   margin: 0.6rem 0 1.5rem;
   color: var(--type-faint);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.55;
 }
 
@@ -477,7 +477,7 @@
   .wl-table td::before {
     content: attr(data-label) ": ";
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.9rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--type-faint);
@@ -507,7 +507,7 @@
   }
 
   .stage-caption {
-    font-size: 0.68rem;
+    font-size: 0.9rem;
   }
 }
 

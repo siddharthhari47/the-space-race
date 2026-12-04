@@ -1,5 +1,17 @@
 let revealIdCounter = 0;
 
+// The description is always shown. style.css still collapses it until hover
+// or click, so this overrides that: a visitor who never hovers or taps should
+// still be able to read the card.
+if (!document.getElementById("interactive-card-open")) {
+  const open = document.createElement("style");
+  open.id = "interactive-card-open";
+  open.textContent =
+    ".interactive-card-reveal{max-height:none!important;opacity:1!important;overflow:visible!important}" +
+    ".interactive-card-reveal>div{font-size:1rem}";
+  document.head.appendChild(open);
+}
+
 class InteractiveCard extends HTMLElement {
   connectedCallback() {
     const icon = this.getAttribute("icon") || "";

@@ -29,20 +29,36 @@
         through it, and what it does to you when you run short. Every aircraft ever built is a
         different answer, and they all fit on one chart.
       </p>
-      <p><a class="ctrl" href="#rooms">Open the wing map &darr;</a></p>
+      <p class="ctrl-row"><a class="ctrl" href="/flight-lab/how-planes-fly.html">How a plane stays up, in six steps</a> <a class="ctrl" href="#rooms">Jump to the rooms &darr;</a></p>
     </section>
 
-    <section class="exhibit frame"><p class="tag tag-accent">Pick your problem</p><div class="mission-choices"><article class="mission-choice"><p class="tag">Mission 01 · Cargo</p><h2>The cargo has to go.</h2><p>Load one aircraft, fix its balance, then take that exact manifest to a 450 m runway. Your choices carry through.</p><a class="ctrl ctrl-primary" href="cargo-mission.html" data-mission-entry>Take the cargo mission →</a></article><article class="mission-choice"><p class="tag">Mission 02 · Departure window</p><h2>The cargo stays. Pick your air.</h2><p>Start with a fixed, balanced load. Test three temperatures against one 650 m runway. Find out what changes when the cargo cannot.</p><a class="ctrl" href="departure-window.html">Try the departure window →</a></article></div></section><section class="exhibit frame"><p class="tag tag-accent">New experiment · loading &amp; balance</p><h2 class="exhibit-title">Same aircraft. Same weight. Very different afternoon.</h2><p class="exhibit-sub">Move the passengers and baggage, then find out why where you put them matters.</p><a class="ctrl" href="loading-and-balance.html#loading">Please stop moving the luggage →</a></section>
+    <!-- ================= EXHIBIT 01: ROOMS ================= -->
+    <section class="exhibit frame" id="rooms">
+      <div class="exhibit-head reveal">
+        <span class="exhibit-index">01</span>
+        <div>
+          <h2 class="exhibit-title">All the rooms</h2>
+          <p class="exhibit-sub">
+            Pick a room to read about it, a 3D aircraft to turn around, or a mission to play.
+          </p>
+        </div>
+      </div>
+      <div class="reveal">
+        <wing-map data-wing="aircraft"></wing-map>
+      </div>
+    </section>
 
-    <!-- ================= EXHIBIT 01: THE ENVELOPE ================= -->
+    <section class="exhibit frame"><p class="tag tag-accent">Pick your problem</p><div class="mission-choices"><article class="mission-choice"><p class="tag">Mission 01 · Cargo</p><h2>The cargo has to go.</h2><p>Load one aircraft, fix its balance, then take that exact manifest to a 450 m runway. Your choices carry through.</p><a class="ctrl ctrl-primary" href="cargo-mission.html" data-mission-entry>Take the cargo mission →</a></article><article class="mission-choice"><p class="tag">Mission 02 · Departure window</p><h2>The cargo stays. Pick your air.</h2><p>Start with a fixed, balanced load. Test three temperatures against one 650 m runway. Find out what changes when the cargo cannot.</p><a class="ctrl" href="departure-window.html">Try the departure window →</a></article></div></section><section class="exhibit frame"><p class="tag tag-accent">New experiment · loading &amp; balance</p><h2 class="exhibit-title">Same aircraft. Same weight. Very different afternoon.</h2><p class="exhibit-sub">Move the passengers and baggage, then find out why where you put them matters.</p><a class="ctrl" href="loading-and-balance.html#loading">Try the loading and balance game →</a></section>
+
+    <!-- ================= EXHIBIT 02: THE ENVELOPE ================= -->
     <section class="exhibit frame" id="envelope">
       <div class="exhibit-head">
-        <span class="exhibit-index">01</span>
+        <span class="exhibit-index">02</span>
         <div>
           <h2 class="exhibit-title">Where an aircraft is allowed to be</h2>
           <p class="exhibit-sub">
             Altitude up, Mach across. The shaded region is where a large jet transport can hold
-            level flight. Move the pointer over it to sample the air at that height, and notice
+            level flight. Touch it, or move the pointer over it, to sample the air at that height, and notice
             how narrow the region gets near the top.
           </p>
         </div>
@@ -56,7 +72,7 @@
         <div class="panel tunnel-panel">
           <div class="panel-head">
             <span>Air at this point</span>
-            <span data-status>Hover the chart</span>
+            <span data-status>Touch or point at the chart</span>
           </div>
           <div class="panel-body">
             <div class="readout-row">
@@ -115,22 +131,6 @@
       </p>
     </section>
 
-    <!-- ================= EXHIBIT 02: WING MAP ================= -->
-    <section class="exhibit frame" id="rooms">
-      <div class="exhibit-head reveal">
-        <span class="exhibit-index">02</span>
-        <div>
-          <h2 class="exhibit-title">Wing map</h2>
-          <p class="exhibit-sub">
-            Every page in this wing, grouped: the rooms, the 3D aircraft, and the missions.
-          </p>
-        </div>
-      </div>
-      <div class="reveal">
-        <wing-map data-wing="aircraft"></wing-map>
-      </div>
-    </section>
-
     <!-- ================= CROSS-WING ================= -->
     <section class="exhibit frame">
       <div class="exhibit-head reveal">
@@ -145,9 +145,9 @@
       </div>
       <div class="exhibit-body reveal">
         <p class="ctrl-row">
-          <a class="ctrl ctrl-primary" href="/space-lab/index.html">Enter Space</a>
+          <a class="ctrl ctrl-primary" href="/space-lab/index.html">Go to Space Lab</a>
           <a class="ctrl" href="/timeline/index.html">Timeline</a>
-          <a class="ctrl" href="/playground/index.html">Playground</a>
+          <a class="ctrl" href="/playground/index.html">Simulators</a>
           <a class="ctrl" href="/references/index.html">References</a>
         </p>
       </div>

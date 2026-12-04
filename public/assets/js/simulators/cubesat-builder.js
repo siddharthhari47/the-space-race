@@ -20,23 +20,25 @@ export function mount(container) {
 
   container.innerHTML = `
     <style>
-      .sim-cubesat-builder { font-size: 0.9rem; }
-      .cb-label { display: block; font-family: "Space Grotesk", sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent, #5eead4); margin-bottom: 0.5rem; }
+      .sim-cubesat-builder { font-size: 1.05rem; }
+      .sim-reset{min-height:44px;padding:0.5rem 1.1rem;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent, #5eead4);background:transparent;color:var(--accent, #5eead4);cursor:pointer;margin-top:1rem}
+      .cb-label { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 600; color: var(--accent, #5eead4); margin-bottom: 0.5rem; }
       .cb-size-buttons { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
-      .cb-size-buttons button { background: var(--surface, #10162b); border: 1px solid var(--border, #202a4a); color: var(--text-dim, #9aa4c0); padding: 0.4rem 0.9rem; border-radius: var(--radius-pill, 999px); cursor: pointer; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 0.85rem; }
+      .cb-size-buttons button { background: var(--surface, #10162b); border: 1px solid var(--border, #202a4a); color: var(--text, #e8ecf5); min-height: 44px; padding: 0.4rem 1.1rem; border-radius: var(--radius-pill, 999px); cursor: pointer; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 1rem; }
       .cb-size-buttons button[aria-pressed="true"] { background: var(--accent, #5eead4); border-color: var(--accent, #5eead4); color: var(--bg, #05070f); }
       .cb-components { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
-      .cb-components label { display: flex; align-items: center; gap: 0.5rem; color: var(--text, #e8ecf5); cursor: pointer; }
-      .cb-cost { color: var(--text-dim, #9aa4c0); font-size: 0.78rem; margin-left: auto; }
+      .cb-components label { min-height: 44px; display: flex; align-items: center; gap: 0.5rem; color: var(--text, #e8ecf5); cursor: pointer; }
+      .cb-cost { color: var(--text, #e8ecf5); font-size: 0.95rem; margin-left: auto; }
       .cb-meter { margin-bottom: 0.9rem; }
-      .cb-meter-label { display: block; font-size: 0.8rem; color: var(--text-dim, #9aa4c0); margin-bottom: 0.3rem; }
+      .cb-meter-label { display: block; font-size: 1rem; color: var(--text, #e8ecf5); margin-bottom: 0.3rem; }
       .cb-meter-track { background: var(--bg-alt, #0a0e1c); border: 1px solid var(--border, #202a4a); border-radius: var(--radius-pill, 999px); height: 10px; overflow: hidden; }
       .cb-meter-fill { height: 100%; background: var(--accent, #5eead4); transition: width 0.2s ease, background 0.2s ease; }
       .cb-meter-fill.over { background: #f87171; }
-      .cb-meter-value { display: block; font-size: 0.78rem; color: var(--text-dim, #9aa4c0); margin-top: 0.3rem; }
-      .cb-caption { color: var(--text-dim, #9aa4c0); font-size: 0.78rem; margin: 0.8rem 0 0; }
+      .cb-meter-value { display: block; font-size: 0.95rem; color: var(--text, #e8ecf5); margin-top: 0.3rem; }
+      .cb-caption { color: var(--text, #e8ecf5); font-size: 0.95rem; margin: 0.8rem 0 0; }
     </style>
     <div class="sim-cubesat-builder">
+      <p class="sim-hint">Pick a size, then tick the parts you want to add. The bars show how full your CubeSat is. A CubeSat is a small box-shaped satellite; one unit (1U) is a 10 cm cube.</p>
       <span class="cb-label">CubeSat Size</span>
       <div class="cb-size-buttons">
         ${Object.keys(SIZES)
@@ -67,6 +69,7 @@ export function mount(container) {
         </div>
       </div>
       <p class="cb-caption">Simplified, illustrative figures for teaching — not real spacecraft mass budgets.</p>
+      <button type="button" class="sim-reset" data-reset>Reset</button>
     </div>
   `;
 
@@ -115,6 +118,14 @@ export function mount(container) {
       else selected.delete(checkbox.dataset.id);
       recompute();
     });
+  });
+
+  container.querySelector('[data-reset]').addEventListener('click', () => {
+    selected.clear();
+    checkboxes.forEach((cb) => { cb.checked = false; });
+    currentSize = Object.keys(SIZES)[0];
+    sizeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === currentSize)));
+    recompute();
   });
 
   recompute();

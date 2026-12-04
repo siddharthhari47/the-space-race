@@ -1,3 +1,16 @@
+// Part names are always visible and the markers are big enough to tap.
+// style.css hides each name until hover, so a visitor who never hovers
+// would see only unlabelled dots.
+if (!document.getElementById("explorer-labels-open")) {
+  const open = document.createElement("style");
+  open.id = "explorer-labels-open";
+  open.textContent =
+    ".explorer-hotspot-label{opacity:1!important;font-size:1rem!important;color:#fff!important}" +
+    ".explorer-hotspot-marker{width:44px!important;height:44px!important}" +
+    ".explorer-hotspot-dot{width:14px!important;height:14px!important}";
+  document.head.appendChild(open);
+}
+
 const CATEGORIES = {
   commercial: { label: "Commercial", available: true },
   military: { label: "Military", available: false, page: "/flight-lab/interactive-fighter-aircraft.html" },

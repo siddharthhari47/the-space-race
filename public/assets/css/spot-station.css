@@ -1,0 +1,15 @@
+/* See the space station: big reading text, big tap targets, nothing hidden. */
+.ss-body { max-width: 46rem; padding: 1rem 0 2rem; }
+.ss-body h2 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; color: var(--type-hi); margin: 2.25rem 0 0.75rem; }
+.ss-body p, .ss-body li { font-size: 1.2rem; line-height: 1.65; color: var(--type-hi); }
+.ss-body p { margin: 0 0 1rem; }
+.ss-tonight { border: 2px solid var(--rule-bright); background: rgba(255, 255, 255, 0.06); padding: 1.25rem 1.5rem; margin: 0 0 1.5rem; }
+.ss-tonight h2 { margin-top: 0; }
+.ss-steps { margin: 0; padding-left: 1.6rem; }
+.ss-steps li { margin: 0 0 0.9rem; padding-left: 0.3rem; }
+.ss-steps li::marker { font-weight: 700; color: var(--w-accent, #5eead4); }
+.ss-url { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+.ss-body a { text-decoration: underline; text-underline-offset: 3px; }
+.ss-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }
+.ss-links .ctrl { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.1rem; text-decoration: none; }
+.ss-source { font-size: 1.05rem; color: var(--type); }

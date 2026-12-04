@@ -26,7 +26,10 @@
   --space-10: 8rem;
 
   /* Type scale */
-  --fs-eyebrow: 0.8rem;
+  --fs-eyebrow: 0.9rem;
+  /* Nothing smaller than --fs-small anywhere: older eyes and small screens. */
+  --fs-small: 0.9rem;
+  --fs-label: 0.9rem;
   --fs-body: 1rem;
   --fs-h3: 1.15rem;
   --fs-h2: 1.6rem;
@@ -162,6 +165,7 @@ header.site-header {
   font-family: "Space Grotesk", "Inter", sans-serif;
   font-weight: 600;
   font-size: 1.1rem;
+  white-space: nowrap;
   color: var(--text);
 }
 
@@ -183,7 +187,7 @@ header.site-header {
 
 .hero .eyebrow {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-2);
@@ -241,7 +245,8 @@ header.site-header {
   padding: 0.8rem 1.6rem;
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  min-height: 44px;
   transition: transform var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard);
 }
@@ -310,7 +315,7 @@ header.site-header {
 .eyebrow-label {
   display: block;
   color: var(--accent-2);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 0.35rem;
@@ -376,7 +381,7 @@ mission-card .card-body {
 
 .post-card .meta,
 mission-card .meta {
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--text-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -410,7 +415,7 @@ mission-card p.excerpt {
 
 .about .eyebrow-small {
   color: var(--accent-2);
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.4rem;
@@ -443,7 +448,7 @@ mission-card p.excerpt {
   display: block;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent);
@@ -472,7 +477,7 @@ mission-card p.excerpt {
   margin: 2rem 0;
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -663,7 +668,7 @@ article.post {
 .post-body figcaption {
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   margin-top: 0.6rem;
 }
 
@@ -689,7 +694,7 @@ article.post {
 }
 
 .diagram-label-sub {
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   fill: var(--text-dim);
 }
 
@@ -739,7 +744,7 @@ table.data-table th {
   color: var(--accent);
   font-family: "Space Grotesk", sans-serif;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: var(--bg-alt);
@@ -776,7 +781,7 @@ table.data-table tr:last-child td {
 .post-nav .direction {
   display: block;
   color: var(--text-dim);
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 0.3rem;
@@ -833,8 +838,9 @@ table.data-table tr:last-child td {
   border: 1px solid var(--border);
   color: var(--text-dim);
   font-family: "Space Grotesk", sans-serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
+  min-height: 44px;
   padding: 0.6rem 1.3rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
@@ -907,7 +913,7 @@ footer.site-footer {
   padding: 2.5rem 1.5rem;
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 footer.site-footer a {
@@ -918,7 +924,7 @@ footer.site-footer a {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.5rem 1.5rem;
   margin-bottom: 1.75rem;
 }
 
@@ -928,7 +934,7 @@ footer.site-footer a {
   min-height: 44px;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text);
 }
 
@@ -966,105 +972,169 @@ footer.site-footer a {
 
 .footer-note {
   color: var(--text-dim);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   font-style: italic;
 }
 
-/* ---------- Nav: mega-menu / mobile off-canvas ---------- */
+/* ---------- Nav: top bar and phone drawer ----------
+   Every word on the bar is a real link. A wing (Space Lab, Flight Lab) has a
+   labelled "More" button beside its name that opens the list of its pages.
+   Lists open on a click or tap only, never on hover. The bar turns into the
+   drawer at 1180px, because seven plain words with big targets need the room. */
 .nav-toggle {
   display: none;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 1rem;
   background: transparent;
-  border: 1px solid var(--border);
+  border: 2px solid var(--text-dim);
   border-radius: var(--radius-sm);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
 }
 
+.nav-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .nav-toggle-bar {
   display: block;
-  width: 18px;
+  width: 20px;
   height: 2px;
   background: var(--text);
   border-radius: 1px;
+}
+
+.nav-close {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .nav-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .brand {
+    font-size: 1rem;
+    gap: 0.4rem;
+  }
 }
 
 .nav-top {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.1rem 0.9rem;
   margin: 0;
   padding: 0;
 }
 
 .nav-item {
-  position: relative;
+  position: static;
 }
 
-.nav-item > a,
+.nav-split {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* On desktop the wing name and its "All pages" button sit in one outlined box,
+   so the two read as one thing and two wings never look like two loose
+   buttons. The phone drawer keeps its own full-width rows. */
+@media (min-width: 1181px) {
+  .nav-item.has-children > .nav-split {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 0.2rem 0 0.6rem;
+  }
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 0.4rem;
+  border-bottom: 3px solid transparent;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* The page you are in is underlined, not just recoloured. */
+.nav-link[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  font-weight: 700;
+}
+
 .nav-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  color: var(--text-dim);
-  font-weight: 500;
-  font-size: 0.95rem;
+  gap: 0.35rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.6rem;
   background: none;
-  border: none;
+  border: 1px solid var(--text-dim);
+  border-radius: var(--radius-sm);
+  color: var(--text);
   font-family: inherit;
+  font-size: 1rem;
   cursor: pointer;
-  padding: 0.4rem 0;
 }
 
-.nav-item > a:hover,
-.nav-item > a[aria-current="page"],
 .nav-trigger:hover,
-.nav-trigger[aria-current="true"] {
+.nav-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
 .nav-trigger .chevron {
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .nav-trigger[aria-expanded="true"] .chevron {
-  transform: rotate(-135deg);
+  transform: translateY(2px) rotate(-135deg);
 }
 
+/* The list hangs from the header bar, not from its own button, so a wide list
+   never runs off the edge of the screen whichever wing it belongs to. */
 .nav-dropdown {
   position: absolute;
-  top: calc(100% + 0.75rem);
-  left: 50%;
-  transform: translateX(-50%) translateY(-4px);
+  top: 100%;
+  left: 1.5rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 0.6rem;
-  min-width: 220px;
+  padding: 0.9rem 1rem 1rem;
+  width: max-content;
+  max-width: calc(100% - 3rem);
   z-index: var(--z-dropdown);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard), visibility var(--duration-fast);
+  display: none;
 }
 
-.nav-item.has-children:hover .nav-dropdown,
-.nav-trigger[aria-expanded="true"] + .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
+.nav-item[data-open] > .nav-dropdown {
+  display: block;
 }
 
 .nav-dropdown ul {
@@ -1076,17 +1146,43 @@ footer.site-footer a {
 }
 
 .nav-dropdown a {
-  display: block;
-  padding: 0.5rem 0.7rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
   border-radius: var(--radius-sm);
-  color: var(--text-dim);
-  font-size: 0.9rem;
+  color: var(--text);
+  font-size: 1rem;
 }
 
 .nav-dropdown a:hover {
   background: var(--surface-hover);
   color: var(--accent);
   text-decoration: none;
+}
+
+.nav-groups {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.nav-group {
+  min-width: 12rem;
+}
+
+.nav-group-label {
+  margin: 0 0 0.3rem;
+  padding: 0 0.8rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.nav-inner {
+  position: relative;
+  max-width: var(--max-width-wide);
 }
 
 .nav-backdrop {
@@ -1169,7 +1265,7 @@ a.info-card-inner:hover {
 .info-card-badge {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.68rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-dim);
@@ -1261,7 +1357,7 @@ stat-card[accent="engineering"] .stat-card-value {
 .stat-card-label {
   display: block;
   color: var(--text-dim);
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1333,7 +1429,7 @@ timeline-event[side="right"] .timeline-dot {
 .timeline-date {
   display: block;
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.3rem;
@@ -1371,8 +1467,10 @@ timeline-event[side="right"] .timeline-dot {
   display: block;
   margin-top: 0.6rem;
   color: var(--accent);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* The footage preview. Hidden and non-interactive until the card is
@@ -1448,7 +1546,7 @@ timeline-event[side="right"] .timeline-preview {
   margin-top: 0.4rem;
   padding: 0 0.2rem 0.15rem;
   color: var(--text-dim);
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   line-height: 1.35;
 }
 
@@ -1496,7 +1594,7 @@ timeline-event[side="right"] .timeline-preview {
 .event-video figcaption {
   margin-top: 0.7rem;
   color: var(--text-dim);
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
 
@@ -1516,7 +1614,7 @@ timeline-event[side="right"] .timeline-preview {
 .event-q h3 {
   margin: 0 0 0.4rem;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent);
@@ -1538,7 +1636,7 @@ timeline-event[side="right"] .timeline-preview {
 }
 
 .event-nav .btn {
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
 }
 
 /* ---------- Expandable diagram ---------- */
@@ -1620,7 +1718,7 @@ expandable-diagram {
 }
 
 .explorer-credit {
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   color: var(--text-dim);
 }
 
@@ -1681,7 +1779,7 @@ expandable-diagram {
   background: rgba(5, 7, 15, 0.78);
   border: 1px solid var(--border);
   color: var(--text);
-  font-size: 0.68rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.01em;
   white-space: nowrap;
   pointer-events: none;
@@ -1729,7 +1827,7 @@ expandable-diagram {
 
 .explorer-sidebar-badge {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--accent-2);
@@ -1765,7 +1863,7 @@ expandable-diagram {
 }
 
 .explorer-tour-count {
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   color: var(--text-dim);
   letter-spacing: 0.03em;
 }
@@ -1779,7 +1877,7 @@ expandable-diagram {
   background: none;
   border: none;
   color: var(--text-dim);
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
   font-family: "Space Grotesk", sans-serif;
   cursor: pointer;
   padding: 0.3rem 0.5rem;
@@ -1813,7 +1911,7 @@ expandable-diagram {
 }
 
 .explorer-sidebar-body h3 {
-  font-size: 0.78rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--accent);
@@ -1887,7 +1985,7 @@ model-viewer-embed {
 
 .explorer-shell--embedded .explorer-toolbar .btn {
   padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-small);
 }
 
 .diagram-stage {
@@ -1920,6 +2018,11 @@ model-viewer-embed {
   padding: 0;
   transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 }
+
+/* The pin stays 28 px so neighbouring pins on the CubeSat diagram do not
+   cover each other, but the invisible ring around it makes the tap area
+   44 px, the size a finger can hit without aiming. */
+.diagram-pin::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 
 .diagram-pin:hover,
 .diagram-pin[aria-expanded="true"] {
@@ -2058,7 +2161,7 @@ model-viewer-embed {
   border-radius: var(--radius-sm);
   padding: 0.5rem 1rem;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
 }
 
 /* ---------- Simulation container ---------- */
@@ -2073,7 +2176,7 @@ simulation-container::part(panel) {
   padding: 2.2rem 1.5rem;
   text-align: center;
   color: var(--text-dim);
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
 }
 
 simulation-container[data-status="live"]::part(panel) {
@@ -2088,69 +2191,6 @@ simulation-container[data-status="live"]::part(panel) {
     z-index: var(--z-modal);
   }
 
-  .nav-toggle {
-    display: flex;
-    position: relative;
-    z-index: calc(var(--z-modal) + 1);
-  }
-
-  nav.site-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100vh;
-    width: min(320px, 85vw);
-    background: var(--bg-alt);
-    border-left: 1px solid var(--border);
-    padding: 5rem 1.5rem 2rem;
-    margin: 0;
-    transform: translateX(100%);
-    visibility: hidden;
-    transition: transform var(--duration-base) var(--ease-standard), visibility 0s var(--duration-base);
-    overflow-y: auto;
-    z-index: var(--z-modal);
-    box-sizing: border-box;
-  }
-
-  nav.site-nav[data-state="open"] {
-    transform: translateX(0);
-    visibility: visible;
-    transition-delay: 0s;
-  }
-
-  .nav-top {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-  }
-
-  .nav-item > a,
-  .nav-trigger {
-    width: 100%;
-    justify-content: space-between;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-dropdown {
-    position: static;
-    transform: none;
-    opacity: 1;
-    visibility: visible;
-    box-shadow: none;
-    border: none;
-    background: transparent;
-    padding: 0 0 0 1rem;
-    min-width: 0;
-    display: none;
-  }
-
-  .nav-trigger[aria-expanded="true"] + .nav-dropdown {
-    display: block;
-  }
-}
-
-@media (max-width: 640px) {
   .post-nav {
     flex-direction: column;
   }
@@ -2179,146 +2219,297 @@ simulation-container[data-status="live"]::part(panel) {
   }
 }
 
-/* ---------- Nav: wing dropdowns with labelled groups ----------
-   A wing dropdown is a "Wing map" link on top and the wing's pages in short
-   groups beside each other. It reuses .nav-dropdown for positioning, the open
-   state and the hover bridge, so only the inside is described here. */
-.nav-dropdown.nav-mega {
-  width: max-content;
-  max-width: min(56rem, calc(100vw - 2rem));
-  padding: 0.9rem 1rem 1rem;
-}
+/* ---------- Nav: phone drawer (below 1180px) ---------- */
+@media (max-width: 1180px) {
+  header.site-header {
+    z-index: var(--z-modal);
+  }
 
-.nav-wing-map {
-  display: inline-block;
-  margin-bottom: 0.7rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--accent);
-  font-weight: 600;
-}
+  .nav-toggle {
+    display: inline-flex;
+    position: relative;
+    z-index: calc(var(--z-modal) + 1);
+  }
 
-.nav-groups {
-  display: flex;
-  gap: 1.75rem;
-  align-items: flex-start;
-}
-
-.nav-group {
-  min-width: 11.5rem;
-}
-
-.nav-group-label {
-  margin: 0 0 0.3rem;
-  padding: 0 0.7rem 0.35rem;
-  border-bottom: 1px solid var(--border);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* A wing dropdown is wide, and the wings sit near the right-hand end of the
-   bar, so centring it under its trigger pushed it off the screen. Hang it from
-   the trigger's right edge instead; it then opens leftwards into the page. */
-@media (min-width: 901px) {
-  .nav-dropdown.nav-mega {
-    left: auto;
+  nav.site-nav {
+    position: fixed;
+    top: 0;
     right: 0;
-    transform: translateY(-4px);
+    height: 100vh;
+    width: min(340px, 90vw);
+    background: var(--bg-alt);
+    border-left: 1px solid var(--border);
+    padding: 5rem 1.25rem 2rem;
+    margin: 0;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform var(--duration-base) var(--ease-standard), visibility 0s var(--duration-base);
+    overflow-y: auto;
+    z-index: var(--z-modal);
+    box-sizing: border-box;
   }
 
-  .nav-item.has-children:hover .nav-dropdown.nav-mega,
-  .nav-trigger[aria-expanded="true"] + .nav-dropdown.nav-mega {
-    transform: translateY(0);
-  }
-}
-
-/* Desktop: the label is plain text; the button is only there for the drawer. */
-.nav-group-toggle {
-  padding: 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-}
-
-.nav-group-toggle:disabled {
-  color: inherit;
-  cursor: default;
-}
-
-@media (max-width: 900px) {
-  /* The open-state rule for dropdowns is more specific than the mobile reset
-     above, so its translateX(-50%) would slide the list out of the panel. */
-  .nav-dropdown.nav-mega,
-  .nav-item.has-children:hover .nav-dropdown.nav-mega,
-  .nav-trigger[aria-expanded="true"] + .nav-dropdown.nav-mega {
-    transform: none;
+  nav.site-nav[data-state="open"] {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
   }
 
-  .nav-dropdown.nav-mega {
+  .nav-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 0.75rem;
+    background: var(--surface);
+    border: 2px solid var(--text-dim);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-split {
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    flex: 1;
+    min-height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .nav-dropdown {
+    position: static;
     width: auto;
     max-width: none;
-    padding: 0 0 0 1rem;
-  }
-
-  .nav-wing-map {
-    display: block;
-    margin: 0.5rem 0;
-    padding: 0.75rem 0.7rem;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0 0 0.75rem 0.75rem;
   }
 
   .nav-groups {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.6rem;
+    gap: 0.9rem;
   }
 
   .nav-group {
     min-width: 0;
   }
-
-  .nav-dropdown a {
-    padding: 0.7rem 0.7rem;
-  }
-
-  /* Each group is a small accordion in the drawer: label row opens its list. */
-  .nav-group-label {
-    padding: 0;
-  }
-
-  .nav-group-toggle {
-    display: flex;
-    width: 100%;
-    min-height: 44px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 0.7rem;
-    background: none;
-    border: 0;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    cursor: pointer;
-  }
-
-  .nav-group-toggle::after {
-    content: "+";
-    font-size: 1rem;
-  }
-
-  .nav-group[data-open] .nav-group-toggle::after {
-    content: "-";
-  }
-
-  .nav-group:not([data-open]) ul {
-    display: none;
-  }
 }
 
+/* ---------- Homepage "Start here" cards ----------
+   One plain row of big links under the two wing doors, so every section of the
+   site is one click from the first screen. */
+.start-here {
+  margin: 1.5rem 0 0;
+}
+
+.start-here-title {
+  margin: 0 0 0.75rem;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.start-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+
+.start-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 1rem 1.1rem;
+  background: rgba(6, 9, 16, 0.92);
+  border: 2px solid var(--text-dim);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.start-card:hover,
+.start-card:focus-visible {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.start-card-name {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.start-card-line {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.noscript-list li {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+/* ---- Visited dots: visible legend and clear button (visited-dots.js). Appended block. ---- */
+.visited-dot {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: 2px solid var(--text);
+}
+
+.nav-dropdown .visited-dot {
+  left: 0.05rem;
+}
+
+.wm-node .visited-dot,
+.vd-card .visited-dot {
+  top: 0.7rem;
+  right: 0.3rem;
+  margin-top: 0;
+}
+
+.visited-key {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.visited-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.8rem auto;
+  max-width: 60rem;
+  padding: 0 1rem;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.visited-legend p {
+  margin: 0;
+}
+
+.visited-legend-compact {
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 0.7rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.visited-clear {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.visited-clear:hover,
+.visited-clear:focus-visible {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.visited-status {
+  min-height: 1.5em;
+  color: var(--text);
+}
+
+/* ---------- Model explorer: Parts list (big tap targets) ---------- */
+.explorer-toolbar .btn {
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.explorer-parts {
+  margin-top: var(--space-3);
+}
+
+.explorer-parts-heading {
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+}
+
+.explorer-parts-help {
+  font-size: 1rem;
+  margin: 0 0 var(--space-3);
+}
+
+.explorer-parts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.explorer-part-button {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg-alt);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.explorer-part-button:hover {
+  border-color: var(--accent);
+}
+
+.explorer-part-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.explorer-part-button.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.explorer-part-button.is-selected::before {
+  content: "\2713\00a0";
+}

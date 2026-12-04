@@ -11,21 +11,24 @@
       "unit": "km",
       "note": "About 300 miles. NASA's Webb mission page gives 560 km for Hubble, so NASA's own pages differ; this uses the Hubble page's figure.",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How high above the ground it flies. This is low Earth orbit (LEO), just above the air, a few hundred km up."
     },
     {
       "label": "Inclination",
       "value": "28.5",
       "unit": "degrees",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How tilted its path is compared with the equator. 28.5 degrees means it flies as far north or south as 28.5 degrees from the equator, and no further."
     },
     {
       "label": "Orbital period",
       "value": "about 95",
       "unit": "minutes",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "The time it takes to go once round the Earth."
     },
     {
       "label": "Speed",
@@ -33,7 +36,8 @@
       "unit": "km/h",
       "note": "NASA gives about 17,000 mph.",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How fast it is moving as it goes round the Earth."
     },
     {
       "label": "Primary mirror",
@@ -41,7 +45,8 @@
       "unit": "m",
       "note": "94.5 inches across.",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "The big mirror that collects the light."
     },
     {
       "label": "Length",
@@ -57,7 +62,8 @@
       "unit": "kg",
       "note": "About, after the last servicing mission (SM4). NASA gives about 10,800 kg at launch.",
       "source": "nasa-hubble",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How much it weighs. SM4 was the last visit by astronauts to repair it, the fourth servicing mission."
     }
   ],
   "map": {

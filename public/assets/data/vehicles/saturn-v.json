@@ -11,7 +11,8 @@
       "unit": "m",
       "note": "363 ft.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How tall the rocket was."
     },
     {
       "label": "Mass at liftoff",
@@ -19,7 +20,8 @@
       "unit": "kg",
       "note": "Fully fuelled. NASA gives 6.2 million pounds.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How much it weighed on the pad with its fuel."
     },
     {
       "label": "Thrust at launch",
@@ -27,7 +29,8 @@
       "unit": "newtons",
       "note": "NASA gives 7.6 million pounds.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "How hard the engines pushed. A newton is a small unit of force, about the weight of a small apple."
     },
     {
       "label": "To Earth orbit",
@@ -35,7 +38,8 @@
       "unit": "kg",
       "note": "About. NASA gives 130 tons.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "The most it could carry up to a low orbit round the Earth."
     },
     {
       "label": "To the Moon",
@@ -43,7 +47,8 @@
       "unit": "kg",
       "note": "About. NASA gives 50 tons.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "The most it could send on towards the Moon."
     },
     {
       "label": "Stages",
@@ -51,7 +56,8 @@
       "unit": "stages",
       "note": "On the Apollo missions. The Saturn V that launched Skylab had two.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "A stage is one section of the rocket. It is dropped when its fuel is used up."
     },
     {
       "label": "Years flown",
@@ -59,7 +65,8 @@
       "unit": "",
       "note": "The first launch was Apollo 4 in 1967 and the last was Skylab in 1973, both without a crew.",
       "source": "nasa-saturn-v",
-      "retrieved": "2026-11-30"
+      "retrieved": "2026-11-30",
+      "plain": "The years it was in use."
     }
   ],
   "map": {
@@ -82,6 +89,11 @@
       "kind": "mission",
       "href": "/index.html",
       "title": "Apollo 11 tour (the homepage)"
+    },
+    {
+      "kind": "mission",
+      "href": "/space-lab/apollo-11-story.html",
+      "title": "Apollo 11 in plain words"
     }
   ],
   "sources": [

@@ -195,5 +195,47 @@ for (const rel of ["assets/js/components/site-header.js", "assets/js/components/
   check(/:where\(a\[data-visited\]\)\s*\{\s*position:\s*relative/.test(css), "a marked link is a positioning parent at zero specificity");
 }
 
+// ---------- 6. Clear, and the legend ----------
+{
+  const s = memory();
+  s.removeItem = (k) => void s.m.delete(k);
+  V.recordVisit(s, "/a.html");
+  check(V.clearVisited(s) === true && JSON.stringify(V.loadVisited(s)) === "[]", "clearVisited empties the stored list");
+  const bad = { getItem: () => null, removeItem: () => { throw new Error("blocked"); } };
+  let threw = false;
+  let r;
+  try { r = V.clearVisited(bad); } catch (e) { threw = true; }
+  check(!threw && r === false, "clearVisited on storage that throws returns false and raises nothing");
+  check(V.clearVisited(null) === false, "clearVisited with no storage returns false");
+}
+{
+  const s = memory();
+  s.removeItem = (k) => void s.m.delete(k);
+  s.setItem(V.KEY, JSON.stringify(["/space-lab/satellites.html"]));
+  D.recordThisPage(LOC, s);
+  const a = link("/space-lab/satellites.html");
+  D.markVisited(rootOf([a]), LOC);
+  check(a.hasAttribute("data-visited"), "before clearing the link is dotted");
+  const removed = [];
+  const dotEl = { remove: () => removed.push("dot") };
+  const linkEl = { removeAttribute: () => removed.push("attr") };
+  const status = { textContent: "" };
+  const doc = { querySelectorAll: (q) => (q === ".visited-dot" ? [dotEl] : q === "[data-visited]" ? [linkEl] : q === ".visited-status" ? [status] : []) };
+  D.clearDots(s, doc);
+  check(removed.includes("dot") && removed.includes("attr") && /^Cleared/.test(status.textContent) && V.loadVisited(s).length === 0, "clearDots removes dots, marks and the stored list, and says Cleared");
+  const b = link("/space-lab/satellites.html");
+  D.markVisited(rootOf([b]), LOC);
+  check(!b.hasAttribute("data-visited"), "after clearing no link is dotted again on this page view");
+}
+{
+  const src = read("assets/js/components/visited-dots.js");
+  check(/= a page you have opened/.test(src), "the legend says in plain words what the dot means");
+  check(/Clear my visited pages/.test(src), "a button labelled 'Clear my visited pages' exists");
+  check(!/^\s*mountFooterClear\(/m.test(src), "no footer copy of the legend; it shows only beside dots");
+  const css = read("assets/css/style.css");
+  check(/\.visited-clear \{[^}]*min-height:\s*44px/.test(css), "the clear button is at least 44px tall");
+  check(/\.visited-dot \{[^}]*width:\s*10px/.test(css), "the dot is 10px with a ring");
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);

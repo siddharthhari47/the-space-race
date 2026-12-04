@@ -11,7 +11,8 @@
       "unit": "m",
       "note": "229.6 ft.",
       "source": "spacex-falcon9",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "How tall the rocket is."
     },
     {
       "label": "Falcon 9 mass",
@@ -19,7 +20,8 @@
       "unit": "kg",
       "note": "SpaceX gives 1,207,920 lb on the same line, which converts to about 547,900 kg, so its own two figures differ by 0.2 percent.",
       "source": "spacex-falcon9",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "How much the rocket weighs on the pad, with fuel."
     },
     {
       "label": "To low Earth orbit",
@@ -27,7 +29,8 @@
       "unit": "kg",
       "note": "50,265 lb.",
       "source": "spacex-falcon9",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "The most it can carry up to low Earth orbit (LEO), just above the air, a few hundred km up."
     },
     {
       "label": "First-stage engines",
@@ -35,7 +38,8 @@
       "unit": "Merlin",
       "note": "Burning liquid oxygen and RP-1 kerosene.",
       "source": "spacex-falcon9",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "The first stage is the bottom section that lights first. RP-1 is a refined kerosene rocket fuel, burned with liquid oxygen."
     },
     {
       "label": "Dragon height",
@@ -43,7 +47,8 @@
       "unit": "m",
       "note": "26.7 ft.",
       "source": "spacex-dragon",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "Dragon is the capsule that sits on top and carries people or cargo."
     },
     {
       "label": "Dragon passengers",
@@ -51,7 +56,8 @@
       "unit": "people",
       "note": "SpaceX's wording is up to 7 passengers to and from Earth orbit.",
       "source": "spacex-dragon",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "How many people it can carry."
     },
     {
       "label": "Cargo returned",
@@ -59,7 +65,8 @@
       "unit": "kg",
       "note": "6,614 lb. Dragon can launch up to 6,000 kg.",
       "source": "spacex-dragon",
-      "retrieved": "2026-12-01"
+      "retrieved": "2026-12-01",
+      "plain": "How much it can bring back down to Earth."
     }
   ],
   "map": {

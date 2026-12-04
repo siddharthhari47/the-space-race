@@ -10,7 +10,7 @@ function show(track) {
     if (!event.hidden) visible++;
   }
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === track));
-  count.textContent = `${visible} milestones`;
+  count.textContent = track === 'all' ? `Showing all ${visible} milestones` : `Showing ${visible} of ${events.length} milestones`;
 }
 
 if (filters && count) {

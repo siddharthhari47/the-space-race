@@ -141,7 +141,6 @@ function launch() {
   state.index = 0;
   state.phase = "flying";
   $("[data-launch]").disabled = true;
-  $("[data-abort]").disabled = false;
   const resultPanel = $("[data-result]");
   if (resultPanel) resultPanel.hidden = true;
 
@@ -177,7 +176,6 @@ function finish() {
   stopPlayback();
   const r = state.result;
   $("[data-launch]").disabled = false;
-  $("[data-abort]").disabled = true;
   setFlight(r.path[r.path.length - 1]);
 
   const panel = $("[data-result]");
@@ -239,9 +237,10 @@ $("[data-abort]")?.addEventListener("click", () => {
   state.index = 0;
   state.phase = "idle";
   $("[data-launch]").disabled = false;
-  $("[data-abort]").disabled = true;
   const panel = $("[data-result]");
   if (panel) panel.hidden = true;
+  // Back to the pad: clock, height and speed at zero, mass at liftoff mass.
+  setFlight({ t: 0, alt: 0, speed: 0, mass: buildVehicle(cfg).liftoffMass, q: 0 });
 });
 
 /* ---------- Presets ----------

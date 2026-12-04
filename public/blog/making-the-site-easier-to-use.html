@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making the site easier to use — The Space Race</title>
+  <meta name="description" content="Menus that open with a tap, bigger text, a Start here row, and Start and Reset buttons on the exhibits." />
+  <link rel="icon" href="../assets/images/logo-header.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/museum.css" />
+  <script type="module" src="/assets/js/components/index.js"></script>
+</head>
+<body data-world="atrium">
+  <site-header current="blog"></site-header>
+
+  <main class="container">
+    <article class="post">
+      <div class="post-header">
+        <a class="back-link" href="index.html">&larr; All posts</a>
+        <h1>Making the site easier to use</h1>
+        <div class="post-meta">Siddharth Hariharan · Dec 2, 2026 · 3 min read</div>
+      </div>
+
+      <div class="post-hero-image">
+        <img src="../assets/images/logo.webp" alt="The Space Race logo" />
+      </div>
+
+      <div class="post-body">
+        <p>This site is for people who are curious about space and flight and do not want to fight a website to find out more. That includes kids, and it includes older readers who never got comfortable with menus that hide things. When I looked again at what I had built, a lot of it did not meet that bar. So I went through every page and changed what I could.</p>
+
+        <h2>The menu opens when you tap it</h2>
+
+        <p>The top bar used to open its lists when you moved the mouse over a name. That does nothing on a phone and is easy to miss on a laptop. Now the bar reads Space Lab, Flight Lab, Vehicles, Simulators, Timeline, Blog and About, and every word is a link. Space Lab and Flight Lab each have a button marked "All pages" beside the name, in the same box. Tap it and the list of pages opens. Tap it again, press Escape, or tap anywhere else and it closes.</p>
+
+        <p>On a narrow screen the whole bar turns into one button that says "Menu". When it is open the button says "Close", and there is a second "Close menu" button inside the list. The lists are one level deep, with plain group names such as "Read about it" and "Try it yourself".</p>
+
+        <h2>Start here</h2>
+
+        <p>The homepage now has a row of six large cards under the two main doors: Space Lab, Flight Lab, Simulators, Vehicles, Timeline and Blog. Each one is a single tap. I also rewrote the page directory in plain words, with a note on each page saying whether you can play with it or just read it.</p>
+
+        <h2>Bigger text, bigger buttons</h2>
+
+        <p>The smallest text on the site was too small to read comfortably, so I raised it. Buttons and sliders are at least 44 pixels tall, which is about the size of a fingertip. Every slider on the exhibits now has a minus button, a plus button and a box where you can type the number, so you do not have to drag precisely. Where a technical word appears, such as delta-v or low Earth orbit, a short plain explanation sits next to it.</p>
+
+        <h2>Start and Reset on the exhibits</h2>
+
+        <p>Each exhibit now has a button with a word on it for starting, and one for putting everything back as it was. The rocket page has "Start the launch" and "Start over". The sliders-only simulators have "Reset to start values". Each game page also opens with a short box saying what it is about and what happens if you do nothing at all.</p>
+
+        <h2>The little dots</h2>
+
+        <p>The site puts a small dot beside pages you have already opened, so you can see where you have been. I never said what the dots meant, which is exactly the kind of thing I was trying to stop doing. Now there is a line that says "a page you have opened", next to the dot, on the maps and in the menus. There is also a button, "Clear my visited pages", that removes every dot. The dots are stored only in your own browser. Nothing is sent anywhere.</p>
+
+        <h2>What is not finished</h2>
+
+        <p>A few Flight Lab mission pages still have small text and sliders that are shorter than they should be, and some of their button labels could say more. Those pages are maintained separately and I have passed the list on. The bottom of every page now links to every part of the site too, so you can always find your way from there. If something on the site still gets in your way, tell me, because I would rather fix it than guess.</p>
+
+        <p>Thanks for reading.</p>
+      </div>
+
+      <nav class="post-nav">
+        <a href="cubesats.html">
+          <span class="direction">Previous</span>
+          What about CubeSats?
+        </a>
+        <a class="next" href="the-space-race.html">
+          <span class="direction">Also read</span>
+          The Space Race: What is it and who is leading?
+        </a>
+      </nav>
+
+      <div class="continue-explore">
+        <h2>Interactive Modules</h2>
+        <ul>
+          <li><a href="../space-lab/index.html">Space Lab wing map</a></li>
+          <li><a href="../vehicles/index.html">All vehicles</a></li>
+        </ul>
+
+        <h2>Further Reading</h2>
+        <ul>
+          <li><a href="cubesats.html">What about CubeSats?</a></li>
+          <li><a href="../references/index.html">References</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

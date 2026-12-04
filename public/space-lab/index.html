@@ -30,13 +30,30 @@
         fast car, if you could drive straight up. The hard part is going sideways fast enough
         that when you fall, you keep missing.
       </p>
-      <p><a class="ctrl" href="#rooms">Open the wing map &darr;</a></p>
+      <p class="ctrl-row"><a class="ctrl" href="#rooms">Jump to the rooms &darr;</a> <a class="ctrl" href="/space-lab/words.html">Not sure what a word means? Space words in plain English</a></p>
+      <p class="ctrl-row"><a class="ctrl" href="/space-lab/how-rockets-work.html">How a rocket gets to space, in six steps</a> <a class="ctrl" href="/space-lab/where-space-begins.html">Where does space begin?</a> <a class="ctrl" href="/space-lab/apollo-11-story.html">Apollo 11 in plain words</a> <a class="ctrl" href="/space-lab/spot-the-station.html">See the space station from your garden</a></p>
     </section>
 
-    <!-- ================= EXHIBIT 01: ORBITS ================= -->
+    <!-- ================= EXHIBIT 01: ROOMS ================= -->
+    <section class="exhibit frame" id="rooms">
+      <div class="exhibit-head reveal">
+        <span class="exhibit-index">01</span>
+        <div>
+          <h2 class="exhibit-title">All the rooms</h2>
+          <p class="exhibit-sub">
+            Pick a room. Some explain how things work. Others let you change a number and watch what happens.
+          </p>
+        </div>
+      </div>
+      <div class="reveal">
+        <wing-map data-wing="space"></wing-map>
+      </div>
+    </section>
+
+    <!-- ================= EXHIBIT 02: ORBITS ================= -->
     <section class="exhibit frame" id="orbits">
       <div class="exhibit-head">
-        <span class="exhibit-index">01</span>
+        <span class="exhibit-index">02</span>
         <div>
           <h2 class="exhibit-title">Orbits, actually to scale</h2>
           <p class="exhibit-sub">
@@ -80,10 +97,10 @@
             </p>
 
             <div class="ctrl-row">
-              <button class="ctrl" type="button" data-preset="leo">ISS</button>
-              <button class="ctrl" type="button" data-preset="sso">Sun-sync</button>
-              <button class="ctrl" type="button" data-preset="meo">GPS</button>
-              <button class="ctrl" type="button" data-preset="geo">Geostationary</button>
+              <button class="ctrl" type="button" data-preset="leo">Space station</button>
+              <button class="ctrl" type="button" data-preset="sso">Sun-synchronous (same local time each pass)</button>
+              <button class="ctrl" type="button" data-preset="meo">GPS satellites</button>
+              <button class="ctrl" type="button" data-preset="geo">Geostationary (stays over one spot)</button>
             </div>
           </div>
         </div>
@@ -109,22 +126,6 @@
       </p>
     </section>
 
-    <!-- ================= EXHIBIT 02: WING MAP ================= -->
-    <section class="exhibit frame" id="rooms">
-      <div class="exhibit-head reveal">
-        <span class="exhibit-index">02</span>
-        <div>
-          <h2 class="exhibit-title">Wing map</h2>
-          <p class="exhibit-sub">
-            Every page in this wing, grouped. The rooms explain how things work; the experiments let you change a number and watch what follows.
-          </p>
-        </div>
-      </div>
-      <div class="reveal">
-        <wing-map data-wing="space"></wing-map>
-      </div>
-    </section>
-
     <!-- ================= CROSS-WING ================= -->
     <section class="exhibit frame">
       <div class="exhibit-head reveal">
@@ -139,9 +140,9 @@
       </div>
       <div class="exhibit-body reveal">
         <p class="ctrl-row">
-          <a class="ctrl ctrl-primary" href="/flight-lab/index.html">Enter Aircraft</a>
+          <a class="ctrl ctrl-primary" href="/flight-lab/index.html">Go to Flight Lab</a>
           <a class="ctrl" href="/timeline/index.html">Timeline</a>
-          <a class="ctrl" href="/playground/index.html">Playground</a>
+          <a class="ctrl" href="/playground/index.html">Simulators</a>
           <a class="ctrl" href="/references/index.html">References</a>
         </p>
       </div>

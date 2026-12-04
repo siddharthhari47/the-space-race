@@ -152,7 +152,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.9rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -240,6 +240,6 @@
   }
 
   .stage-caption {
-    font-size: 0.68rem;
+    font-size: 0.9rem;
   }
 }

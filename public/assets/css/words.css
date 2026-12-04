@@ -1,0 +1,19 @@
+/* Space words page: big text, big tap targets, nothing hidden. */
+.wd-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; }
+.wd-letter {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px; min-height: 48px;
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  color: var(--type-hi); background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--rule-bright); text-decoration: none;
+}
+.wd-section { padding: 1.5rem 0 1rem; border-top: 1px solid var(--rule-bright); scroll-margin-top: 1rem; }
+.wd-letter-head { font-family: var(--font-display); font-size: 3rem; color: var(--w-accent, #5eead4); margin: 0 0 1rem; }
+.wd-entry { max-width: 46rem; margin: 0 0 2.25rem; }
+.wd-word { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2; color: var(--type-hi); margin: 0 0 0.5rem; }
+.wd-def { font-size: 1.25rem; line-height: 1.6; color: var(--type-hi); margin: 0 0 0.75rem; }
+.wd-where { font-size: 1.05rem; color: var(--type); margin: 0 0 0.5rem; }
+.wd-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; }
+.wd-links .ctrl, .wd-top .ctrl { min-height: 48px; font-size: 1.05rem; text-decoration: none; }
+.wd-source { font-size: 1rem; line-height: 1.5; color: var(--type); margin: 0; }
+.wd-source a { display: inline-block; padding: 0.6rem 0; }

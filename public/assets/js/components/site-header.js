@@ -5,41 +5,37 @@ function renderItem(item, current) {
   const isCurrent = item.id === current;
 
   if (item.groups) {
-    // A wing: the map link first, then the wing's pages in labelled groups.
-    // The groups sit side by side on desktop and stack in the mobile accordion
-    // (style.css); the trigger, aria-expanded and Escape handling are the same
-    // as for a flat dropdown, so keyboard behaviour does not change.
+    // A wing is two controls side by side: the name, which is a real link to
+    // the wing's hub page, and a "More" button that opens the list of the
+    // wing's pages. The list opens on a click or tap only, never on hover, so
+    // it cannot appear and vanish under a shaky hand. The groups sit side by
+    // side on desktop and stack in one flat list in the phone drawer.
     return `
       <li class="nav-item has-children">
-        <button
-          class="nav-trigger"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu-${item.id}"
-          ${isCurrent ? 'aria-current="true"' : ""}
-        >
-          ${item.label}
-          <span class="chevron" aria-hidden="true"></span>
-        </button>
+        <div class="nav-split">
+          <a class="nav-link" href="${item.href}" ${isCurrent ? 'aria-current="page"' : ""}>${item.label}</a>
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-${item.id}"
+            aria-label="More ${item.label} pages"
+          >
+            <span class="nav-more-text">All pages</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="nav-dropdown nav-mega" id="menu-${item.id}">
-          <a class="nav-wing-map" href="${item.overview.href}">${item.overview.label}<span aria-hidden="true"> &rarr;</span></a>
           <div class="nav-groups">
             ${item.groups
               .map(
-                (group, i) => {
-              // In the phone drawer only the group holding the page you are on
-              // starts open, so on any other page every group heading shows at
-              // once instead of the first group's nine links pushing the rest
-              // off the screen.
-              const open = group.items.some((child) => child.href.split("#")[0] === location.pathname);
-              return `
-            <div class="nav-group" role="group" aria-labelledby="menu-${item.id}-g${i}"${open ? " data-open" : ""}>
+                (group, i) => `
+            <div class="nav-group" role="group" aria-labelledby="menu-${item.id}-g${i}">
               <p class="nav-group-label" id="menu-${item.id}-g${i}">${group.label}</p>
               <ul>
                 ${group.items.map((child) => `<li><a href="${child.href}">${child.label}</a></li>`).join("")}
               </ul>
-            </div>`;
-              }
+            </div>`
               )
               .join("")}
           </div>
@@ -50,16 +46,19 @@ function renderItem(item, current) {
   if (item.children) {
     return `
       <li class="nav-item has-children">
-        <button
-          class="nav-trigger"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu-${item.id}"
-          ${isCurrent ? 'aria-current="true"' : ""}
-        >
-          ${item.label}
-          <span class="chevron" aria-hidden="true"></span>
-        </button>
+        <div class="nav-split">
+          <a class="nav-link" href="${item.href}" ${isCurrent ? 'aria-current="page"' : ""}>${item.label}</a>
+          <button
+            class="nav-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-${item.id}"
+            aria-label="More ${item.label} pages"
+          >
+            <span class="nav-more-text">All pages</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="nav-dropdown" id="menu-${item.id}">
           <ul>
             ${item.children
@@ -72,7 +71,7 @@ function renderItem(item, current) {
 
   return `
     <li class="nav-item">
-      <a href="${item.href}" ${isCurrent ? 'aria-current="page"' : ""}>${item.label}</a>
+      <a class="nav-link" href="${item.href}" ${isCurrent ? 'aria-current="page"' : ""}>${item.label}</a>
     </li>`;
 }
 
@@ -104,13 +103,16 @@ class SiteHeader extends HTMLElement {
             type="button"
             aria-expanded="false"
             aria-controls="primary-nav"
-            aria-label="Toggle navigation"
           >
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
-            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bars" aria-hidden="true">
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+              <span class="nav-toggle-bar"></span>
+            </span>
+            <span class="nav-toggle-text">Menu</span>
           </button>
           <nav class="site-nav" id="primary-nav" data-state="closed" aria-label="Primary">
+            <button class="nav-close" type="button">Close menu</button>
             <ul class="nav-top">
               ${NAV_ITEMS.map((item) => renderItem(item, current)).join("")}
             </ul>
@@ -133,18 +135,22 @@ class SiteHeader extends HTMLElement {
 
   _wireUp() {
     const toggle = this.querySelector(".nav-toggle");
+    const toggleText = this.querySelector(".nav-toggle-text");
     const nav = this.querySelector(".site-nav");
     const backdrop = this.querySelector(".nav-backdrop");
+    const closeButton = this.querySelector(".nav-close");
     const triggers = Array.from(this.querySelectorAll(".nav-trigger"));
 
     const closeMobileNav = () => {
       toggle.setAttribute("aria-expanded", "false");
+      toggleText.textContent = "Menu";
       nav.dataset.state = "closed";
       backdrop.dataset.state = "closed";
     };
 
     const openMobileNav = () => {
       toggle.setAttribute("aria-expanded", "true");
+      toggleText.textContent = "Close";
       nav.dataset.state = "open";
       backdrop.dataset.state = "open";
     };
@@ -155,77 +161,57 @@ class SiteHeader extends HTMLElement {
     });
 
     backdrop.addEventListener("click", closeMobileNav);
+    closeButton.addEventListener("click", () => {
+      closeMobileNav();
+      toggle.focus();
+    });
+
+    // The "More" list is shown by data-open on its <li>, set only here, so
+    // nothing opens on hover. aria-expanded on the button says the same thing.
+    const setOpen = (trigger, open) => {
+      trigger.setAttribute("aria-expanded", String(open));
+      trigger.closest(".nav-item").toggleAttribute("data-open", open);
+    };
+    const closeAll = () => triggers.forEach((t) => setOpen(t, false));
 
     triggers.forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const isOpen = trigger.getAttribute("aria-expanded") === "true";
-        triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-        trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        closeAll();
+        setOpen(trigger, !isOpen);
       });
     });
 
-    // In the phone drawer a wing's groups are a second accordion level, so a
-    // long wing does not push its later groups a screen down. On desktop every
-    // group is visible and its label is plain text: a disabled button there
-    // would be read out as a dimmed control for each heading, so the button is
-    // only put in when the drawer is showing. 900 px is the same breakpoint the
-    // drawer CSS uses (style.css, max-width: 900px).
-    const phone = window.matchMedia("(max-width: 900px)");
-    const labels = Array.from(this.querySelectorAll(".nav-group-label"));
-    labels.forEach((label) => {
-      label.dataset.text = label.textContent.trim();
-    });
-    const syncGroupLabels = () => {
-      labels.forEach((label) => {
-        const group = label.closest(".nav-group");
-        label.textContent = "";
-        if (phone.matches) {
-          const button = document.createElement("button");
-          button.className = "nav-group-toggle";
-          button.type = "button";
-          button.setAttribute("aria-expanded", String(group.hasAttribute("data-open")));
-          button.textContent = label.dataset.text;
-          label.append(button);
-        } else {
-          label.textContent = label.dataset.text;
-        }
-      });
-    };
-    syncGroupLabels();
-    phone.addEventListener("change", syncGroupLabels);
-    this.addEventListener("click", (event) => {
-      const button = event.target.closest && event.target.closest(".nav-group-toggle");
-      if (!button) return;
-      const group = button.closest(".nav-group");
-      const open = group.hasAttribute("data-open");
-      group.toggleAttribute("data-open", !open);
-      button.setAttribute("aria-expanded", String(!open));
+    // A tap anywhere else puts an open list away.
+    document.addEventListener("click", (event) => {
+      if (this.contains(event.target)) return;
+      closeAll();
     });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
 
-      if (nav.dataset.state === "open") {
-        closeMobileNav();
-        toggle.focus();
+      const openTrigger = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
+      if (openTrigger) {
+        setOpen(openTrigger, false);
+        openTrigger.focus();
         return;
       }
 
-      const openTrigger = triggers.find((t) => t.getAttribute("aria-expanded") === "true");
-      if (openTrigger) {
-        openTrigger.setAttribute("aria-expanded", "false");
-        openTrigger.focus();
+      if (nav.dataset.state === "open") {
+        closeMobileNav();
+        toggle.focus();
       }
     });
 
     this.addEventListener("focusout", (event) => {
-      // Close an open menu when focus leaves it, including when Tab moves on
-      // to the next menu's trigger, so two wing menus are never open at once.
+      // Close an open list when focus leaves it, including when Tab moves on
+      // to the next wing, so two lists are never open at once.
       const next = event.relatedTarget;
       triggers.forEach((t) => {
         if (t.getAttribute("aria-expanded") !== "true") return;
         if (next && t.closest(".nav-item").contains(next)) return;
-        t.setAttribute("aria-expanded", "false");
+        setOpen(t, false);
       });
     });
   }

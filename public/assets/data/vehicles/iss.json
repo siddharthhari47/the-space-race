@@ -11,14 +11,16 @@
       "unit": "km",
       "note": "It sinks and is boosted back up, so there is no single figure.",
       "source": "nasa-iss",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "How high above the ground it flies. This is low Earth orbit (LEO), just above the air, a few hundred km up."
     },
     {
       "label": "Inclination",
       "value": "51.6",
       "unit": "degrees",
       "source": "nasa-iss",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "How tilted its path is compared with the equator. 51.6 degrees means it flies as far north or south as 51.6 degrees from the equator, and no further."
     },
     {
       "label": "Orbital period",
@@ -28,7 +30,8 @@
       "max": 93,
       "note": "NASA's range. A circular orbit at 370 km takes 91.9 minutes and one at 460 km takes 93.8, worked out here from the standard two-body formula, so the range is approximate.",
       "source": "nasa-eol",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "The time it takes to go once round the Earth."
     },
     {
       "label": "Speed",
@@ -36,7 +39,8 @@
       "unit": "miles per second",
       "note": "NASA's rounded figure. A circular orbit at these heights is about 7.7 km/s, worked out here, not NASA's number.",
       "source": "nasa-facts",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "How fast it is moving as it goes round the Earth."
     },
     {
       "label": "Crew",
@@ -44,7 +48,8 @@
       "unit": "people",
       "note": "Often more for a few days at a handover.",
       "source": "nasa-iss",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "The number of people living on board."
     },
     {
       "label": "Mass",
@@ -52,7 +57,8 @@
       "unit": "kg",
       "note": "NASA gives 925,335 pounds. NASA's other station page rounds this to over 400,000 kg; the figure changes as vehicles come and go.",
       "source": "nasa-facts",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "How much it weighs."
     },
     {
       "label": "Pressurised volume",
@@ -60,7 +66,8 @@
       "unit": "cubic metres",
       "note": "NASA gives 35,491 cubic feet. NASA's other station page rounds this to about 900 cubic metres; the figure changes as vehicles come and go.",
       "source": "nasa-facts",
-      "retrieved": "2026-11-20"
+      "retrieved": "2026-11-20",
+      "plain": "The room inside where people can live without spacesuits, because the air is kept at a comfortable pressure."
     }
   ],
   "map": {

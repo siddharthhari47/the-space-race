@@ -28,6 +28,12 @@
         to <em>orbit</em> means arriving with about 7.8 kilometres per second of sideways speed,
         and that is where nearly all the difficulty and nearly all the propellant goes.
       </p>
+      <p class="plain-words">
+        <strong>In plain words:</strong> pick a real rocket to start from, press
+        <strong>Start the launch</strong>, and see whether it gets into orbit. Orbit means
+        going sideways so fast that you keep missing the ground. If you press nothing, the
+        results are written out further down this page.
+      </p>
     </section>
 
     <!-- ================= EXHIBIT 01: THE PAD ================= -->
@@ -53,7 +59,7 @@
             <lab-readout data-out="falt" label="Altitude" unit="km" decimals="1"></lab-readout>
             <lab-readout data-out="fspeed" label="Speed" unit="km/s" decimals="2"></lab-readout>
             <lab-readout data-out="fmass" label="Mass" unit="t" decimals="1"></lab-readout>
-            <lab-readout data-out="fq" label="Dyn. pressure" unit="kPa" decimals="0"></lab-readout>
+            <lab-readout data-out="fq" label="Air pressure on the rocket" unit="kPa" decimals="0"></lab-readout>
           </div>
         </div>
 
@@ -63,6 +69,7 @@
             <span data-design-status>Looks flyable</span>
           </div>
           <div class="panel-body">
+            <p class="engine-note"><strong>Pick a real rocket to start from:</strong></p>
             <div class="ctrl-row ctrl-row-tight">
               <button class="ctrl" type="button" data-preset="falcon9">Falcon 9</button>
               <button class="ctrl" type="button" data-preset="saturnv">Saturn V</button>
@@ -84,8 +91,8 @@
               <p class="engine-note" data-engine-note="1"></p>
             </div>
 
-            <lab-control name="engines1" label="First-stage engines" min="1" max="9" step="1" value="9"></lab-control>
-            <lab-control name="prop1" label="Stage 1 propellant" unit="t" min="50" max="2500" step="5" value="411"></lab-control>
+            <lab-control name="engines1" label="How many first-stage engines" min="1" max="9" step="1" value="9"></lab-control>
+            <lab-control name="prop1" label="Stage 1 fuel (propellant)" unit="t" min="50" max="2500" step="5" value="411"></lab-control>
 
             <div class="engine-pick">
               <label class="lab-control-label" for="eng2">Second-stage engine</label>
@@ -97,22 +104,31 @@
               <p class="engine-note" data-engine-note="2"></p>
             </div>
 
-            <lab-control name="prop2" label="Stage 2 propellant" unit="t" min="10" max="600" step="2.5" value="107.5"></lab-control>
-            <lab-control name="payload" label="Payload" unit="t" min="0" max="60" step="0.5" value="12"></lab-control>
-            <lab-control name="target" label="Target orbit" unit="km" min="150" max="600" step="10" value="250"></lab-control>
+            <lab-control name="prop2" label="Stage 2 fuel (propellant)" unit="t" min="10" max="600" step="2.5" value="107.5"></lab-control>
+            <lab-control name="payload" label="Cargo (payload)" unit="t" min="0" max="60" step="0.5" value="12"></lab-control>
+            <lab-control name="target" label="Orbit height to aim for" unit="km" min="150" max="600" step="10" value="250"></lab-control>
 
             <div class="readout-row">
               <lab-readout data-out="liftoff" label="Liftoff mass" unit="t" decimals="0"></lab-readout>
-              <lab-readout data-out="twr" label="Liftoff TWR" decimals="2"></lab-readout>
+              <lab-readout data-out="twr" label="Push vs weight (TWR)" decimals="2"></lab-readout>
               <lab-readout data-out="burn1" label="Stage 1 burn" unit="s" decimals="0"></lab-readout>
               <lab-readout data-out="dv1" label="&Delta;v stage 1" unit="km/s" decimals="2"></lab-readout>
               <lab-readout data-out="dv2" label="&Delta;v stage 2" unit="km/s" decimals="2"></lab-readout>
               <lab-readout data-out="dvtotal" label="Ideal &Delta;v" unit="km/s" decimals="2"></lab-readout>
             </div>
 
+            <dl class="gloss">
+              <dt>Push vs weight (TWR)</dt>
+              <dd>The engines' push divided by the rocket's weight. It has to be above 1 or the rocket stays on the pad.</dd>
+              <dt>&Delta;v (delta-v)</dt>
+              <dd>The total speed change the rocket can make. Low orbit needs about 9.4 km/s.</dd>
+              <dt>Isp (shown in the engine notes)</dt>
+              <dd>How much push you get from each bit of fuel. A higher number means a more efficient engine.</dd>
+            </dl>
+
             <div class="ctrl-row">
-              <button class="ctrl ctrl-primary" type="button" data-launch>Launch</button>
-              <button class="ctrl" type="button" data-abort disabled>Reset</button>
+              <button class="ctrl ctrl-primary" type="button" data-launch>Start the launch</button>
+              <button class="ctrl" type="button" data-abort>Start over</button>
             </div>
           </div>
         </div>

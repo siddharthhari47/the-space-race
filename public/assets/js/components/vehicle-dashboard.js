@@ -72,6 +72,8 @@ export function renderDashboard(v, index, warn = (m) => console.warn(m)) {
     readouts.push(`<div class="vd-readout">
         <dt>${esc(r.label)}</dt>
         <dd><span class="vd-value">${esc(r.value)}</span>${r.unit ? ` <span class="vd-unit">${esc(r.unit)}</span>` : ""}${
+          r.plain ? `<span class="vd-plain">${esc(r.plain)}</span>` : ""
+        }${
           r.note ? `<span class="vd-note">${esc(r.note)}</span>` : ""
         }<a class="vd-fn" href="#vd-src-${esc(r.source)}" aria-label="Source ${n}: ${esc(sourceById.get(r.source).title)}">[${n}]</a></dd>
       </div>`);
@@ -123,6 +125,7 @@ export function renderDashboard(v, index, warn = (m) => console.warn(m)) {
       readouts.length
         ? `<section class="vd-section" aria-labelledby="vd-read-h">
       <h2 id="vd-read-h">The numbers</h2>
+      <p class="vd-lead">Each box gives a number, then says in plain words what it means.</p>
       <dl class="vd-readouts">${readouts.join("")}</dl>
     </section>`
         : ""
@@ -140,7 +143,8 @@ export function renderDashboard(v, index, warn = (m) => console.warn(m)) {
 
 export function renderAtlas(index) {
   const wings = Object.entries(index.wings || {});
-  return wings
+  const lead = `<p class="vd-lead">Pick a rocket, spacecraft or aircraft to see its main numbers in plain words.</p>`;
+  return lead + wings
     .map(([wingId, wing]) => {
       const inWing = index.vehicles.filter((v) => v.wing === wingId);
       if (!inWing.length) return "";
