@@ -196,32 +196,34 @@ export default function ExplorerShell({ config, mode = "full", focusHotspotId }:
         />
       </div>
 
-      <section className="explorer-parts" aria-labelledby="explorer-parts-heading">
-        <h2 id="explorer-parts-heading" className="explorer-parts-heading">
-          Parts
-        </h2>
-        <p className="explorer-parts-help">Tap a part to fly in and read about it.</p>
-        <ul className="explorer-parts-list">
-          {config.hotspots.map((hotspot, index) => {
-            const isSelected = selectedHotspot?.id === hotspot.id;
-            return (
-              <li key={hotspot.id}>
-                <button
-                  type="button"
-                  className={isSelected ? "explorer-part-button is-selected" : "explorer-part-button"}
-                  aria-pressed={isSelected}
-                  onClick={() => selectHotspot(hotspot, index)}
-                >
-                  <span className="explorer-part-num" aria-hidden="true">
-                    {index + 1}.
-                  </span>
-                  {hotspot.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {config.hotspots.length > 0 && (
+        <section className="explorer-parts" aria-labelledby="explorer-parts-heading">
+          <h2 id="explorer-parts-heading" className="explorer-parts-heading">
+            Parts
+          </h2>
+          <p className="explorer-parts-help">Tap a part to fly in and read about it.</p>
+          <ul className="explorer-parts-list">
+            {config.hotspots.map((hotspot, index) => {
+              const isSelected = selectedHotspot?.id === hotspot.id;
+              return (
+                <li key={hotspot.id}>
+                  <button
+                    type="button"
+                    className={isSelected ? "explorer-part-button is-selected" : "explorer-part-button"}
+                    aria-pressed={isSelected}
+                    onClick={() => selectHotspot(hotspot, index)}
+                  >
+                    <span className="explorer-part-num" aria-hidden="true">
+                      {index + 1}.
+                    </span>
+                    {hotspot.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <p className="explorer-credit">
         {config.title} — {config.credit.author}:{" "}

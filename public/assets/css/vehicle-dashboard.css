@@ -425,3 +425,49 @@ body.vd-page[data-world] .back-link {
     font-size: 14px;
   }
 }
+
+/* "See it in 3D": sits after the dashboard, outside the element the script
+   redraws, so it is still there if the data fails to load. */
+.vd-3d {
+  padding: 1.6rem 0 0.4rem;
+}
+
+.vd-3d h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--w-accent);
+}
+
+.vd-3d-help {
+  margin: 0 0 0.4rem;
+  max-width: 44rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--type);
+}
+
+.vd-3d model-viewer-embed {
+  margin: 0.8rem 0;
+}
+
+.vd-3d .explorer-toolbar .btn {
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+}
+
+.vd-3d-credit {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--type);
+}
+
+.vd-3d-credit a {
+  color: var(--w-accent);
+  display: inline-block;
+  padding: 0.6rem 0;
+}

@@ -133,6 +133,12 @@ for (const [wing, id] of Object.entries(wingToMenu)) {
   for (const h of inMap) if (!inMenu.has(h)) fail(`${h} is on the ${wing} map but not in the ${id} menu`);
   for (const h of inMenu) if (!inMap.has(h)) fail(`${h} is in the ${id} menu but not on the ${wing} map`);
 }
+// Each wing's menu groups and its wing-map groups carry the same names in the same order.
+for (const [wing, id] of Object.entries(wingToMenu)) {
+  const menuNames = (NAV_ITEMS.find((i) => i.id === id).groups || []).map((g) => g.label).join(" | ");
+  const mapNames = wingMap.wings[wing].groups.map((g) => g.label).join(" | ");
+  if (menuNames !== mapNames) fail(`${id}: menu groups "${menuNames}" differ from wing-map groups "${mapNames}"`);
+}
 // ---------- 4b. Vehicles is a top-level link to the atlas ----------
 // The dashboards are listed on the atlas, not in the menu. The atlas has its
 // own place on the bar, so the wings no longer carry a one-link Vehicles group.

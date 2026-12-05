@@ -24,8 +24,8 @@ const check = (cond, msg) => {
 const count = (s, re) => (s.match(re) || []).length;
 
 const expectGroups = {
-  space: ["Rooms", "Try it"],
-  aircraft: ["Rooms", "3D aircraft", "Missions"],
+  space: ["Read and learn", "Play and try"],
+  aircraft: ["Read and learn", "Play and try", "3D models"],
 };
 
 for (const wing of ["space", "aircraft"]) {

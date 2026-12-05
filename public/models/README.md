@@ -302,3 +302,34 @@ structures.
 Requires `KHR_draco_mesh_compression`, same as the other three. Materials
 carry genuine metalness values between 0.18 and 0.77, so this model must
 **not** set `config.forceZeroMetalness`.
+
+## NASA 3D Resources models (nasa-*.glb)
+
+Five models from NASA's public repository of 3D assets,
+https://github.com/nasa/NASA-3D-Resources. Its README states: "These assets are free
+and without copyright." (https://github.com/nasa/NASA-3D-Resources), so no attribution is legally required; each is
+credited anyway under its viewer on the vehicle page and in
+`src/model-explorer/configs/nasa-*.ts`. They have no hotspots, so they carry
+no claims beyond the vehicle dashboard they sit under.
+
+Command used for all five (the same flags as the 777, plus WebP textures):
+
+```bash
+npx @gltf-transform/cli optimize <source>.glb public/models/nasa-<key>.glb   --compress draco --join false --flatten false --instance false   --simplify false --texture-compress webp
+```
+
+| File | NASA folder (source) | Original | Compressed |
+|---|---|---|---|
+| `nasa-hubble.glb` | [Hubble Space Telescope (A)](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Hubble%20Space%20Telescope%20%28A%29) | 1.69 MB | 133 KB |
+| `nasa-iss.glb` | [International Space Station (ISS) (B)](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20%28ISS%29%20%28B%29) | 477 KB | 462 KB |
+| `nasa-jwst.glb` | [James Webb Space Telescope (B)](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28B%29) | 1.00 MB | 375 KB |
+| `nasa-saturn-v.glb` | [Saturn V](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Saturn%20V) | 927 KB | 192 KB |
+| `nasa-space-shuttle.glb` | [Space Shuttle (A)](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle%20%28A%29) | 1.19 MB | 978 KB |
+
+Each model has a still image in `public/assets/images/models/nasa-<key>.webp`
+(from the PNG preview NASA ships beside the model, resized to 800 px wide). The
+stills for the 777 and the cargo aircraft are crops of the viewer's own canvas
+with the markers hidden.
+
+Pages that reuse the 777 and cargo aircraft GLBs (`vehicles/b777-300er.html`,
+`vehicles/cargo-aircraft.html`) keep the CC BY credits above.

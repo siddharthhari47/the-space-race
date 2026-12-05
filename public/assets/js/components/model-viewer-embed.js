@@ -35,10 +35,14 @@ class ModelViewerEmbed extends HTMLElement {
         "Interactive 3D model. Drag to rotate, scroll or pinch to zoom, click a marker to explore a part."
       );
     }
-    this.innerHTML = `<div class="model-viewer-embed-placeholder">Loading 3D model&hellip;</div>`;
+    // A still picture of the model (data-poster, with data-alt describing it)
+    // stands in until the 3D one has loaded and stays if it cannot load.
+    this.innerHTML = this._stillHtml("Loading 3D model…");
+    if (this.dataset.poster) this.style.setProperty("--poster-url", `url("${this.dataset.poster}")`);
 
-    // Say how to use it, in plain words, right under the model.
-    if (!this._hint) {
+    // Say how to use it, in plain words, right under the model. A page that
+    // writes its own sentence sets data-hint="none".
+    if (!this._hint && this.dataset.hint !== "none") {
       this._hint = document.createElement("p");
       this._hint.className = "model-viewer-hint";
       this._hint.textContent = "Drag to turn the model. Tap a glowing circle to learn about that part.";
@@ -58,6 +62,14 @@ class ModelViewerEmbed extends HTMLElement {
     this._observer.observe(this);
   }
 
+  _stillHtml(message) {
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const img = this.dataset.poster
+      ? `<img class="model-viewer-embed-still" src="${esc(this.dataset.poster)}" alt="${esc(this.dataset.alt || "")}" width="800" height="450" loading="lazy" />`
+      : "";
+    return `<div class="model-viewer-embed-placeholder">${img}<span class="model-viewer-embed-msg">${message}</span></div>`;
+  }
+
   disconnectedCallback() {
     this._observer?.disconnect();
     this._hint?.remove();
@@ -71,6 +83,15 @@ class ModelViewerEmbed extends HTMLElement {
       return;
     }
 
+    // No WebGL (old phone, blocked, or a software-only browser): keep the still.
+    try {
+      const probe = document.createElement("canvas");
+      if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw new Error("no WebGL");
+    } catch {
+      this.innerHTML = this._stillHtml("This device cannot show the 3D model, so here is a picture instead.");
+      return;
+    }
+
     try {
       // Named ES exports from this entry aren't reliable (see main.tsx's
       // comment) â€” importing it still runs its top-level code, which is
@@ -80,10 +101,15 @@ class ModelViewerEmbed extends HTMLElement {
         throw new Error("window.mountModelExplorerEmbedded was not attached");
       }
       this.innerHTML = "";
-      window.mountModelExplorerEmbedded(this, modelKey, this.dataset.focus || undefined);
+      // data-hotspots="none" shows the model plain; data-zoom="0.6" moves the
+      // starting camera in to 60% of its distance. Both affect this embed only.
+      window.mountModelExplorerEmbedded(this, modelKey, this.dataset.focus || undefined, {
+        noHotspots: this.dataset.hotspots === "none",
+        cameraScale: parseFloat(this.dataset.zoom) || undefined,
+      });
     } catch (error) {
       console.error(`model-viewer-embed: failed to load "${modelKey}"`, error);
-      this.innerHTML = `<div class="model-viewer-embed-placeholder">This 3D model couldn't be loaded.</div>`;
+      this.innerHTML = this._stillHtml("The 3D model could not load, so here is a picture instead.");
     }
   }
 }

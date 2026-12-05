@@ -1,8 +1,8 @@
 {
-  "note": "One entry per page of each wing. Read by components/wing-map.js to draw the maps on the two wing index pages, and by tools/nav-check.mjs. `span` is how many of 12 columns a region takes on a wide screen. `vehicles` are the ids of the vehicle dashboards (assets/data/vehicles/) that a page belongs to; tools/vehicles-check.mjs reads them.",
+  "note": "One entry per page of each wing, in the order the wing menu lists them (tools/nav-check.mjs checks the two agree). Group labels are the same as the menu's. Read by components/wing-map.js to draw the page lists on the two wing index pages. `span` is how many of 12 columns a region takes on a wide screen. `vehicles` are the ids of the vehicle dashboards (assets/data/vehicles/) that a page belongs to; tools/vehicles-check.mjs reads them.",
   "kinds": {
-    "room": "Room",
-    "exhibit": "Exhibit",
+    "room": "Read",
+    "exhibit": "Try it",
     "3D": "3D model",
     "mission": "Mission",
     "simulator": "Simulator"
@@ -11,55 +11,394 @@
     "space": {
       "title": "Space Lab",
       "groups": [
-        { "id": "rooms", "label": "Rooms", "note": "Getting to orbit, staying there, and going further, in roughly that order.", "span": 6 },
-        { "id": "try-it", "label": "Try it", "note": "Short experiments. Change one number and see what follows.", "span": 6 }
+        {
+          "id": "read",
+          "label": "Read and learn",
+          "note": "Nothing to press. Start at the top: the first pages are the shortest.",
+          "span": 6
+        },
+        {
+          "id": "play",
+          "label": "Play and try",
+          "note": "Change a number or press a button and see what happens. The first ones are the easiest.",
+          "span": 6
+        }
       ],
       "pages": [
-        { "num": "S·01", "title": "Rockets", "href": "/space-lab/rockets.html", "desc": "Build a launch vehicle from stages and engines, fly it, and see whether it makes orbit.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v", "space-shuttle", "falcon9-dragon"] },
-        { "num": "S·02", "title": "Satellites", "href": "/space-lab/satellites.html", "desc": "Altitude, inclination, and the ground track that falls out of them.", "group": "rooms", "kind": "room", "vehicles": ["hubble", "iss", "sputnik-vostok", "cubesat"] },
-        { "num": "S·03", "title": "CubeSats", "href": "/space-lab/cubesats.html", "desc": "Ten centimetres on a side, with an exploded view, a builder and live simulators.", "group": "rooms", "kind": "room", "vehicles": ["cubesat"] },
-        { "num": "S·04", "title": "Spacecraft", "href": "/space-lab/spacecraft.html", "desc": "Power, thermal, attitude control: what it takes to stay alive out there.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "num": "S·05", "title": "Space Stations", "href": "/space-lab/space-stations.html", "desc": "Living in orbit for months at a time, and the systems that allow it.", "group": "rooms", "kind": "room", "vehicles": ["iss"] },
-        { "num": "S·06", "title": "Planetary Missions", "href": "/space-lab/planetary-missions.html", "desc": "Rovers, landers and probes, and why the travel times are what they are.", "group": "rooms", "kind": "room", "vehicles": ["voyager-mars"] },
-        { "num": "S·14", "title": "How a rocket gets to space", "href": "/space-lab/how-rockets-work.html", "desc": "Six plain steps from the first push to coming home, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "num": "S·16", "title": "Where does space begin?", "href": "/space-lab/where-space-begins.html", "desc": "A ladder from the ground to the space station: where airliners fly, and why 100 km is a chosen line.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "num": "S·17", "title": "Apollo 11 in plain words", "href": "/space-lab/apollo-11-story.html", "desc": "The first Moon landing told in order as plain text, in six short steps, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": ["saturn-v"] },
-        { "num": "S·15", "title": "See the space station", "href": "/space-lab/spot-the-station.html", "desc": "How to spot the station crossing the evening sky with your own eyes.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "num": "S·13", "title": "Space words", "href": "/space-lab/words.html", "desc": "Every space word the site uses, A to Z, in a sentence or two.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "num": "S·07", "title": "Hit the window to Mars", "href": "/space-lab/mars-window.html", "desc": "Pick a launch day, miss, and find out why Mars launches are about 26 months apart.", "group": "try-it", "kind": "exhibit", "vehicles": ["voyager-mars"] },
-        { "num": "S·08", "title": "The Solar System to scale", "href": "/space-lab/solar-system-scale.html", "desc": "Walk from the Sun to Neptune on one scale and race a photon there at the real speed of light.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
-        { "num": "S·09", "title": "Find a planet", "href": "/space-lab/find-a-planet.html", "desc": "Spot the dip in a star's light, then measure the planet's size and time its year.", "group": "try-it", "kind": "exhibit", "vehicles": [] },
-        { "num": "S·10", "title": "Bring it home", "href": "/space-lab/reentry.html", "desc": "Aim an Apollo capsule at the atmosphere on its way back from the Moon: too shallow skips, too steep overloads.", "group": "try-it", "kind": "exhibit", "vehicles": ["saturn-v"] },
-        { "num": "S·11", "title": "A day on the ISS", "href": "/space-lab/iss-day.html", "desc": "Sixteen sunrises in one crew day, and when the station crosses your sky.", "group": "try-it", "kind": "exhibit", "vehicles": ["iss"] },
-        { "num": "S·12", "title": "Park a telescope at L2", "href": "/space-lab/webb-l2.html", "desc": "Drop a probe on the Sun-Earth line and see where it stays, then park one at L2 for a year with as little thruster as you can.", "group": "try-it", "kind": "exhibit", "vehicles": ["jwst"] }
+        {
+          "title": "Space words",
+          "href": "/space-lab/words.html",
+          "desc": "What every space word on this site means, A to Z, in a sentence or two.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "How rockets work",
+          "href": "/space-lab/how-rockets-work.html",
+          "desc": "Six short steps from the first push to coming home. Nothing to press.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Where does space begin?",
+          "href": "/space-lab/where-space-begins.html",
+          "desc": "How high is space? A ladder from the ground up, and why 100 km is the line.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do astronauts float?",
+          "href": "/space-lab/why-astronauts-float.html",
+          "desc": "Astronauts are not weightless. They float because they are falling and keep missing the ground.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "See the space station",
+          "href": "/space-lab/spot-the-station.html",
+          "desc": "How to watch the space station cross the evening sky with your own eyes.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Apollo 11 in plain words",
+          "href": "/space-lab/apollo-11-story.html",
+          "desc": "The first Moon landing in six short steps, told in order.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "saturn-v"
+          ]
+        },
+        {
+          "title": "Spacecraft",
+          "href": "/space-lab/spacecraft.html",
+          "desc": "How a spacecraft stays warm, powered and pointing the right way.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Space Stations",
+          "href": "/space-lab/space-stations.html",
+          "desc": "What it is like to live in orbit for months, and what keeps people alive.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "iss"
+          ]
+        },
+        {
+          "title": "Planetary Missions",
+          "href": "/space-lab/planetary-missions.html",
+          "desc": "Rovers, landers and probes, and why trips to other planets take so long.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "voyager-mars"
+          ]
+        },
+        {
+          "title": "The Solar System to scale",
+          "href": "/space-lab/solar-system-scale.html",
+          "desc": "Walk from the Sun to Neptune on one scale, and race light along the way.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": []
+        },
+        {
+          "title": "Hit the window to Mars",
+          "href": "/space-lab/mars-window.html",
+          "desc": "Pick a launch day, miss, and find out why Mars launches come about 26 months apart.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "voyager-mars"
+          ]
+        },
+        {
+          "title": "A day on the ISS",
+          "href": "/space-lab/iss-day.html",
+          "desc": "Sixteen sunrises in one day on the station, and when it passes over you.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "iss"
+          ]
+        },
+        {
+          "title": "Bring it home",
+          "href": "/space-lab/reentry.html",
+          "desc": "Aim the Apollo capsule back at Earth. Too shallow and it skips off; too steep and the crew feels too much force.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "saturn-v"
+          ]
+        },
+        {
+          "title": "Find a planet",
+          "href": "/space-lab/find-a-planet.html",
+          "desc": "Spot the dip in a star's light, then work out the planet's size and the length of its year.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": []
+        },
+        {
+          "title": "Park a telescope at L2",
+          "href": "/space-lab/webb-l2.html",
+          "desc": "Park a telescope where the Sun and Earth pull evenly, using as little fuel as you can.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "jwst"
+          ]
+        },
+        {
+          "title": "Satellites",
+          "href": "/space-lab/satellites.html",
+          "desc": "Pick a height and tilt for a satellite and see the path it draws over Earth.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "hubble",
+            "iss",
+            "sputnik-vostok",
+            "cubesat"
+          ]
+        },
+        {
+          "title": "CubeSats",
+          "href": "/space-lab/cubesats.html",
+          "desc": "A satellite 10 cm on a side: take it apart, build one and watch it work.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "cubesat"
+          ]
+        },
+        {
+          "title": "Rockets",
+          "href": "/space-lab/rockets.html",
+          "desc": "Build a rocket from stages and engines, fly it, and see if it reaches orbit.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": [
+            "saturn-v",
+            "space-shuttle",
+            "falcon9-dragon"
+          ]
+        }
       ]
     },
     "aircraft": {
       "title": "Flight Lab",
       "groups": [
-        { "id": "rooms", "label": "Rooms", "note": "The theory first, then the machines that put it to use.", "span": 6 },
-        { "id": "3d", "label": "3D aircraft", "note": "Models you can rotate and take apart.", "span": 3 },
-        { "id": "missions", "label": "Missions", "note": "Experiments that carry your decisions from one to the next.", "span": 3 }
+        {
+          "id": "read",
+          "label": "Read and learn",
+          "note": "Nothing to press. Start at the top: the first pages are the shortest.",
+          "span": 6
+        },
+        {
+          "id": "play",
+          "label": "Play and try",
+          "note": "Change a number or press a button and see what happens. The first ones are the easiest.",
+          "span": 6
+        },
+        {
+          "id": "3d",
+          "label": "3D models",
+          "note": "Turn each aircraft around and take it apart, one part at a time.",
+          "span": 12
+        }
       ],
       "pages": [
-        { "title": "How a plane stays up", "href": "/flight-lab/how-planes-fly.html", "desc": "Six plain steps from the four forces to landing slowly, with no buttons to press.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "title": "Aerodynamics", "href": "/flight-lab/aerodynamics.html", "desc": "A wind tunnel you control: raise the angle of attack and watch lift build and then collapse.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "title": "Atmosphere & Altitude", "href": "/flight-lab/atmosphere-and-altitude.html", "desc": "Scrub altitude through the standard atmosphere and watch indicated and true airspeed pull apart.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "title": "Flight Dynamics", "href": "/flight-lab/flight-dynamics.html", "desc": "The V-n diagram: how hard you may pull an airframe, and how fast.", "group": "rooms", "kind": "room", "vehicles": [] },
-        { "title": "Aircraft Systems", "href": "/flight-lab/aircraft-systems.html", "desc": "Fuel, hydraulics, electrics, bleed air: the unglamorous half.", "group": "rooms", "kind": "room", "vehicles": ["b777-300er"] },
-        { "title": "Commercial Aircraft", "href": "/flight-lab/commercial-aircraft.html", "desc": "The Airbus and Boeing rivalry, and what it did to the aeroplanes.", "group": "rooms", "kind": "room", "vehicles": ["b777-300er"] },
-        { "title": "Military Aircraft", "href": "/flight-lab/military-aircraft.html", "desc": "Technology proven under military budgets before it reached airliners: the Me 262, the Bell X-1, the F-117.", "group": "rooms", "kind": "room", "vehicles": ["su-35"] },
-        { "title": "Private Aviation", "href": "/flight-lab/private-aviation.html", "desc": "General aviation and business jets, flying above the airline traffic.", "group": "rooms", "kind": "room", "vehicles": ["private-ga"] },
-        { "title": "Helicopter Aerodynamics", "href": "/flight-lab/helicopter-aerodynamics.html", "desc": "Collective, cyclic, and how a rotor makes lift with the aircraft standing still.", "group": "rooms", "kind": "room", "vehicles": ["merlin-mk2"] },
-        { "title": "What Makes a Fighter Different", "href": "/flight-lab/fighter-aircraft.html", "desc": "Thrust-to-weight above one, afterburners, and pointing the exhaust sideways.", "group": "rooms", "kind": "room", "vehicles": ["su-35"] },
-        { "title": "Airliner, in 3D", "href": "/flight-lab/interactive-aircraft.html", "desc": "A 777-300ER you can rotate and take apart, eighteen components deep.", "group": "3d", "kind": "3D", "vehicles": ["b777-300er"] },
-        { "title": "Freighter, in 3D", "href": "/flight-lab/interactive-cargo-aircraft.html", "desc": "High wing, rear ramp, four turboprops, and why cargo aircraft look like this.", "group": "3d", "kind": "3D", "vehicles": ["cargo-aircraft"] },
-        { "title": "Helicopter, in 3D", "href": "/flight-lab/interactive-helicopter.html", "desc": "A Merlin MK2: rotor head, swashplate, tail rotor, and why it needs all three.", "group": "3d", "kind": "3D", "vehicles": ["merlin-mk2"] },
-        { "title": "Fighter, in 3D", "href": "/flight-lab/interactive-fighter-aircraft.html", "desc": "An Su-35: intakes, thrust-vectoring nozzles, and every control surface.", "group": "3d", "kind": "3D", "vehicles": ["su-35"] },
-        { "title": "Loading & Balance", "href": "/flight-lab/loading-and-balance.html", "desc": "Move the passengers and baggage, then find out why where you put them matters.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
-        { "title": "You have one runway", "href": "/flight-lab/runway.html", "desc": "Hot day, heavy aircraft: find out which runs out first, your problems or your runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
-        { "title": "Cargo mission", "href": "/flight-lab/cargo-mission.html", "desc": "Load one aircraft, fix its balance, then take that manifest to a 450 m runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] },
-        { "title": "Departure window", "href": "/flight-lab/departure-window.html", "desc": "Test one fixed, balanced load at three temperatures against a 650 m runway.", "group": "missions", "kind": "mission", "vehicles": ["cargo-aircraft"] }
+        {
+          "title": "How a plane stays up",
+          "href": "/flight-lab/how-planes-fly.html",
+          "desc": "Six short steps from the four forces to landing slowly. Nothing to press.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do planes leave white trails?",
+          "href": "/flight-lab/white-trails.html",
+          "desc": "Why high planes leave white lines: ice crystals, cold air and damp air, in four short steps.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Commercial Aircraft",
+          "href": "/flight-lab/commercial-aircraft.html",
+          "desc": "The Airbus and Boeing rivalry, and what it did to the planes you fly in.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "b777-300er"
+          ]
+        },
+        {
+          "title": "Private Aviation",
+          "href": "/flight-lab/private-aviation.html",
+          "desc": "Small planes and business jets, and why some fly above the airline traffic.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "private-ga"
+          ]
+        },
+        {
+          "title": "Military Aircraft",
+          "href": "/flight-lab/military-aircraft.html",
+          "desc": "Ideas air forces tried first, like the Me 262, Bell X-1 and F-117, before airliners got them.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "su-35"
+          ]
+        },
+        {
+          "title": "Aircraft Systems",
+          "href": "/flight-lab/aircraft-systems.html",
+          "desc": "Fuel, hydraulics, electricity and air: the parts of a plane you never see.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "b777-300er"
+          ]
+        },
+        {
+          "title": "Helicopter Aerodynamics",
+          "href": "/flight-lab/helicopter-aerodynamics.html",
+          "desc": "How a spinning rotor lifts a helicopter, and what the pilot's controls do to it.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "merlin-mk2"
+          ]
+        },
+        {
+          "title": "What Makes a Fighter Different",
+          "href": "/flight-lab/fighter-aircraft.html",
+          "desc": "Why a fighter climbs and turns so hard: strong engines, afterburners and steerable exhaust.",
+          "group": "read",
+          "kind": "room",
+          "vehicles": [
+            "su-35"
+          ]
+        },
+        {
+          "title": "Aerodynamics",
+          "href": "/flight-lab/aerodynamics.html",
+          "desc": "A wind tunnel you control: tilt the wing and watch lift grow, then fall away.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": []
+        },
+        {
+          "title": "Atmosphere & Altitude",
+          "href": "/flight-lab/atmosphere-and-altitude.html",
+          "desc": "Slide up through the air and watch the speed on the dials drift from the true speed.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": []
+        },
+        {
+          "title": "Flight Dynamics",
+          "href": "/flight-lab/flight-dynamics.html",
+          "desc": "How hard you may pull a plane, and how fast, drawn as one chart.",
+          "group": "play",
+          "kind": "exhibit",
+          "vehicles": []
+        },
+        {
+          "title": "Loading & Balance",
+          "href": "/flight-lab/loading-and-balance.html",
+          "desc": "Move passengers and bags and find out why where you put them matters.",
+          "group": "play",
+          "kind": "mission",
+          "vehicles": [
+            "cargo-aircraft"
+          ]
+        },
+        {
+          "title": "You have one runway",
+          "href": "/flight-lab/runway.html",
+          "desc": "Hot day, heavy plane: which runs out first, your fixes or your runway?",
+          "group": "play",
+          "kind": "mission",
+          "vehicles": [
+            "cargo-aircraft"
+          ]
+        },
+        {
+          "title": "Cargo mission",
+          "href": "/flight-lab/cargo-mission.html",
+          "desc": "Load one plane, fix its balance, then take that load to a 450 m runway.",
+          "group": "play",
+          "kind": "mission",
+          "vehicles": [
+            "cargo-aircraft"
+          ]
+        },
+        {
+          "title": "Departure window",
+          "href": "/flight-lab/departure-window.html",
+          "desc": "Test one balanced load at three temperatures on a 650 m runway.",
+          "group": "play",
+          "kind": "mission",
+          "vehicles": [
+            "cargo-aircraft"
+          ]
+        },
+        {
+          "title": "Airliner, in 3D",
+          "href": "/flight-lab/interactive-aircraft.html",
+          "desc": "A 777-300ER you can rotate and take apart, eighteen components deep.",
+          "group": "3d",
+          "kind": "3D",
+          "vehicles": [
+            "b777-300er"
+          ]
+        },
+        {
+          "title": "Freighter, in 3D",
+          "href": "/flight-lab/interactive-cargo-aircraft.html",
+          "desc": "High wing, rear ramp, four turboprops, and why cargo aircraft look like this.",
+          "group": "3d",
+          "kind": "3D",
+          "vehicles": [
+            "cargo-aircraft"
+          ]
+        },
+        {
+          "title": "Helicopter, in 3D",
+          "href": "/flight-lab/interactive-helicopter.html",
+          "desc": "A Merlin MK2: rotor head, swashplate, tail rotor, and why it needs all three.",
+          "group": "3d",
+          "kind": "3D",
+          "vehicles": [
+            "merlin-mk2"
+          ]
+        },
+        {
+          "title": "Fighter, in 3D",
+          "href": "/flight-lab/interactive-fighter-aircraft.html",
+          "desc": "An Su-35: intakes, thrust-vectoring nozzles, and every control surface.",
+          "group": "3d",
+          "kind": "3D",
+          "vehicles": [
+            "su-35"
+          ]
+        }
       ]
     }
   }

@@ -99,11 +99,34 @@ function mount() {
 // already goes through the DOM (a mount div's data-* attributes), not
 // module imports, so a window global is consistent with that pattern
 // rather than a workaround bolted on.
-function mountEmbedded(container: HTMLElement, modelKey: string, focusHotspotId?: string) {
-  const config = resolveConfig(modelKey);
-  if (!config) {
+//
+// `options` changes this one embed only, never the config the full explorer
+// pages read: `noHotspots` shows the model plain (no markers, Parts list or
+// tour), and `cameraScale` multiplies the default camera's distance from its
+// target (below 1 moves in) so a vehicle page can fill its small canvas.
+function mountEmbedded(
+  container: HTMLElement,
+  modelKey: string,
+  focusHotspotId?: string,
+  options?: { noHotspots?: boolean; cameraScale?: number }
+) {
+  const base = resolveConfig(modelKey);
+  if (!base) {
     console.error(`No model-explorer config found for "${modelKey}"`);
     return;
+  }
+  let config = base;
+  if (options?.noHotspots) config = { ...config, hotspots: [] };
+  const k = options?.cameraScale;
+  if (k && k > 0 && k !== 1) {
+    const { position: p, target: t } = base.cameraDefault;
+    config = {
+      ...config,
+      cameraDefault: {
+        target: t,
+        position: [t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k, t[2] + (p[2] - t[2]) * k],
+      },
+    };
   }
 
   createRoot(container).render(

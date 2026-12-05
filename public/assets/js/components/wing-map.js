@@ -28,7 +28,7 @@ function esc(text) {
 // (span 6 of 12 or more, and more than four nodes) fills them top to bottom,
 // so each column is one unbroken line of nodes.
 function columnsFor(group, count) {
-  return group.span >= 6 && count > 4 ? 2 : 1;
+  return (group.span >= 12 && count >= 4) || (group.span >= 6 && count > 4) ? 2 : 1;
 }
 
 function renderNode(page, kinds, endClass) {
