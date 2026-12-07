@@ -26,10 +26,12 @@
   --space-10: 8rem;
 
   /* Type scale */
-  --fs-eyebrow: 0.9rem;
-  /* Nothing smaller than --fs-small anywhere: older eyes and small screens. */
-  --fs-small: 0.9rem;
-  --fs-label: 0.9rem;
+  --fs-eyebrow: 1rem;
+  /* Nothing smaller than 1rem anywhere: older eyes and small screens. The three
+     small sizes were 0.9rem until Phase 30 and are kept as names so a page can
+     still say which job a size does. */
+  --fs-small: 1rem;
+  --fs-label: 1rem;
   --fs-body: 1rem;
   --fs-h3: 1.15rem;
   --fs-h2: 1.6rem;
@@ -224,15 +226,6 @@ header.site-header {
   gap: 1rem;
   margin-top: 2rem;
 }
-
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: var(--space-8);
-}
-
 .hero-stats stat-card {
   min-width: 150px;
 }
@@ -273,20 +266,11 @@ header.site-header {
 }
 
 /* ---------- Mission sections (alternating bands) ---------- */
-.mission-section {
-  padding: var(--space-9) 0;
-}
-
 .mission-section.alt {
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
-
-.mission-section .section-heading {
-  margin-top: 0;
-}
-
 /* ---------- Section headings ---------- */
 .section-heading {
   display: flex;
@@ -307,7 +291,7 @@ header.site-header {
 }
 
 .section-heading a {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -399,7 +383,7 @@ mission-card h3 {
 .post-card p.excerpt,
 mission-card p.excerpt {
   color: var(--text-dim);
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -412,15 +396,6 @@ mission-card p.excerpt {
   margin: 3rem 0;
   text-align: center;
 }
-
-.about .eyebrow-small {
-  color: var(--accent-2);
-  font-size: var(--fs-small);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.4rem;
-}
-
 .about h2 {
   font-family: "Space Grotesk", sans-serif;
   margin: 0 0 1rem;
@@ -458,7 +433,7 @@ mission-card p.excerpt {
 .callout p {
   margin: 0;
   color: #d7dcec;
-  font-size: 0.98rem;
+  font-size: 1rem;
 }
 
 .callout.engineering-insight {
@@ -470,18 +445,6 @@ mission-card p.excerpt {
 }
 
 /* ---------- Interactive widget placeholders ---------- */
-.widget-placeholder {
-  border: 1px dashed var(--border);
-  border-radius: 12px;
-  padding: 2.2rem 1.5rem;
-  margin: 2rem 0;
-  text-align: center;
-  color: var(--text-dim);
-  font-size: var(--fs-small);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 /* ---------- About page ---------- */
 .about-hero {
   display: flex;
@@ -530,17 +493,6 @@ mission-card p.excerpt {
    with its own top-of-page padding and a border to separate it from the
    Mission Control hero that follows. It's meant to be the first thing a
    visitor sees, not folded silently into the rest of the page. */
-.about-intro {
-  padding: 3rem 0 2.5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-@media (max-width: 640px) {
-  .about-intro .about-hero {
-    margin-bottom: 0;
-  }
-}
-
 .about-section {
   margin: 2.75rem 0;
 }
@@ -589,7 +541,7 @@ mission-card p.excerpt {
 .matters-grid .item p {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 /* ---------- Article ---------- */
@@ -602,10 +554,12 @@ article.post {
 }
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-bottom: 1.5rem;
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .post-header h1 {
@@ -617,7 +571,7 @@ article.post {
 
 .post-meta {
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .post-hero-image {
@@ -698,6 +652,31 @@ article.post {
   fill: var(--text-dim);
 }
 
+.diagram-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.diagram-pair .diagram-panel {
+  text-align: center;
+}
+
+.diagram-pair .diagram-panel svg {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.diagram-pair .diagram-label-title,
+.diagram-pair .diagram-label-sub {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+
+.diagram-pair .diagram-label-sub {
+  color: var(--text-dim);
+}
+
 .diagram-disc {
   fill: none;
   stroke: var(--border);
@@ -727,7 +706,7 @@ article.post {
 table.data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 1rem;
   background: var(--surface);
   border-radius: 10px;
   overflow: hidden;
@@ -770,7 +749,7 @@ table.data-table tr:last-child td {
   border-radius: 10px;
   padding: 1rem 1.2rem;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .post-nav a:hover {
@@ -867,7 +846,7 @@ table.data-table tr:last-child td {
   border-left: 4px solid var(--accent-2);
   border-radius: var(--radius-md);
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 /* ---------- Continue-exploring footer (Related Technologies / etc.) ---------- */
@@ -900,7 +879,7 @@ table.data-table tr:last-child td {
 
 .continue-explore li a {
   color: var(--text-dim);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .continue-explore li a:hover {
@@ -1175,7 +1154,7 @@ footer.site-footer a {
   margin: 0 0 0.3rem;
   padding: 0 0.8rem 0.4rem;
   border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-dim);
 }
@@ -1258,7 +1237,7 @@ a.info-card-inner:hover {
 
 .info-card-inner p {
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -1320,7 +1299,7 @@ interactive-card {
 
 .interactive-card-reveal > div {
   color: var(--text-dim);
-  font-size: 0.88rem;
+  font-size: 1rem;
   padding-top: 0.4rem;
 }
 
@@ -1446,7 +1425,7 @@ timeline-event[side="right"] .timeline-dot {
 .timeline-card p {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 /* ---------- Timeline: linked events with footage preview ---------- */
@@ -1623,7 +1602,7 @@ timeline-event[side="right"] .timeline-preview {
 .event-q p {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -1652,12 +1631,6 @@ expandable-diagram {
   border: 1px solid var(--border);
   background: var(--bg-alt);
 }
-
-.aircraft-3d-viewport {
-  aspect-ratio: 16 / 10;
-  touch-action: none;
-}
-
 .container-wide {
   max-width: var(--max-width-wide);
   margin: 0 auto;
@@ -1897,7 +1870,7 @@ expandable-diagram {
 .explorer-sidebar-summary {
   padding: var(--space-3) var(--space-5) 0;
   color: var(--text-dim);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .explorer-sidebar-body {
@@ -1920,7 +1893,7 @@ expandable-diagram {
 
 .explorer-sidebar-body p,
 .explorer-sidebar-body li {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--text-dim);
 }
 
@@ -1959,7 +1932,7 @@ model-viewer-embed {
   border-radius: var(--radius-lg);
   background: var(--bg-alt);
   color: var(--text-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .explorer-shell--embedded {
@@ -2114,7 +2087,7 @@ model-viewer-embed {
 .diagram-callout p {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .diagram-callout .callout-close {
@@ -2427,7 +2400,7 @@ simulation-container[data-status="live"]::part(panel) {
   margin: 0.4rem 0 0;
   padding: 0.6rem 0.7rem 0;
   border-top: 1px solid var(--border);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .visited-clear {
@@ -2546,4 +2519,59 @@ simulation-container[data-status="live"]::part(panel) {
 }
 .model-viewer-embed[data-credit="page"] .explorer-credit {
   display: none;
+}
+
+/* ---------- Phase 30: reachable on a phone, readable at a glance ----------
+   One shared set of rules for the leftovers an audit at 375 and 1280 found.
+   Text is never below 1rem (the three small tokens at the top are 1rem now,
+   and so is every older hard-coded 0.8-0.98rem size). Sub- and superscript
+   glyphs stay at the browser's smaller size on purpose: they sit inside a
+   number set at 1rem or more, and enlarging them would make "km2" read as
+   "km 2". Every link that stands alone on its line, or opens a list entry,
+   gets a 44 px tall target. Links inside a running sentence keep the
+   sentence's own line height, which is above the 24 px WCAG 2.2 asks for. */
+.brand {
+  min-height: 44px;
+}
+
+.footer-contact a,
+details > a,
+.mission-route a,
+a.ss-url {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* A list entry is a plain link, often followed by a sentence about it. The padding
+   grows the tappable box above and below the link text without moving the
+   words, and the margin keeps two neighbouring entries from overlapping. */
+main li > a:first-child:not([class]) {
+  padding-block: 0.8rem;
+}
+
+/* A paragraph that is just a link ("Read the full story..."), and the last line
+   inside a "Why did that happen?" box, a row of links with dots between them.
+   Same padding, so each one is a full-height target. */
+main p > a:only-child:not([class]),
+details > p:last-child > a:not([class]) {
+  padding-block: 0.8rem;
+}
+
+main li:has(> a:first-child:not([class])) {
+  margin-block: 0.6rem;
+}
+
+/* In a reference entry the sentence after the link belongs on the same line,
+   so there the link stays inline and only its padding grows. (The older rule
+   for link-only lists in museum.css makes the link a block of its own, which
+   pushed the sentence under it and left a stray colon at the start.) */
+body[data-world] .post-body li > a:first-child:not([class]) {
+  display: inline;
+  padding-block: 0.8rem;
+}
+
+sub,
+sup {
+  line-height: 0;
 }

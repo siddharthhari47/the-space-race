@@ -74,7 +74,7 @@ export function mountMarsWindow(canvas, options = {}) {
     viewW = stage.width;
     viewH = stage.height;
     const margin = stage.width < 480 ? 24 : 34;
-    fontPx = stage.width < 480 ? 10 : 11;
+    fontPx = 14; // CSS px, never below 14 on any screen (the canvas is drawn 1:1)
     // Mars's orbit is the largest thing drawn, so it sets the scale.
     k = Math.max(1e-9, (half - margin) / 227.956e6);
   }
@@ -361,7 +361,7 @@ export function mountMarsWindow(canvas, options = {}) {
       dot(ctx, cxp, cyp, 3.6, COLOR.craft, "rgba(244, 247, 255, 0.5)");
       const figure = flight.hit
         ? `hit: ${millions(flight.missKm)} million km`
-        : `missed by ${millions(flight.missKm)} million km`;
+        : `miss: ${millions(flight.missKm)} million km`;
       // One two-line label on the Sun-facing side of Mars. The last stretch
       // of the transfer path hugs Mars's orbit and the dashed gap line sits
       // on it, so the inside of the orbit is the one side with room. Earlier
@@ -409,16 +409,27 @@ export function mountMarsWindow(canvas, options = {}) {
         14, 18 + fontPx + 6, { color: COLOR.dim });
     }
 
-    // Legend, bottom left: what the dashes are.
+    // Legend, bottom left: what the dashes are. A flight label can land in
+    // this corner on a narrow screen, and then the legend moves up out of its way.
+    ctx.font = `500 ${fontPx}px "JetBrains Mono", monospace`;
+    const legendW = 26 + ctx.measureText("transfer orbit").width;
+    let legendX = 14;
+    let legendY = H - 16;
+    search: for (const dy of [0, -(fontPx + 4), -2 * (fontPx + 4), -3 * (fontPx + 4)]) {
+      for (const x0 of [14, W - 14 - legendW]) {
+        const y = H - 16 + dy;
+        if (!hits(labelBox(ctx, "transfer orbit", x0 + 26, y, "left", "middle", fontPx), 6)) { legendX = x0; legendY = y; break search; }
+      }
+    }
     ctx.save();
     ctx.strokeStyle = COLOR.pathFaint;
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
-    ctx.moveTo(14, H - 16);
-    ctx.lineTo(34, H - 16);
+    ctx.moveTo(legendX, legendY);
+    ctx.lineTo(legendX + 20, legendY);
     ctx.stroke();
     ctx.restore();
-    text(ctx, "transfer orbit", 40, H - 16, { color: COLOR.dim });
+    text(ctx, "transfer orbit", legendX + 26, legendY, { color: COLOR.dim, avoid: false });
   }
 
   const stage = new Stage(canvas, {

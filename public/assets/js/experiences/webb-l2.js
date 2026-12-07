@@ -82,7 +82,7 @@ export function mountWebbL2(canvas, options = {}) {
     W = s.width;
     H = s.height;
     narrow = W < 520;
-    fontPx = narrow ? 10 : 11;
+    fontPx = 14; // CSS px, never below 14 on any screen (the canvas is drawn 1:1)
   }
 
   /* ---------- Labels ----------
@@ -103,11 +103,13 @@ export function mountWebbL2(canvas, options = {}) {
   }
 
   function text(ctx, str, x, y, {
-    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true,
+    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true, maxW = W - 8,
   } = {}) {
     ctx.font = `500 ${size}px "JetBrains Mono", monospace`;
     ctx.textAlign = align;
     ctx.textBaseline = base;
+    // A list is tried longest first; the first that fits within maxW is drawn.
+    if (Array.isArray(str)) str = str.find((c) => ctx.measureText(c).width <= maxW) || str[str.length - 1];
     const w = ctx.measureText(str).width;
     const offset = align === "center" ? w / 2 : align === "right" ? w : 0;
     let left = x - offset;
@@ -325,7 +327,8 @@ export function mountWebbL2(canvas, options = {}) {
         text(ctx, label, 20, y, { color: COLOR.label, avoid: false });
         y += fontPx + 3;
       }
-      text(ctx, "pulls in mm/s², arrow length ∝ √strength", 8, y + 1, { color: COLOR.dim, avoid: false });
+      // The scale label shares this corner, so the note shortens on a phone.
+      text(ctx, ["pulls in mm/s², arrow length ∝ √strength", "pulls in mm/s²"], 8, y + 1, { color: COLOR.dim, avoid: false, maxW: W - 130 });
     }
   }
 

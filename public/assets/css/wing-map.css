@@ -20,7 +20,7 @@
 
 .wm-status {
   color: var(--type-dim, #8592a8);
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin: 0;
 }
 

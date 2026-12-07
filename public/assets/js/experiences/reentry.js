@@ -87,7 +87,7 @@ export function mountReentry(canvas, options = {}) {
     W = stage.width;
     H = stage.height;
     narrow = W < 520;
-    fontPx = narrow ? 10 : 11;
+    fontPx = 14; // CSS px, never below 14 on any screen (the canvas is drawn 1:1)
   }
 
   /* ---------- Labels ---------- */
@@ -108,11 +108,14 @@ export function mountReentry(canvas, options = {}) {
   }
 
   function text(ctx, str, x, y, {
-    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true, skip = false,
+    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true, skip = false, maxW = W - 8,
   } = {}) {
     ctx.font = `500 ${size}px "JetBrains Mono", monospace`;
     ctx.textAlign = align;
     ctx.textBaseline = base;
+    // A string may come as a list, longest first; the first that fits the
+    // canvas width is drawn, so a phone gets a shorter line instead of a clipped one.
+    if (Array.isArray(str)) str = str.find((c) => ctx.measureText(c).width <= maxW) || str[str.length - 1];
     const w = ctx.measureText(str).width;
     const offset = align === "center" ? w / 2 : align === "right" ? w : 0;
     let left = x - offset;
@@ -284,7 +287,9 @@ export function mountReentry(canvas, options = {}) {
       ctx.fillStyle = COLOR.skip;
       ctx.fillRect(barX + (barW * Math.min(s.peak, scaleMax)) / scaleMax - 1, 7, 2, 10);
     }
-    text(ctx, `peak ${s.peak.toFixed(1)} g  heating ${Math.round(s.q)} W/cm²`, 10, 28, { avoid: false });
+    // The model tag shares this row, so the readout gives way to a shorter one on a phone.
+    const peakTxt = `peak ${s.peak.toFixed(1)} g`;
+    text(ctx, [`${peakTxt}  heating ${Math.round(s.q)} W/cm²`, `${peakTxt}  ${Math.round(s.q)} W/cm²`, peakTxt], 10, 28, { avoid: false, maxW: W - 135 });
     modelTag(ctx, 28);
   }
 
@@ -333,8 +338,9 @@ export function mountReentry(canvas, options = {}) {
     }
     ctx.restore();
 
-    text(ctx, `interface ${Math.round(H_INTERFACE / KM)} km`, W - 10, g.P(THETA * 0.98, H_INTERFACE)[1] - 9, { align: "right", color: COLOR.dim });
-    text(ctx, `sea level. Heights drawn ${g.stretch.toFixed(0)}x too tall`, W / 2, g.surfY + 13, { align: "center", color: COLOR.dim });
+    // Left side and under the dashed line, away from the arrival dot at the right end.
+    text(ctx, `interface ${Math.round(H_INTERFACE / KM)} km`, 10, g.P(THETA * 0.98, H_INTERFACE)[1] + 13, { color: COLOR.dim });
+    text(ctx, [`sea level. Heights drawn ${g.stretch.toFixed(0)}x too tall`, `sea level · heights drawn ${g.stretch.toFixed(0)}× taller`, `heights drawn ${g.stretch.toFixed(0)}× taller`], W / 2, g.surfY + 13, { align: "center", color: COLOR.dim });
     text(ctx, s.startLabel || "entry", sx + 8, sy + 16, { color: COLOR.dim });
 
     if (s.run && s.run.done) {
@@ -382,7 +388,7 @@ export function mountReentry(canvas, options = {}) {
   function drawStrip(ctx, s, rows, top) {
     const left = 14;
     const right = W - 14;
-    const axisY = H - 32;
+    const axisY = H - 40;
     const X = (a) => left + ((a - STRIP_MIN) / (STRIP_MAX - STRIP_MIN)) * (right - left);
     strip.left = left; strip.right = right; strip.top = top; strip.bottom = axisY + 8;
     strip.a0 = STRIP_MIN; strip.a1 = STRIP_MAX; strip.ok = true;
@@ -400,7 +406,7 @@ export function mountReentry(canvas, options = {}) {
       ctx.stroke();
       text(ctx, tickLabel(a), X(a), axisY + 13, { align: "center", color: COLOR.dim, skip: true });
     }
-    text(ctx, "entry angle below the horizon, degrees", W / 2, H - 6, { align: "center", color: COLOR.dim, avoid: false });
+    text(ctx, ["entry angle below the horizon, degrees", "entry angle, degrees"], W / 2, H - 9, { align: "center", color: COLOR.dim, avoid: false });
 
     const rowY = (r) => axisY - 26 - r * 26;
     for (let r = 0; r < rows; r++) {
@@ -448,7 +454,7 @@ export function mountReentry(canvas, options = {}) {
 
   function drawIntro(ctx, s) {
     const g = geometry(38, H - 8);
-    text(ctx, "One entry from the Moon, 4.0° below the horizon", 10, 12, { avoid: false });
+    text(ctx, ["One entry from the Moon, 4.0° below the horizon", "One entry from the Moon, 4.0° down", "Entry from the Moon, 4.0°"], 10, 12, { avoid: false });
     modelTag(ctx, 28);
     drawEarth(ctx, g);
     for (const p of s.paths || []) {
@@ -468,8 +474,9 @@ export function mountReentry(canvas, options = {}) {
     ctx.beginPath();
     ctx.arc(sx, sy, 3.2, 0, TAU);
     ctx.fill();
-    text(ctx, `interface ${Math.round(H_INTERFACE / KM)} km`, W - 10, g.P(THETA * 0.98, H_INTERFACE)[1] - 9, { align: "right", color: COLOR.dim });
-    text(ctx, `sea level. Heights drawn ${g.stretch.toFixed(0)}x too tall`, W / 2, g.surfY + 13, { align: "center", color: COLOR.dim });
+    // Left side and under the dashed line, away from the arrival dot at the right end.
+    text(ctx, `interface ${Math.round(H_INTERFACE / KM)} km`, 10, g.P(THETA * 0.98, H_INTERFACE)[1] + 13, { color: COLOR.dim });
+    text(ctx, [`sea level. Heights drawn ${g.stretch.toFixed(0)}x too tall`, `sea level · heights drawn ${g.stretch.toFixed(0)}× taller`, `heights drawn ${g.stretch.toFixed(0)}× taller`], W / 2, g.surfY + 13, { align: "center", color: COLOR.dim });
   }
 
   /* ---------- Compare ---------- */
@@ -477,12 +484,12 @@ export function mountReentry(canvas, options = {}) {
   function drawCompare(ctx, s) {
     const left = 14;
     const right = W - 14;
-    const axisY = H - 32;
+    const axisY = H - 40;
     const top = 40;
     const X = (a) => left + (a / COMPARE_MAX) * (right - left);
     strip.ok = false;
 
-    text(ctx, "Entry angles that end in a safe splashdown", 10, 12, { avoid: false });
+    text(ctx, ["Entry angles that end in a safe splashdown", "Angles that end in splashdown", "Safe entry angles"], 10, 12, { avoid: false });
     modelTag(ctx, 28);
 
     ctx.strokeStyle = COLOR.axis;
@@ -499,7 +506,7 @@ export function mountReentry(canvas, options = {}) {
       ctx.stroke();
       text(ctx, tickLabel(a), X(a), axisY + 13, { align: "center", color: COLOR.dim, skip: true });
     }
-    text(ctx, "entry angle below the horizon, degrees", W / 2, H - 6, { align: "center", color: COLOR.dim, avoid: false });
+    text(ctx, ["entry angle below the horizon, degrees", "entry angle, degrees"], W / 2, H - 9, { align: "center", color: COLOR.dim, avoid: false });
 
     const rows = s.rows || [];
     const slot = (axisY - top - 6) / Math.max(1, rows.length);

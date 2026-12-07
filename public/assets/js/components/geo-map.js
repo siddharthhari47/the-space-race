@@ -74,11 +74,11 @@ function marker(p, cls) {
   const [x, y] = project(p.lon, p.lat, W, H);
   // Labels sit above and to the right of the dot, and flip to the left near the
   // right edge so a code is never cut off by the frame.
-  const flip = x > W - 70;
-  const tx = flip ? x - 8 : x + 8;
+  const flip = x > W - 120;
+  const tx = flip ? x - 9 : x + 9;
   // Near the top edge (latitude above about 80) a label above the dot would sit
   // outside the picture and be cut off, so it goes below the dot there.
-  const ty = y < 30 ? y + 22 : y - 7;
+  const ty = y < 44 ? y + 38 : y - 9;
   return `<g class="gm-point ${cls}"><circle cx="${fmt(x)}" cy="${fmt(y)}" r="4.5"/>${
     p.code ? `<text x="${fmt(tx)}" y="${fmt(ty)}" text-anchor="${flip ? "end" : "start"}">${esc(p.code)}</text>` : ""
   }</g>`;
@@ -153,6 +153,27 @@ export function renderGeoMap(spec) {
   </figure>`;
 }
 
+// The map is drawn 720 units wide and shown at whatever width the page gives
+// it, so a fixed font size in those units comes out different on a phone and
+// on a desktop. Work out how many units make 14 CSS px at the width it is
+// shown at, so the codes are never smaller than 14 px, and keep it current as
+// the page is resized. The dashboard draws the map as a string, so it calls
+// this too. Returns the observer so the caller can disconnect it.
+export function fitGeoMapText(root) {
+  const svg = root.querySelector(".gm-svg");
+  if (!svg) return null;
+  const fit = () => {
+    // clientWidth leaves out the 1 px frame, which the picture is not drawn under.
+    const w = svg.clientWidth;
+    if (w > 0) svg.style.setProperty("--gm-font", `${(14 * W / w).toFixed(2)}px`);
+  };
+  fit();
+  if (typeof ResizeObserver === "undefined") return null;
+  const ro = new ResizeObserver(fit);
+  ro.observe(svg);
+  return ro;
+}
+
 if (typeof customElements !== "undefined") {
   class GeoMap extends HTMLElement {
     set spec(value) {
@@ -171,6 +192,18 @@ if (typeof customElements !== "undefined") {
     }
     _draw() {
       this.innerHTML = this._spec ? renderGeoMap(this._spec) : "";
+      this._fitText();
+    }
+    // The map is drawn 720 units wide and shown at whatever width the page
+    // gives it, so a fixed font size in those units comes out different on a
+    // phone and on a desktop. Work out how many units make 14 CSS px at the
+    // width it is shown at, so the codes are never smaller than 14 px.
+    _fitText() {
+      if (this._ro) this._ro.disconnect();
+      this._ro = fitGeoMapText(this);
+    }
+    disconnectedCallback() {
+      if (this._ro) this._ro.disconnect();
     }
   }
   customElements.define("geo-map", GeoMap);

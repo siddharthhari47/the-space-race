@@ -16,4 +16,4 @@
 .wd-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; }
 .wd-links .ctrl, .wd-top .ctrl { min-height: 48px; font-size: 1.05rem; text-decoration: none; }
 .wd-source { font-size: 1rem; line-height: 1.5; color: var(--type); margin: 0; }
-.wd-source a { display: inline-block; padding: 0.6rem 0; }
+.wd-source a { display: inline-block; padding: 0.65rem 0; }

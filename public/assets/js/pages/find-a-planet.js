@@ -624,6 +624,21 @@ function scorePrediction(key, name) {
   return right ? 1 : 0;
 }
 
+// The circles are drawn in SVG units and shown at the width of the screen, so a
+// fixed 14 units of label shrinks on a phone. Work out how many units make
+// 14 CSS px at the shown width and keep it right when the window changes.
+function fitSizesText(box) {
+  const svg = box.querySelector("svg");
+  if (!svg) return;
+  const vbW = svg.viewBox.baseVal.width;
+  const fit = () => {
+    const w = svg.clientWidth;
+    if (w > 0 && vbW > 0) svg.style.setProperty("--svg-font", `${Math.max(14, (14 * vbW) / w).toFixed(2)}px`);
+  };
+  fit();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit).observe(svg);
+}
+
 function sizesSvg() {
   // Circles to scale: the visitor's three planets, Earth and Jupiter. The
   // biggest sets the scale; anything under a pixel is still drawn at one so
@@ -639,7 +654,7 @@ function sizesSvg() {
   const max = Math.max(...items.map((i) => i.km));
   const R = 56;
   const gap = 16;
-  let x = 8;
+  let x = 14;
   const parts = [];
   for (const it of items) {
     const r = Math.max(1.5, (it.km / max) * R);
@@ -651,7 +666,7 @@ function sizesSvg() {
     );
     x += w + gap;
   }
-  const width = x - gap + 8;
+  const width = x - gap + 14;
   return `<svg viewBox="0 0 ${width.toFixed(0)} ${2 * R + 40}" role="img" aria-label="Circles to scale: ${items.map((i) => i.name).join(", ")}, from smallest to largest.">${parts.join("")}</svg>`;
 }
 
@@ -671,7 +686,7 @@ function showResults() {
   }
 
   const sizes = $("[data-sizes]");
-  if (sizes) sizes.innerHTML = sizesSvg();
+  if (sizes) { sizes.innerHTML = sizesSvg(); fitSizesText(sizes); }
 
   const yours = [];
   const A = s.planets.A;

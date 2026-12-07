@@ -245,15 +245,29 @@ export function mountOrbitField(canvas, options = {}) {
 
       // Labels for reference rings, placed at the top of each circle so
       // they never sit on the planet.
-      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
-      REFERENCE_ORBITS.forEach((o, i) => {
+      // 14 px names cannot all fit on the small inner rings, so the outer
+      // ring is named first and a name is skipped when it would land on
+      // one already drawn. The same names are the preset buttons beside the
+      // chart, and a hovered ring is always named.
+      const boxes = [];
+      const order = REFERENCE_ORBITS.map((_, i) => i).sort((a, b) => (hoverGlow[b] > 0.5) - (hoverGlow[a] > 0.5) || b - a);
+      for (const i of order) {
+        const o = REFERENCE_ORBITS[i];
         const rPx = rToPx(R_EARTH + o.alt);
-        if (rPx < 14) return;
+        if (rPx < 14) continue;
+        const w = ctx.measureText(o.label).width;
+        const x = Math.min(Math.max(cx, 4 + w / 2), st.width - 4 - w / 2);
+        const y = Math.max(cy - rPx - 4, 16);
+        const box = { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 15, bottom: y + 1 };
+        const clash = boxes.some((q) => box.left < q.right && box.right > q.left && box.top < q.bottom && box.bottom > q.top);
+        if (clash && hoverGlow[i] < 0.5) continue;
+        boxes.push(box);
         ctx.fillStyle = `rgba(188, 216, 255, ${lerp(0.4, 1, hoverGlow[i])})`;
-        ctx.fillText(o.label, cx, cy - rPx - 4);
-      });
+        ctx.fillText(o.label, x, y);
+      }
     },
   });
 

@@ -2,7 +2,7 @@
 .wing-modes,.wing-mission,.wing-comparison { margin: 1.5rem 0; }
 .wing-modes { display:flex; flex-wrap:wrap; gap:.7rem; }
 .wing-modes [aria-pressed="true"] { background:#ffab40; color:#13151a; border-color:#ffab40; }
-.wing-source { color:#b7c6da; line-height:1.7; max-width:80ch; }
+.wing-source { color:#b7c6da; font-size:1rem; line-height:1.7; max-width:80ch; }
 .wing-mission { border:1px solid #596070; border-left:3px solid #ffab40; border-radius:12px; padding:clamp(1rem,3vw,2rem); background:linear-gradient(120deg,#172132,#10151e); }
 .wing-mission h3 { font-size:clamp(1.3rem,3vw,2rem); margin:.5rem 0 1rem; }
 .wing-mission p { line-height:1.6; }
@@ -22,14 +22,14 @@
 .wing-comparison { padding:1.3rem; border:1px solid #343f50; border-radius:12px; }
 .wing-comparison p,.wing-comparison caption { color:#b7c6da; line-height:1.6; }
 .wing-table-scroll { overflow-x:auto; }
-.wing-comparison table { width:100%; border-collapse:collapse; font-size:.88rem; }
+.wing-comparison table { width:100%; border-collapse:collapse; font-size:1rem; }
 .wing-comparison caption { text-align:left; padding:.8rem 0; }
 .wing-comparison th,.wing-comparison td { text-align:left; padding:.8rem; border-bottom:1px solid #343f50; vertical-align:top; }
 .wing-comparison th { color:#eef4ff; }
 .wing-comparison [data-slot="A"] { color:#f5a5d7; }
 .wing-comparison [data-slot="B"] { color:#8ecbff; }
 .tunnel-panel fieldset { border:0; padding:0; margin:0 0 1rem; min-width:0; }
-.tunnel-panel legend { font-size:.85rem; color:#ffbd6a; margin-bottom:1rem; }
+.tunnel-panel legend { font-size:1rem; color:#ffbd6a; margin-bottom:1rem; }
 .tunnel-panel .polar-wrap { height:170px; }
 .tunnel-panel .polar-wrap canvas { height:140px; }
 .tunnel-lab { align-items:start; grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr); }
@@ -38,8 +38,9 @@
 .wing-live p { line-height:1.6; }
 .wing-live details { margin:.8rem 0; }
 .wing-live summary { cursor:pointer; }
-.wing-zoom { display:flex; align-items:center; gap:.5rem; font-size:.8rem; line-height:1.5; }
-.wing-zoom input { min-width:20px; min-height:32px; }
+/* The whole label is the tap target, so the box and its words both toggle the zoom. */
+.wing-zoom { display:flex; align-items:center; gap:.75rem; min-height:44px; font-size:1rem; line-height:1.5; cursor:pointer; }
+.wing-zoom input { flex:none; width:44px; height:44px; min-width:44px; min-height:44px; margin:0; cursor:pointer; }
 .polar-wrap canvas { width:100%; display:block; }
 @media(max-width:880px) { .tunnel-lab { grid-template-columns:1fr; } }
 .ctrl:disabled { opacity:.4; cursor:not-allowed; }

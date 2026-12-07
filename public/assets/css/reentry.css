@@ -90,14 +90,7 @@
 .re-panel {
   border: 0;
   background: var(--ink-panel);
-}
-
-.re-step[hidden],
-.re-found[hidden],
-.re-leo-text[hidden],
-.re-hint[hidden],
-.re-results[hidden],
-.re-step [hidden] {
+}.re-step[hidden], .re-leo-text[hidden], .re-hint[hidden], .re-results[hidden], .re-step [hidden] {
   display: none;
 }
 
@@ -130,7 +123,7 @@
 .re-ask-q {
   margin: 0;
   color: var(--type);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .re-options {
@@ -145,7 +138,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   min-height: 2.75rem;
   padding: 0.5rem 0.3rem;
   text-align: center;
@@ -170,52 +163,12 @@
   min-height: 3rem;
   width: 100%;
 }
-
-.re-found {
-  display: grid;
-  gap: 0.8rem;
-  border-left: 2px solid var(--w-accent);
-  padding: 0.1rem 0 0.1rem 0.8rem;
-}
-
-.re-found .result-verdict {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.re-period[data-state="good"],
-.re-verdict[data-state="good"] {
-  border-left-color: #7cf0be;
-}
-
-.re-period[data-state="bad"] {
-  border-left-color: #ff8f8f;
-}
-
-.re-verdict {
-  border-left: 2px solid var(--rule-bright);
-  padding-left: 0.7rem;
-}
-
-.re-verdict[data-state="warn"] {
-  border-left-color: #ffd27a;
-}
-
 .re-text {
   margin: 0;
   color: var(--type);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
-
-.re-formula {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--type-dim);
-  overflow-wrap: anywhere;
-}
-
 .re-presets {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -255,7 +208,7 @@
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--type-dim);
 }
 
@@ -284,7 +237,7 @@
 
 .re-skip {
   margin: 1rem 0 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 /* A text link, but a 44 px tall target on a phone. */
@@ -321,7 +274,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -342,20 +295,10 @@
   font-weight: 500;
   text-align: left;
 }
-
-.re-table .re-sep th {
-  padding-top: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--type-faint);
-}
-
 .re-table-note {
   margin: 0.6rem 0 1.5rem;
   color: var(--type-faint);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -440,7 +383,7 @@
   .re-table td::before {
     content: attr(data-label) ": ";
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--type-faint);
@@ -476,6 +419,6 @@
   }
 
   .stage-caption {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 }

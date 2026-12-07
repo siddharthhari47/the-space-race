@@ -211,7 +211,7 @@ export function mountWindTunnel(canvas, options = {}) {
     }
 
     if (c.stalled) {
-      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
       ctx.fillStyle = "rgba(255, 140, 110, 0.95)";
       ctx.textAlign = "center";
       ctx.fillText("SEPARATED", sx(sepX + 0.35), sy(0.34));
@@ -256,10 +256,10 @@ export function mountWindTunnel(canvas, options = {}) {
       ctx.fill();
       ctx.restore();
 
-      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.font = '600 14px "JetBrains Mono", monospace';
       ctx.fillStyle = colour;
       ctx.textAlign = "center";
-      ctx.fillText(label, ox + dx * 1.12, oy + dy * 1.12 - 4);
+      ctx.fillText(label, ox + dx * 1.12, Math.max(14, oy + dy * 1.12 - 4));
     };
 
     arrow(0, -liftPx, c.stalled ? "rgba(255, 150, 120, 0.95)" : "rgba(126, 235, 180, 0.95)", "L");
@@ -296,8 +296,8 @@ export function mountWindTunnel(canvas, options = {}) {
       drawAerofoil(ctx, alphaRad);
       drawForces(ctx, c);
 
-      ctx.font = '500 9px "JetBrains Mono", monospace';
-      ctx.fillStyle = "rgba(150, 168, 195, 0.75)";
+      ctx.font = '500 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = "rgba(190, 205, 225, 0.9)";
       ctx.textAlign = "left";
       ctx.fillText("FLOW →", plot.x + 4, plot.y + 14);
     },
@@ -313,7 +313,9 @@ export function mountWindTunnel(canvas, options = {}) {
 export function mountPolar(canvas, options = {}) {
   const metric = options.metric || 'cl';
   let plot;
-  const layout = st => { plot = {x:42,y:16,w:Math.max(1,st.width-58),h:Math.max(1,st.height-40)}; };
+  // Labels are 14 CSS px (the Stage context is already dpr-scaled); the margins grow to fit them.
+  const FONT='14px monospace';
+  const layout = st => { st.ctx.font=FONT; const lx=Math.max(44,Math.ceil(st.ctx.measureText(metric==='cl'?'-0.0':'-0.000').width)+12); plot = {x:lx,y:16,w:Math.max(1,st.width-lx-28),h:Math.max(1,st.height-46)}; };
   const stage = new Stage(canvas, {
     staticFrameTime:.2, onResize:layout,
     draw(ctx,st) {
@@ -327,16 +329,16 @@ export function mountPolar(canvas, options = {}) {
       const low=Math.min(0,...all.map(p=>p[metric])), high=metric==='cd' && options.getZoom?.() ? .03 : Math.max(.02,...all.map(p=>p[metric]),target||0)*1.12;
       const px=a=>plot.x+(a-minA)/(maxA-minA)*plot.w;
       const py=v=>plot.y+plot.h-(v-low)/(high-low)*plot.h;
-      ctx.font='10px monospace'; ctx.lineWidth=1;
+      ctx.font=FONT; ctx.lineWidth=1;
       for(let i=0;i<=3;i++) {
         const value=low+(high-low)*i/3, y=py(value);
         ctx.strokeStyle='#344153'; ctx.beginPath(); ctx.moveTo(plot.x,y);ctx.lineTo(plot.x+plot.w,y);ctx.stroke();
-        ctx.fillStyle='#c1cbd9';ctx.textAlign='right';ctx.fillText(value.toFixed(metric==='cl'?1:3),plot.x-5,y+3);
+        ctx.fillStyle='#c1cbd9';ctx.textAlign='right';ctx.fillText(value.toFixed(metric==='cl'?1:3),plot.x-6,y+5);
       }
-      ctx.textAlign='center';ctx.fillText(minA.toFixed(1)+'°',plot.x,plot.y+plot.h+17);ctx.fillText(maxA.toFixed(1)+'°',plot.x+plot.w,plot.y+plot.h+17);
+      ctx.textAlign='center';ctx.fillText(minA.toFixed(1)+'°',plot.x,plot.y+plot.h+20);ctx.fillText(maxA.toFixed(1)+'°',plot.x+plot.w,plot.y+plot.h+20);
       if(target!==null && target!==undefined) {
         ctx.strokeStyle='#a8f3ce';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(plot.x,py(target));ctx.lineTo(plot.x+plot.w,py(target));ctx.stroke();ctx.setLineDash([]);
-        ctx.fillStyle='#a8f3ce';ctx.textAlign='right';ctx.fillText('goal '+target.toFixed(metric==='cl'?3:5),plot.x+plot.w,Math.max(12,py(target)-5));
+        ctx.fillStyle='#a8f3ce';ctx.textAlign='left';ctx.fillText('goal '+target.toFixed(metric==='cl'?3:5),plot.x+6,Math.max(14,py(target)-5));
       }
       ctx.save();ctx.beginPath();ctx.rect(plot.x,plot.y-1,plot.w,plot.h+2);ctx.clip();
       for(const s of series) {
@@ -344,7 +346,7 @@ export function mountPolar(canvas, options = {}) {
         s.curve.forEach((p,i)=>{ i?ctx.lineTo(px(p.alpha),py(p[metric])):ctx.moveTo(px(p.alpha),py(p[metric])); });ctx.stroke();ctx.setLineDash([]);
         const x=px(s.result.alpha), y=py(s.result[metric]);ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,s.slot==='Now'?4:5,0,Math.PI*2);ctx.stroke();
         if(s.slot==='Now')ctx.fill();
-        ctx.textAlign='center';ctx.fillText(s.slot,Math.max(plot.x+12,Math.min(plot.x+plot.w-12,x)),Math.max(10,y-9));
+        ctx.textAlign='center';ctx.fillText(s.slot,Math.max(plot.x+12,Math.min(plot.x+plot.w-12,x)),Math.max(14,y-9));
       }
       ctx.restore();
     }

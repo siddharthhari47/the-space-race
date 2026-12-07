@@ -105,12 +105,38 @@ export function mountFlightEnvelope(canvas, options = {}) {
   const glow = AIRCRAFT.map(() => 0);
   let probe = null; // {mach, alt} under the pointer
   let ceiling = serviceCeiling();
+  let viewW = 0;
+  let placed = []; // label boxes already drawn this frame
+
+  // Labels are 14 CSS px, so on a phone they cannot all fit. Each one is kept
+  // inside the canvas and nudged up or down off the labels already placed;
+  // the aircraft names, which are also buttons beside the chart, are dropped
+  // when there is no room rather than drawn on top of something.
+  function putLabel(ctx, str, x, y, align, { force = false } = {}) {
+    const w = ctx.measureText(str).width;
+    const base = ctx.textBaseline;
+    for (const dy of [0, -16, 16, -32, 32]) {
+      const yy = y + dy;
+      let left = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
+      left = Math.min(Math.max(left, 3), viewW - 3 - w);
+      const top = base === "bottom" ? yy - 14 : base === "top" ? yy : yy - 7;
+      const box = { left, right: left + w, top, bottom: top + 14 };
+      const clash = placed.some((q) => box.left < q.right + 2 && box.right > q.left - 2 && box.top < q.bottom && box.bottom > q.top);
+      if (clash && !(force && dy === 32)) continue;
+      placed.push(box);
+      ctx.textAlign = "left";
+      ctx.fillText(str, left, yy);
+      return true;
+    }
+    return false;
+  }
 
   function layout(stage) {
-    const padL = 52;
-    const padR = 16;
-    const padT = 18;
-    const padB = 38;
+    const padL = 40; // 14 px tick numbers ("30")
+    const padR = 12;
+    const padT = 20;
+    const padB = 46; // tick row + the MACH label, both 14 CSS px
+    viewW = stage.width;
     plot = {
       x: padL,
       y: padT,
@@ -126,7 +152,7 @@ export function mountFlightEnvelope(canvas, options = {}) {
 
   function drawGrid(ctx) {
     ctx.save();
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
     ctx.strokeStyle = "rgba(200, 214, 232, 0.07)";
     ctx.lineWidth = 1;
 
@@ -141,7 +167,7 @@ export function mountFlightEnvelope(canvas, options = {}) {
       ctx.fillStyle = "rgba(160, 176, 200, 0.65)";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(`${km}`, plot.x - 8, y);
+      ctx.fillText(`${km}`, plot.x - 6, y);
     }
 
     for (let m = 0; m <= MACH_MAX; m += 0.5) {
@@ -153,15 +179,15 @@ export function mountFlightEnvelope(canvas, options = {}) {
       ctx.fillStyle = "rgba(160, 176, 200, 0.65)";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(m.toFixed(1), x, plot.y + plot.h + 7);
+      ctx.fillText(m.toFixed(1), x, plot.y + plot.h + 6);
     }
 
     ctx.fillStyle = "rgba(140, 156, 180, 0.9)";
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillText("ALT km", 4, plot.y - 2);
+    ctx.fillText("ALT km", 4, 2);
     ctx.textAlign = "right";
-    ctx.fillText("MACH", plot.x + plot.w, plot.y + plot.h + 20);
+    ctx.fillText("MACH", plot.x + plot.w, plot.y + plot.h + 25);
 
     // Mach 1. Not a wall, but it is the line that splits this chart into
     // two different design problems.
@@ -208,16 +234,14 @@ export function mountFlightEnvelope(canvas, options = {}) {
 
     // Name the edges, in place, where they are.
     ctx.save();
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.fillStyle = "rgba(255, 196, 130, 0.85)";
     ctx.textBaseline = "middle";
 
     const midAlt = top * 0.45;
-    ctx.textAlign = "right";
-    ctx.fillText("STALL", mx(lowerMach(midAlt)) - 6, my(midAlt));
-    ctx.textAlign = "left";
-    ctx.fillText("MMO", mx(upperMach(top * 0.75)) + 6, my(top * 0.75));
-    ctx.fillText("VMO", mx(upperMach(top * 0.18)) + 6, my(top * 0.18));
+    putLabel(ctx, "STALL", mx(lowerMach(midAlt)) - 6, my(midAlt), "right");
+    putLabel(ctx, "MMO", mx(upperMach(top * 0.75)) + 6, my(top * 0.75), "left");
+    putLabel(ctx, "VMO", mx(upperMach(top * 0.18)) + 6, my(top * 0.18), "left");
 
     // The corner itself.
     const cx = mx(lowerMach(top));
@@ -228,8 +252,7 @@ export function mountFlightEnvelope(canvas, options = {}) {
     ctx.arc(cx, cy, 5, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = "rgba(255, 150, 120, 0.95)";
-    ctx.textAlign = "left";
-    ctx.fillText(`coffin corner  ${(top / 1000).toFixed(1)} km`, cx + 9, cy - 8);
+    putLabel(ctx, "coffin corner", cx + 9, cy - 8, "left");
 
     // The certified ceiling, which is lower, and set by the engines rather
     // than the wing. Drawing both is the only honest way to show a limit
@@ -243,15 +266,17 @@ export function mountFlightEnvelope(canvas, options = {}) {
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "rgba(210, 226, 246, 0.85)";
-    ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText("certified ceiling  43,100 ft — thrust-limited", plot.x + 6, capY - 4);
+    putLabel(ctx, "certified ceiling", plot.x + 6, capY - 4, "left", { force: true });
     ctx.restore();
   }
 
   function drawAircraft(ctx) {
     ctx.save();
-    ctx.font = '500 10px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
+    // Hovered or glowing aircraft first, so their names win any clash.
+    const order = AIRCRAFT.map((_, i) => i).sort((a, b) => glow[b] - glow[a]);
+    const drawName = [];
     AIRCRAFT.forEach((ac, i) => {
       const x = mx(ac.mach);
       const y = my(ac.alt);
@@ -280,12 +305,15 @@ export function mountFlightEnvelope(canvas, options = {}) {
         ctx.stroke();
       }
 
-      ctx.fillStyle = `rgba(232, 238, 248, ${lerp(0.55, 1, g)})`;
-      ctx.textAlign = x > plot.x + plot.w * 0.72 ? "right" : "left";
-      ctx.textBaseline = "bottom";
-      const dx = x > plot.x + plot.w * 0.72 ? -8 : 8;
-      ctx.fillText(ac.name, x + dx, y - 3);
+      drawName[i] = { x, y, g };
     });
+    for (const i of order) {
+      const { x, y, g } = drawName[i];
+      ctx.fillStyle = `rgba(232, 238, 248, ${lerp(0.7, 1, g)})`;
+      ctx.textBaseline = "bottom";
+      const right = x > plot.x + plot.w * 0.72;
+      putLabel(ctx, AIRCRAFT[i].name, x + (right ? -8 : 8), y - 3, right ? "right" : "left");
+    }
     ctx.restore();
   }
 
@@ -316,6 +344,8 @@ export function mountFlightEnvelope(canvas, options = {}) {
     },
     draw(ctx, st) {
       if (plot.w <= 10) layout(st);
+      // Keep every name off the aircraft markers as well as off each other.
+      placed = AIRCRAFT.map((ac) => ({ left: mx(ac.mach) - 5, right: mx(ac.mach) + 5, top: my(ac.alt) - 5, bottom: my(ac.alt) + 5 }));
       drawGrid(ctx);
       drawEnvelope(ctx);
       drawProbe(ctx);

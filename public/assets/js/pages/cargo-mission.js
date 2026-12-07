@@ -38,7 +38,7 @@ function render(){
  $('[data-cargo]').value=state.manifest.baggage.mass;$('[data-cargo]').disabled=!unlocked;$('[data-cargo-value]').textContent=`${state.manifest.baggage.mass} kg`;
  $('[data-mass]').textContent=`${l.mass.toFixed(0)} kg`;$('[data-cg]').textContent=`${l.cg.toFixed(3)} m`;$('[data-payload]').textContent=`${l.payload.toFixed(0)} kg`;
  $('[data-cg-marker]').style.left=`${Math.max(0,Math.min(100,(l.cg-1.8)/1.6*100))}%`;
- $('[data-load-markers]').innerHTML=l.rows.map((row,i)=>`<span class="manifest-load ${row.arm>4?'is-aft':row.arm<2?'is-front':''}" style="left:${row.arm/6*100}%;top:${i*38}px">${names[row.id]} · ${row.mass} kg · ${row.arm.toFixed(1)} m</span>`).join('');
+ $('[data-load-markers]').innerHTML=l.rows.map((row,i)=>`<span class="manifest-load ${row.arm>4?'is-aft':row.arm<2?'is-front':''}" style="left:${row.arm/6*100}%;top:${i*62}px">${names[row.id]} · ${row.mass} kg · ${row.arm.toFixed(1)} m</span>`).join('');
  $('[data-loading-status]').textContent=l.passed?'Loading checks passed.':l.faults.map(f=>faultText[f]).join(' ');
  $('[data-handoff]').textContent=`This runway attempt uses ${l.mass.toFixed(0)} kg from your manifest: 700 kg empty aircraft + 80 kg pilot + 80 kg passenger + ${state.manifest.baggage.mass} kg cargo + 80 kg fuel. No separate mass setting.`;
  $('[data-run]').disabled=!unlocked||!l.passed;

@@ -24,7 +24,7 @@ export function mountVnDiagram(canvas, options = {}) {
       x: 44,
       y: 14,
       w: Math.max(10, stage.width - 60),
-      h: Math.max(10, stage.height - 34),
+      h: Math.max(10, stage.height - 14 - 44),
     };
   }
 
@@ -33,7 +33,7 @@ export function mountVnDiagram(canvas, options = {}) {
 
   function drawGrid(ctx) {
     ctx.save();
-    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
     ctx.strokeStyle = "rgba(200, 214, 232, 0.08)";
     for (let n = N_MIN; n <= N_MAX; n += 2) {
       const y = py(n);
@@ -55,7 +55,7 @@ export function mountVnDiagram(canvas, options = {}) {
       ctx.fillStyle = "rgba(160, 180, 210, 0.7)";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(String(v), x, plot.y + plot.h + 4);
+      ctx.fillText(String(v), x, plot.y + plot.h + 5);
     }
     // n=0 and n=1 axes
     ctx.strokeStyle = "rgba(150, 175, 210, 0.3)";
@@ -76,7 +76,7 @@ export function mountVnDiagram(canvas, options = {}) {
     ctx.textBaseline = "top";
     ctx.fillText("n", 4, plot.y);
     ctx.textAlign = "right";
-    ctx.fillText("V (kt, equivalent)", plot.x + plot.w, plot.y + plot.h + 16);
+    ctx.fillText("V (kt, equivalent)", plot.x + plot.w, plot.y + plot.h + 23);
     ctx.restore();
   }
 
@@ -140,11 +140,19 @@ export function mountVnDiagram(canvas, options = {}) {
     ctx.lineTo(x, y);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.fillStyle = "rgba(255, 220, 160, 0.95)";
-    ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText(`corner speed  ${env.vA.toFixed(0)} kt`, x + 8, y - 4);
+    const cornerText = `corner speed ${env.vA.toFixed(0)} kt`;
+    // Keep the words on the canvas: flip to the left of the marker when the
+    // right side has no room.
+    if (x + 8 + ctx.measureText(cornerText).width > plot.x + plot.w) {
+      ctx.textAlign = "right";
+      ctx.fillText(cornerText, x - 8, y - 6);
+    } else {
+      ctx.textAlign = "left";
+      ctx.fillText(cornerText, x + 8, y - 6);
+    }
     ctx.restore();
   }
 

@@ -41,7 +41,7 @@ export function mountAtmosphereColumn(canvas, options = {}) {
       x: 46,
       y: 14,
       w: Math.max(10, stage.width - 60),
-      h: Math.max(10, stage.height - 44),
+      h: Math.max(10, stage.height - 48),
     };
   }
 
@@ -69,7 +69,7 @@ export function mountAtmosphereColumn(canvas, options = {}) {
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
     ctx.fillStyle = colour;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
@@ -79,7 +79,9 @@ export function mountAtmosphereColumn(canvas, options = {}) {
 
   function drawLayers(ctx) {
     ctx.save();
-    ctx.font = '500 8px "JetBrains Mono", monospace';
+    // The layer names and temperature trends are in the paragraph beside the
+    // chart and in the layer readout, so only the bands and their boundaries
+    // are drawn here: notes at 14 px would sit on top of the marker labels.
     let prevTop = 0;
     for (const [i, layer] of LAYERS.entries()) {
       const yTop = py(layer.top);
@@ -96,10 +98,6 @@ export function mountAtmosphereColumn(canvas, options = {}) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = "rgba(170, 192, 224, 0.7)";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "top";
-      ctx.fillText(layer.note, plot.x + plot.w - 4, yTop + 3);
       prevTop = layer.top;
     }
     ctx.restore();
@@ -107,7 +105,7 @@ export function mountAtmosphereColumn(canvas, options = {}) {
 
   function drawAxis(ctx) {
     ctx.save();
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.strokeStyle = "rgba(150, 175, 210, 0.15)";
     for (let km = 0; km <= 32; km += 8) {
       const y = py(km * 1000);
@@ -123,25 +121,36 @@ export function mountAtmosphereColumn(canvas, options = {}) {
     ctx.fillStyle = "rgba(140, 160, 190, 0.8)";
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillText("km", 6, plot.y);
-    ctx.fillText("fraction of sea-level value", plot.x, plot.y + plot.h + 8);
+    ctx.fillText("km", 4, plot.y - 12);
+    ctx.fillText("fraction of sea-level value", plot.x, plot.y + plot.h + 10);
     ctx.restore();
   }
 
   function drawMarks(ctx) {
     ctx.save();
-    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.textBaseline = "middle";
     for (const m of MARKS) {
       const y = py(m.alt);
+      // Sit just below the cursor line when it is on this mark, so the label
+      // does not run through the readout dots.
+      const ly = Math.abs(y - py(smoothAlt)) < 12 ? py(smoothAlt) + 15 : y;
       ctx.strokeStyle = "rgba(255, 171, 94, 0.3)";
       ctx.beginPath();
       ctx.moveTo(plot.x, y + 0.5);
       ctx.lineTo(plot.x + 16, y + 0.5);
       ctx.stroke();
-      ctx.fillStyle = "rgba(255, 190, 140, 0.65)";
+      // A dark edge keeps the words readable where a curve runs behind them.
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(7, 9, 16, 0.85)";
       ctx.textAlign = "left";
-      ctx.fillText(m.label, plot.x + 20, y);
+      ctx.strokeText(m.label, plot.x + 20, ly);
+      ctx.restore();
+      ctx.fillStyle = "rgba(255, 190, 140, 0.8)";
+      ctx.textAlign = "left";
+      ctx.fillText(m.label, plot.x + 20, ly);
     }
     ctx.restore();
   }

@@ -1,5 +1,5 @@
 {
-  "note": "One entry per page of each wing, in the order the wing menu lists them (tools/nav-check.mjs checks the two agree). Group labels are the same as the menu's. Read by components/wing-map.js to draw the page lists on the two wing index pages. `span` is how many of 12 columns a region takes on a wide screen. `vehicles` are the ids of the vehicle dashboards (assets/data/vehicles/) that a page belongs to; tools/vehicles-check.mjs reads them.",
+  "note": "One entry per page of each wing, in the order the wing menu lists them (tools/nav-check.mjs checks the two agree). Group labels and their order are the same as the menu's, wing by wing. Read by components/wing-map.js to draw the page lists on the two wing index pages. `span` is how many of 12 columns a region takes on a wide screen. `vehicles` are the ids of the vehicle dashboards (assets/data/vehicles/) that a page belongs to; tools/vehicles-check.mjs reads them.",
   "kinds": {
     "room": "Read",
     "exhibit": "Try it",
@@ -12,16 +12,22 @@
       "title": "Space Lab",
       "groups": [
         {
-          "id": "read",
-          "label": "Read and learn",
-          "note": "Nothing to press. Start at the top: the first pages are the shortest.",
+          "id": "sky",
+          "label": "Earth, sky and Moon",
+          "note": "Nothing to press. Short pages about what you can see and feel from Earth. Start at the top.",
+          "span": 6
+        },
+        {
+          "id": "craft",
+          "label": "Rockets and spacecraft",
+          "note": "How rockets, spacecraft and stations work, how to spot the station from the ground, and the first Moon landing. Most pages are for reading; the Rockets page has a launch to fly.",
           "span": 6
         },
         {
           "id": "play",
           "label": "Play and try",
           "note": "Change a number or press a button and see what happens. The first ones are the easiest.",
-          "span": 6
+          "span": 12
         }
       ],
       "pages": [
@@ -29,15 +35,7 @@
           "title": "Space words",
           "href": "/space-lab/words.html",
           "desc": "What every space word on this site means, A to Z, in a sentence or two.",
-          "group": "read",
-          "kind": "room",
-          "vehicles": []
-        },
-        {
-          "title": "How rockets work",
-          "href": "/space-lab/how-rockets-work.html",
-          "desc": "Six short steps from the first push to coming home. Nothing to press.",
-          "group": "read",
+          "group": "sky",
           "kind": "room",
           "vehicles": []
         },
@@ -45,7 +43,23 @@
           "title": "Where does space begin?",
           "href": "/space-lab/where-space-begins.html",
           "desc": "How high is space? A ladder from the ground up, and why 100 km is the line.",
-          "group": "read",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "What is a shooting star?",
+          "href": "/space-lab/shooting-stars.html",
+          "desc": "A shooting star is not a star. It is a small space rock glowing as it speeds through our air.",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "What are the northern lights?",
+          "href": "/space-lab/northern-lights.html",
+          "desc": "Particles from the Sun hit gases high in our air near the poles, and the gases glow. Here is how.",
+          "group": "sky",
           "kind": "room",
           "vehicles": []
         },
@@ -53,15 +67,39 @@
           "title": "Why do astronauts float?",
           "href": "/space-lab/why-astronauts-float.html",
           "desc": "Astronauts are not weightless. They float because they are falling and keep missing the ground.",
-          "group": "read",
+          "group": "sky",
           "kind": "room",
           "vehicles": []
         },
         {
-          "title": "See the space station",
-          "href": "/space-lab/spot-the-station.html",
-          "desc": "How to watch the space station cross the evening sky with your own eyes.",
-          "group": "read",
+          "title": "Why does the Moon change shape?",
+          "href": "/space-lab/moon-phases.html",
+          "desc": "The Moon makes no light of its own. We see more or less of its sunlit half as it goes round Earth.",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why is the sky blue, and space black?",
+          "href": "/space-lab/sky-colour.html",
+          "desc": "Sunlight has every colour in it. Air scatters blue the most, and the Moon has no air to do it.",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do we have seasons?",
+          "href": "/space-lab/seasons.html",
+          "desc": "Earth's axis is tilted. When your half leans toward the Sun, sunlight is more direct and days are longer.",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "How rockets work",
+          "href": "/space-lab/how-rockets-work.html",
+          "desc": "Six short steps from the first push to coming home. Nothing to press.",
+          "group": "craft",
           "kind": "room",
           "vehicles": []
         },
@@ -69,7 +107,7 @@
           "title": "Apollo 11 in plain words",
           "href": "/space-lab/apollo-11-story.html",
           "desc": "The first Moon landing in six short steps, told in order.",
-          "group": "read",
+          "group": "craft",
           "kind": "room",
           "vehicles": [
             "saturn-v"
@@ -79,7 +117,7 @@
           "title": "Spacecraft",
           "href": "/space-lab/spacecraft.html",
           "desc": "How a spacecraft stays warm, powered and pointing the right way.",
-          "group": "read",
+          "group": "craft",
           "kind": "room",
           "vehicles": []
         },
@@ -87,20 +125,40 @@
           "title": "Space Stations",
           "href": "/space-lab/space-stations.html",
           "desc": "What it is like to live in orbit for months, and what keeps people alive.",
-          "group": "read",
+          "group": "craft",
           "kind": "room",
           "vehicles": [
             "iss"
           ]
         },
         {
+          "title": "See the space station",
+          "href": "/space-lab/spot-the-station.html",
+          "desc": "How to watch the space station cross the evening sky with your own eyes.",
+          "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
           "title": "Planetary Missions",
           "href": "/space-lab/planetary-missions.html",
           "desc": "Rovers, landers and probes, and why trips to other planets take so long.",
-          "group": "read",
+          "group": "craft",
           "kind": "room",
           "vehicles": [
             "voyager-mars"
+          ]
+        },
+        {
+          "title": "Rockets",
+          "href": "/space-lab/rockets.html",
+          "desc": "Build a rocket from stages and engines, fly it, and see if it reaches orbit.",
+          "group": "craft",
+          "kind": "exhibit",
+          "vehicles": [
+            "saturn-v",
+            "space-shuttle",
+            "falcon9-dragon"
           ]
         },
         {
@@ -181,18 +239,6 @@
           "vehicles": [
             "cubesat"
           ]
-        },
-        {
-          "title": "Rockets",
-          "href": "/space-lab/rockets.html",
-          "desc": "Build a rocket from stages and engines, fly it, and see if it reaches orbit.",
-          "group": "play",
-          "kind": "exhibit",
-          "vehicles": [
-            "saturn-v",
-            "space-shuttle",
-            "falcon9-dragon"
-          ]
         }
       ]
     },
@@ -200,16 +246,22 @@
       "title": "Flight Lab",
       "groups": [
         {
-          "id": "read",
-          "label": "Read and learn",
-          "note": "Nothing to press. Start at the top: the first pages are the shortest.",
+          "id": "plain",
+          "label": "Flying in plain words",
+          "note": "Nothing to press. Short answers to questions people ask on a plane. Start at the top.",
+          "span": 6
+        },
+        {
+          "id": "kinds",
+          "label": "Kinds of aircraft",
+          "note": "Nothing to press. Airliners, business jets, fighters and helicopters, and the systems inside them.",
           "span": 6
         },
         {
           "id": "play",
           "label": "Play and try",
           "note": "Change a number or press a button and see what happens. The first ones are the easiest.",
-          "span": 6
+          "span": 12
         },
         {
           "id": "3d",
@@ -223,7 +275,15 @@
           "title": "How a plane stays up",
           "href": "/flight-lab/how-planes-fly.html",
           "desc": "Six short steps from the four forces to landing slowly. Nothing to press.",
-          "group": "read",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do planes take off into the wind?",
+          "href": "/flight-lab/into-the-wind.html",
+          "desc": "Why a headwind shortens the run on take-off and landing, and why runways are numbered by compass direction.",
+          "group": "plain",
           "kind": "room",
           "vehicles": []
         },
@@ -231,7 +291,39 @@
           "title": "Why do planes leave white trails?",
           "href": "/flight-lab/white-trails.html",
           "desc": "Why high planes leave white lines: ice crystals, cold air and damp air, in four short steps.",
-          "group": "read",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do your ears pop on a plane?",
+          "href": "/flight-lab/ears-pop.html",
+          "desc": "Why ears block and then pop when a plane climbs or lands, and what helps, in five short steps.",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "Why do planes get bumpy?",
+          "href": "/flight-lab/turbulence.html",
+          "desc": "Why a plane shakes or drops a little: air moving unevenly, where it comes from, and why a seat belt matters, in five short steps.",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "What is a plane's black box?",
+          "href": "/flight-lab/black-box.html",
+          "desc": "The two flight recorders: what each keeps, where they sit, how they are found, and who reads them, in five steps.",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "How can a plane land in fog?",
+          "href": "/flight-lab/landing-in-fog.html",
+          "desc": "How a plane is guided down to a runway it cannot see: the left-right and up-down radio guides, in five steps.",
+          "group": "plain",
           "kind": "room",
           "vehicles": []
         },
@@ -239,7 +331,7 @@
           "title": "Commercial Aircraft",
           "href": "/flight-lab/commercial-aircraft.html",
           "desc": "The Airbus and Boeing rivalry, and what it did to the planes you fly in.",
-          "group": "read",
+          "group": "kinds",
           "kind": "room",
           "vehicles": [
             "b777-300er"
@@ -249,7 +341,7 @@
           "title": "Private Aviation",
           "href": "/flight-lab/private-aviation.html",
           "desc": "Small planes and business jets, and why some fly above the airline traffic.",
-          "group": "read",
+          "group": "kinds",
           "kind": "room",
           "vehicles": [
             "private-ga"
@@ -259,40 +351,40 @@
           "title": "Military Aircraft",
           "href": "/flight-lab/military-aircraft.html",
           "desc": "Ideas air forces tried first, like the Me 262, Bell X-1 and F-117, before airliners got them.",
-          "group": "read",
+          "group": "kinds",
           "kind": "room",
           "vehicles": [
             "su-35"
-          ]
-        },
-        {
-          "title": "Aircraft Systems",
-          "href": "/flight-lab/aircraft-systems.html",
-          "desc": "Fuel, hydraulics, electricity and air: the parts of a plane you never see.",
-          "group": "read",
-          "kind": "room",
-          "vehicles": [
-            "b777-300er"
-          ]
-        },
-        {
-          "title": "Helicopter Aerodynamics",
-          "href": "/flight-lab/helicopter-aerodynamics.html",
-          "desc": "How a spinning rotor lifts a helicopter, and what the pilot's controls do to it.",
-          "group": "read",
-          "kind": "room",
-          "vehicles": [
-            "merlin-mk2"
           ]
         },
         {
           "title": "What Makes a Fighter Different",
           "href": "/flight-lab/fighter-aircraft.html",
           "desc": "Why a fighter climbs and turns so hard: strong engines, afterburners and steerable exhaust.",
-          "group": "read",
+          "group": "kinds",
           "kind": "room",
           "vehicles": [
             "su-35"
+          ]
+        },
+        {
+          "title": "Helicopter Aerodynamics",
+          "href": "/flight-lab/helicopter-aerodynamics.html",
+          "desc": "How a spinning rotor lifts a helicopter, and what the pilot's controls do to it.",
+          "group": "kinds",
+          "kind": "room",
+          "vehicles": [
+            "merlin-mk2"
+          ]
+        },
+        {
+          "title": "Aircraft Systems",
+          "href": "/flight-lab/aircraft-systems.html",
+          "desc": "Fuel, hydraulics, electricity and air: the parts of a plane you never see.",
+          "group": "kinds",
+          "kind": "room",
+          "vehicles": [
+            "b777-300er"
           ]
         },
         {

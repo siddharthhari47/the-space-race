@@ -94,7 +94,7 @@ export function mountFindPlanet(canvas, options = {}) {
     W = stage.width;
     H = stage.height;
     narrow = W < 520;
-    fontPx = narrow ? 10 : 11;
+    fontPx = 14; // CSS px, never below 14 on any screen (the canvas is drawn 1:1)
   }
 
   /* ---------- Labels ---------- */
@@ -123,6 +123,8 @@ export function mountFindPlanet(canvas, options = {}) {
     ctx.font = `500 ${size}px "JetBrains Mono", monospace`;
     ctx.textAlign = align;
     ctx.textBaseline = base;
+    // A list is tried longest first and the first that fits the canvas is drawn.
+    if (Array.isArray(str)) str = str.find((c) => ctx.measureText(c).width <= W - 8) || str[str.length - 1];
     const w = ctx.measureText(str).width;
     const offset = align === "center" ? w / 2 : align === "right" ? w : 0;
     let left = x - offset;
@@ -205,7 +207,7 @@ export function mountFindPlanet(canvas, options = {}) {
     ctx.stroke();
     ctx.restore();
 
-    text(ctx, "The Sun, with Jupiter and Earth in front", 10, 14, { color: COLOR.label, size: fontPx + 1 });
+    text(ctx, ["The Sun, with Jupiter and Earth in front", "The Sun, with Jupiter and Earth", "Sun, Jupiter and Earth"], 10, 14, { color: COLOR.label, size: fontPx + 1 });
     const below = cy + rs + fontPx + 8;
     text(ctx, "Jupiter", jx, below, { align: "center" });
     text(ctx, "Earth", ex, below, { align: "center" });
@@ -473,7 +475,7 @@ export function mountFindPlanet(canvas, options = {}) {
     text(ctx, "days", strip.right, strip.bottom + 6 + fontPx + 4, { color: COLOR.dim, align: "right", base: "top", avoid: false });
 
     // Folded plot.
-    const top = strip.bottom + (narrow ? 58 : 60);
+    const top = strip.bottom + (narrow ? 80 : 82);
     const box = { left, right: W - 12, top, bottom: H - (narrow ? 40 : 42) };
     const [y0, y1] = s.yRange;
     const win = F.window;

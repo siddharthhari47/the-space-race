@@ -34,16 +34,17 @@ export function mountGroundTrack(canvas, options = {}) {
   const getState = options.getState || (() => ({ altKm: 408, incDeg: 51.6 }));
 
   let plot = { x: 0, y: 0, w: 0, h: 0 };
+  let bandBox = null;
   let track = [];
   let lastKey = "";
   let phase = 0;
   let smoothInc = 51.6;
 
   function layout(stage) {
-    const padL = 30;
-    const padR = 10;
-    const padT = 10;
-    const padB = 20;
+    const padL = 38; // room for "+90" at 14 CSS px
+    const padR = 12;
+    const padT = 12;
+    const padB = 28; // 14 px tick numbers
     plot = {
       x: padL,
       y: padT,
@@ -64,7 +65,7 @@ export function mountGroundTrack(canvas, options = {}) {
 
   function drawGrid(ctx) {
     ctx.save();
-    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
     ctx.lineWidth = 1;
 
     for (let lat = -90; lat <= 90; lat += 30) {
@@ -90,7 +91,7 @@ export function mountGroundTrack(canvas, options = {}) {
       ctx.fillStyle = "rgba(150, 170, 200, 0.6)";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(String(lon), x, plot.y + plot.h + 4);
+      ctx.fillText(String(lon), x, plot.y + plot.h + 5);
     }
     ctx.restore();
   }
@@ -116,11 +117,16 @@ export function mountGroundTrack(canvas, options = {}) {
     }
     ctx.setLineDash([]);
 
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.fillStyle = "rgba(255, 190, 130, 0.85)";
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText(`never above ${maxLat.toFixed(1)}°`, plot.x + 6, py(maxLat) - 3);
+    // Shorter on a phone, where the full wording would take the room the launch-site names need.
+    const bandText = plot.w < 420 ? `max ${maxLat.toFixed(1)}°` : `never above ${maxLat.toFixed(1)}°`;
+    const bandY = Math.max(py(maxLat) - 3, plot.y + 16);
+    ctx.fillText(bandText, plot.x + 6, bandY);
+    // Remembered so the launch-site names keep clear of it.
+    bandBox = { left: plot.x + 6, right: plot.x + 6 + ctx.measureText(bandText).width, top: bandY - 16, bottom: bandY + 2 };
     ctx.restore();
   }
 
@@ -171,7 +177,13 @@ export function mountGroundTrack(canvas, options = {}) {
 
   function drawSites(ctx) {
     ctx.save();
-    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
+    ctx.textBaseline = "middle";
+    // Names are 14 CSS px, so on a phone they would land on top of each
+    // other. Try right of the marker, then left, then nudge up and down
+    // until a spot is free.
+    const placed = bandBox ? [bandBox] : [];
+    const hits = (b) => placed.some((q) => b.left < q.right && b.right > q.left && b.top < q.bottom && b.bottom > q.top);
     for (const s of LAUNCH_SITES) {
       const x = px(s.lon);
       const y = py(s.lat);
@@ -183,10 +195,41 @@ export function mountGroundTrack(canvas, options = {}) {
       ctx.lineTo(x - 3.2, y);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "rgba(230, 210, 180, 0.7)";
-      ctx.textAlign = x > plot.x + plot.w * 0.8 ? "right" : "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(s.name, x + (x > plot.x + plot.w * 0.8 ? -6 : 6), y);
+      placed.push({ left: x - 4, right: x + 4, top: y - 4, bottom: y + 4 });
+    }
+    for (const s of LAUNCH_SITES) {
+      const x = px(s.lon);
+      const y = py(s.lat);
+      // "Cape Canaveral" is too long to sit beside its marker on a phone.
+      const name = plot.w < 420 && s.name === "Cape Canaveral" ? "Canaveral" : s.name;
+      const w = ctx.measureText(name).width;
+      // On a phone Kourou goes left of its marker, which leaves the room to the right of it
+      // for Sriharikota's name to sit beside its own marker.
+      const preferLeft = x + 6 + w > plot.x + plot.w || (plot.w < 420 && s.name === "Kourou");
+      let spot = null;
+      // On a phone a name that cannot sit beside its marker is left off: the sites are
+      // all listed with their notes in the table under the chart, and a name floating
+      // away from its diamond reads as belonging to empty space.
+      const nearOnly = plot.w < 420;
+      for (const dy of nearOnly ? [0, -3, 3, -6, 6] : [0, -3, 3, -6, 6, -15, 15, -30, 30, -45, 45, -60, 60]) {
+        for (const side of preferLeft ? [-1, 1] : [1, -1]) {
+          const left = side > 0 ? x + 6 : x - 6 - w;
+          if (left < plot.x + 2 || left + w > plot.x + plot.w + 10) continue;
+          if (y + dy - 8 < plot.y - 4 || y + dy + 8 > plot.y + plot.h + 4) continue;
+          const b = { left, right: left + w, top: y + dy - 7, bottom: y + dy + 7 };
+          if (!hits(b)) { spot = { b, side, dy }; break; }
+        }
+        if (spot) break;
+      }
+      if (!spot && nearOnly) continue;
+      if (!spot) {
+        const left = preferLeft ? x - 6 - w : x + 6;
+        spot = { b: { left, right: left + w, top: y - 8, bottom: y + 8 }, side: preferLeft ? -1 : 1, dy: 0 };
+      }
+      placed.push(spot.b);
+      ctx.fillStyle = "rgba(240, 222, 192, 0.9)";
+      ctx.textAlign = "left";
+      ctx.fillText(name, spot.b.left, y + spot.dy);
     }
     ctx.restore();
   }

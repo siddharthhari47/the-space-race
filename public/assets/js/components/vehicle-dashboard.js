@@ -22,7 +22,7 @@
 // renderDashboard and renderAtlas are pure functions with no DOM in them, so
 // the check can run them under plain Node.
 
-import { renderGeoMap } from "./geo-map.js";
+import { renderGeoMap, fitGeoMapText } from "./geo-map.js";
 import { markVisited } from "./visited-dots.js";
 
 const BASE = "/assets/data/vehicles/";
@@ -188,12 +188,17 @@ function load(url) {
 
 if (typeof customElements !== "undefined") {
   class VehicleDashboard extends HTMLElement {
+    disconnectedCallback() {
+      if (this._ro) this._ro.disconnect();
+    }
     connectedCallback() {
       const id = this.getAttribute("data-id");
       this.setAttribute("aria-busy", "true");
       Promise.all([load(`${BASE}${id}.json`), load(`${BASE}index.json`)])
         .then(([vehicle, index]) => {
           this.innerHTML = renderDashboard(vehicle, index);
+          if (this._ro) this._ro.disconnect();
+          this._ro = fitGeoMapText(this);
           markVisited(this);
         })
         .catch((err) => {

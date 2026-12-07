@@ -103,7 +103,7 @@ export function mountIssDay(canvas, options = {}) {
     W = s.width;
     H = s.height;
     narrow = W < 520;
-    fontPx = narrow ? 10 : 11;
+    fontPx = 14; // CSS px, never below 14 on any screen (the canvas is drawn 1:1)
   }
 
   /* ---------- Labels ----------
@@ -124,11 +124,13 @@ export function mountIssDay(canvas, options = {}) {
   }
 
   function text(ctx, str, x, y, {
-    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true, skip = false,
+    color = COLOR.label, align = "left", base = "middle", size = fontPx, avoid = true, skip = false, maxW = W - 8,
   } = {}) {
     ctx.font = `500 ${size}px "JetBrains Mono", monospace`;
     ctx.textAlign = align;
     ctx.textBaseline = base;
+    // A list is tried longest first; the first that fits within maxW is drawn.
+    if (Array.isArray(str)) str = str.find((c) => ctx.measureText(c).width <= maxW) || str[str.length - 1];
     const w = ctx.measureText(str).width;
     const offset = align === "center" ? w / 2 : align === "right" ? w : 0;
     let left = x - offset;
@@ -275,13 +277,13 @@ export function mountIssDay(canvas, options = {}) {
     // Words on the picture (outside the clip so they can sit on the edge).
     text(ctx, `${st.altKm} km up`, sx - 10, sy + 14, { align: "right" });
     // Only before the first throw: afterwards the path runs through this spot.
-    if (!st.run && !(st.marks && st.marks.length)) text(ctx, "thrown this way", sx + 32, sy + 12, { align: "left", color: COLOR.dim });
-    text(ctx, "EARTH, TRUE SCALE", Cx, Cy - 10, { align: "center", color: COLOR.dim, avoid: false });
-    text(ctx, `stop line ${st.stopKm} km up`, Cx, Cy - 10 + fontPx + 4, { align: "center", color: "rgba(255, 210, 122, 0.8)", avoid: false });
+    if (!st.run && !(st.marks && st.marks.length)) text(ctx, "thrown this way", sx + 6, sy + 32, { align: "left", color: COLOR.dim });
+    text(ctx, "EARTH, TRUE SCALE", Cx, Cy - 44, { align: "center", color: COLOR.dim, avoid: false });
+    text(ctx, `stop line ${st.stopKm} km up`, Cx, Cy - 44 + fontPx + 4, { align: "center", color: "rgba(255, 210, 122, 0.8)", avoid: false });
     modelTag(ctx);
 
     // The cabin.
-    const iw = narrow ? 132 : 176;
+    const iw = narrow ? 156 : 176;
     const ih = narrow ? 112 : 124;
     const ix = 6;
     // Bottom left, over the empty corner under the Earth: at the top it sat on the
@@ -294,13 +296,10 @@ export function mountIssDay(canvas, options = {}) {
     ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
     const going = !!(st.run && !st.run.done);
     const everThrown = !!(st.run || (st.marks && st.marks.length));
-    text(ctx, "inside the cabin", ix + 6, iy + 9, { size: fontPx - 1, color: COLOR.dim, avoid: false });
-    // While a throw is being drawn the cabin says what is going on: the craft
-    // is falling and nothing in the cabin is being pushed. Skipped on the first
-    // screen so it does not give the answer away before the visitor throws.
-    if (everThrown) {
-      text(ctx, going ? "falling now, still floating" : "falling = floating", ix + 6, iy + 21, { size: fontPx - 1, color: COLOR.orbits, avoid: false });
-    }
+    text(ctx, "inside the cabin", ix + 6, iy + 11, { size: fontPx, color: COLOR.dim, avoid: false });
+    // The cabin used to carry "falling = floating" in words here. At 14 px it
+    // no longer fits the box, and the same sentence is in the readout under
+    // the picture, so the box keeps only its name.
     // Astronaut and apple drift together: the same offset, every frame. That
     // they never move apart is the whole picture.
     const bx = Math.sin(time * 0.7) * 5;
@@ -380,9 +379,6 @@ export function mountIssDay(canvas, options = {}) {
     if (everThrown) {
       arrow(gx - 8, gLen, "rgba(150, 168, 196, 0.6)");
       arrow(gx + 6, gLen * st.gFrac, COLOR.sun);
-      text(ctx, `pull ${Math.round(st.gFrac * 100)}% of ground`, ix + 6, iy + ih - 8, { size: fontPx - 1, color: COLOR.sun, avoid: false });
-    } else {
-      text(ctx, "pull: throw to find out", ix + 6, iy + ih - 8, { size: fontPx - 1, color: COLOR.dim, avoid: false });
     }
 
     // The speed strip.
@@ -540,7 +536,7 @@ export function mountIssDay(canvas, options = {}) {
       ctx.beginPath();
       ctx.arc(Cx, Cy, ro, -st.nightHalf, st.nightHalf);
       ctx.stroke();
-      text(ctx, "night", Cx + ro + 6, Cy - 12, { color: "#8fa4d8", avoid: false, size: fontPx - 1 });
+      text(ctx, "night", Cx + ro + 6, Cy - 12, { color: "#8fa4d8", avoid: false, size: fontPx });
     }
 
     // The Earth.
@@ -603,7 +599,9 @@ export function mountIssDay(canvas, options = {}) {
     text(ctx, `${clock(st.t)} GMT`, Cx, Cy - fontPx * 0.7, { align: "center", color: "#f4f7ff", avoid: false, size: fontPx + 2 });
     text(ctx, `sunrises ${st.riseCount}`, Cx, Cy + fontPx * 0.9, { align: "center", color: COLOR.sun, avoid: false });
     text(ctx, st.inShadow ? "in shadow" : "in sunlight", Cx, Cy + fontPx * 2.5, { align: "center", color: st.inShadow ? "#8fa4d8" : "#fff3c2", avoid: false });
-    text(ctx, `Sun ${Math.round(st.betaDeg)}° off the plane`, 10, 10, { color: COLOR.dim, avoid: false });
+    const beta = Math.round(st.betaDeg);
+    // The hour labels run along the top, so the note stays left of the middle on a phone.
+    text(ctx, [`Sun ${beta}° off the plane`, `Sun ${beta}° off plane`, `Sun ${beta}° off`], 10, 10, { color: COLOR.dim, avoid: false, maxW: Cx - 24 });
     if (st.glow > 0) text(ctx, "SUNRISE!", Cx, Cy + fontPx * 4.1, { align: "center", color: COLOR.sun, avoid: false, size: fontPx + 2 });
     modelTag(ctx, 10);
   }
@@ -762,7 +760,7 @@ export function mountIssDay(canvas, options = {}) {
     };
     for (const [az, lab] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) {
       const [lx, ly] = S(az, -9);
-      text(ctx, lab, lx, ly, { align: "center", color: COLOR.dim, avoid: false, size: fontPx - 1 });
+      text(ctx, lab, lx, ly, { align: "center", color: COLOR.dim, avoid: false, size: fontPx });
     }
     // The selected pass across the sky: green where it counts as visible.
     if (st.sky.length > 1) {
@@ -866,7 +864,7 @@ export function mountIssDay(canvas, options = {}) {
     ctx.lineTo(tx2(st.t), barTop + barH + 4);
     ctx.stroke();
     for (const h of [0, 6, 12, 18, 24]) {
-      text(ctx, h === 24 ? "24" : String(h).padStart(2, "0"), tx2(h * 3600), barTop + barH + 9, { align: "center", color: COLOR.dim, avoid: false, size: fontPx - 1 });
+      text(ctx, h === 24 ? "24" : String(h).padStart(2, "0"), tx2(h * 3600), barTop + barH + 9, { align: "center", color: COLOR.dim, avoid: false, size: fontPx });
     }
   }
 

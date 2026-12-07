@@ -115,14 +115,14 @@ body.vd-page[data-world] .back-link {
 
 .vd-unit {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--type-dim);
 }
 
 .vd-note {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--type-dim);
 }
@@ -198,7 +198,7 @@ body.vd-page[data-world] .back-link {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--type);
 }
@@ -374,11 +374,10 @@ body.vd-page[data-world] .back-link {
 
 .gm-point text {
   font-family: var(--font-mono);
-  /* The SVG is drawn 720 units wide and shown about 330 px wide on a phone, so
-     12 units come out near 5 px, too small to read. 22 units is about 10 px at
-     375 px wide; the desktop size above 40rem stays at 12 because there the
-     map is wider than 720 px and 12 units is already about 15 px. */
-  font-size: 24px;
+  /* The map is drawn 720 units wide, so geo-map.js sets --gm-font to the number
+     of units that make 14 CSS px at the width it is shown at. 32 units is the
+     phone-width fallback before that runs. */
+  font-size: var(--gm-font, 32px);
   fill: var(--type-hi);
   paint-order: stroke;
   stroke: var(--ink-void);
@@ -391,7 +390,7 @@ body.vd-page[data-world] .back-link {
   padding: 0;
   display: grid;
   gap: 0.35rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--type);
 }
 
@@ -415,16 +414,11 @@ body.vd-page[data-world] .back-link {
 .gm-cap {
   margin: 0.6rem 0 0;
   max-width: 44rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--type-dim);
 }
 
-@media (min-width: 40rem) {
-  .gm-point text {
-    font-size: 14px;
-  }
-}
 
 /* "See it in 3D": sits after the dashboard, outside the element the script
    redraws, so it is still there if the data fails to load. */

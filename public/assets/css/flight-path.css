@@ -1,1 +1,15 @@
-.flight-path{margin:2rem auto;padding-block:2rem;border-block:1px solid #30435b}.flight-path h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem}.flight-path p{color:#bccbde;max-width:75ch}.flight-path ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.flight-path a{display:block;height:100%;box-sizing:border-box;padding:1.1rem;border:1px solid #30435b;border-radius:10px;text-decoration:none;background:#101b2c;color:#f1f5fc}.flight-path a[aria-current=page]{border-color:#68d6c1}.flight-path a:hover{background:#1c3048}.flight-path a:focus-visible{outline:3px solid #ffc26d;outline-offset:4px}.flight-path span{display:block;font-size:.8rem;color:#b5c6db;margin-top:.5rem}.flight-path strong{font-size:1rem}.flight-path [data-mission-entry]{margin-top:1rem;height:auto;display:inline-block}@media(max-width:760px){.flight-path ol{grid-template-columns:1fr 1fr}}@media(max-width:420px){.flight-path ol{grid-template-columns:1fr}}
+.flight-path{margin:2rem auto;padding-block:2rem;border-block:1px solid #30435b}.flight-path h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem}.flight-path p{color:#bccbde;max-width:75ch}.flight-path ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.flight-path a{display:block;height:100%;box-sizing:border-box;padding:1.1rem;border:1px solid #30435b;border-radius:10px;text-decoration:none;background:#101b2c;color:#f1f5fc}.flight-path a[aria-current=page]{border-color:#68d6c1}.flight-path a:hover{background:#1c3048}.flight-path a:focus-visible{outline:3px solid #ffc26d;outline-offset:4px}.flight-path span{display:block;font-size:1rem;color:#b5c6db;margin-top:.5rem}.flight-path strong{font-size:1rem}@media(max-width:760px){.flight-path ol{grid-template-columns:1fr 1fr}}@media(max-width:420px){.flight-path ol{grid-template-columns:1fr}}
+
+/* Readability pass for the Flight Lab mission pages (5 Dec). Sid's 1 Dec rule: body text at 1rem or more,
+   every control at least 44 px tall. museum.css sets tags, panel notes and unit labels at 0.9rem, so they are
+   lifted here, and only on the pages that load this file. */
+body[data-world] main .back-link,body[data-world] main .tag,body[data-world] main .panel-note,body[data-world] main .panel-head,body[data-world] main .stage-caption,body[data-world] main .ctrl,body[data-world] main .ctrl-row-tight .ctrl,body[data-world] main .lab-control-unit,body[data-world] main .lab-control-scale,body[data-world] main .lab-readout-unit,body[data-world] main .callout-label,body[data-world] main .callout p,body[data-world] main callout-box a,body[data-world] main callout-box em,body[data-world] main .continue-explore a,body[data-world] main .continue-explore h2{font-size:1rem}
+main .plain-words{max-width:75ch}
+main .plain-words dl.gloss{margin:.5rem 0 0}
+main .plain-words dl.gloss dt{font-size:1rem}
+main .plain-words dl.gloss dd{font-size:1rem;color:#d3deec}
+main details>summary{min-height:44px;box-sizing:border-box;padding-block:.6rem;display:list-item}
+main input[type=range]{min-height:44px}
+main input[type=checkbox]{width:44px;height:44px;min-width:44px;min-height:44px;flex:none;margin:0}
+main select,main output{font-size:1rem}
+main select option{font-size:1rem}

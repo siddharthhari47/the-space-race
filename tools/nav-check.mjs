@@ -79,7 +79,8 @@ else ok(`top level: ${topLabels}`);
 if (NAV_ITEMS.length > 7) fail(`the menu has ${NAV_ITEMS.length} top-level items; the limit is 7`);
 // Every word on the bar is a real link, and a wing's list opens on click only.
 for (const i of NAV_ITEMS) if (!i.href || i.href === "#") fail(`top-level item ${i.id} has no page to go to`);
-for (const i of NAV_ITEMS) for (const g of i.groups || []) if (g.items.length > 10) fail(`${i.id}: group "${g.label}" has ${g.items.length} links; keep a group to 10 or fewer`);
+// Eight links is about the most a reader scans without losing their place; the limit was 10 until Phase 33.
+for (const i of NAV_ITEMS) for (const g of i.groups || []) if (g.items.length > 8) fail(`${i.id}: group "${g.label}" has ${g.items.length} links; keep a group to 8 or fewer`);
 {
   const css = fs.readFileSync(path.join(PUBLIC, "assets/css/style.css"), "utf8");
   if (/\.nav-item[^{,]*:hover[^{,]*\.nav-dropdown/.test(css)) fail("style.css opens a nav drop-down on :hover; lists must open on click or tap only");
@@ -133,7 +134,13 @@ for (const [wing, id] of Object.entries(wingToMenu)) {
   for (const h of inMap) if (!inMenu.has(h)) fail(`${h} is on the ${wing} map but not in the ${id} menu`);
   for (const h of inMenu) if (!inMap.has(h)) fail(`${h} is in the ${id} menu but not on the ${wing} map`);
 }
-// Each wing's menu groups and its wing-map groups carry the same names in the same order.
+// Each wing's menu groups and its wing-map groups carry the same names in the
+// same order. This used to demand that the two wings also share one set of
+// group names ("Read and learn" / "Play and try"). That is gone on purpose: a
+// wing's reading list outgrew 10 links (the limit is now 8), so each wing now splits it into its own
+// topic groups, and a name that fits Space ("Earth, sky and Moon") does not fit
+// Flight. The 8-link limit per group, menu == map per wing, and one listing
+// per page are all still enforced above and below.
 for (const [wing, id] of Object.entries(wingToMenu)) {
   const menuNames = (NAV_ITEMS.find((i) => i.id === id).groups || []).map((g) => g.label).join(" | ");
   const mapNames = wingMap.wings[wing].groups.map((g) => g.label).join(" | ");

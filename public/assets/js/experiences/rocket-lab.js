@@ -123,10 +123,12 @@ export function mountRocketLab(canvas, options = {}) {
     ctx.beginPath();
     ctx.arc(s.x, s.y, 5, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace'; // CSS px (ctx is dpr-scaled): never below 14
     ctx.fillStyle = "rgba(255, 230, 180, 0.9)";
     ctx.textAlign = "left";
-    ctx.fillText("staging", s.x + 8, s.y - 6);
+    const sepW = ctx.measureText("staging").width;
+    const sepX = Math.min(s.x + 8, ctx.canvas.clientWidth - 4 - sepW);
+    ctx.fillText("staging", Math.max(4, sepX), s.y - 8);
   }
 
   // The vehicle: a small triangle pointing along its velocity, with a plume
@@ -195,7 +197,7 @@ export function mountRocketLab(canvas, options = {}) {
       { alt: 2000000, label: "2,000 km" },
     ];
     ctx.save();
-    ctx.font = '500 9px "JetBrains Mono", monospace';
+    ctx.font = '500 14px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
     for (const ring of rings) {
       const rPx = (R_EARTH + ring.alt) * viewScale;
@@ -211,7 +213,7 @@ export function mountRocketLab(canvas, options = {}) {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = "rgba(160, 182, 214, 0.6)";
-      ctx.fillText(ring.label, cx, cy - rPx - 5);
+      ctx.fillText(ring.label, cx, Math.max(cy - rPx - 5, 16));
     }
     ctx.restore();
   }
@@ -240,10 +242,19 @@ export function mountRocketLab(canvas, options = {}) {
       drawEarth(ctx);
 
       if (!result) {
-        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.font = '500 14px "JetBrains Mono", monospace';
         ctx.fillStyle = "rgba(160, 180, 210, 0.75)";
         ctx.textAlign = "center";
-        ctx.fillText("VEHICLE ON PAD — PRESS LAUNCH", st.width / 2, st.height * 0.14);
+        // Two lines on a phone: the one-line version is wider than the canvas.
+        // Drawn on the Earth's disc, below the ring labels, which sit above it.
+        const msgY = Math.max(st.height * 0.14, cy - R_EARTH * viewScale + 34);
+        ctx.strokeStyle = "rgba(4, 6, 12, 0.8)";
+        ctx.lineWidth = 3;
+        ctx.lineJoin = "round";
+        ctx.strokeText("VEHICLE ON PAD", st.width / 2, msgY);
+        ctx.strokeText("PRESS LAUNCH", st.width / 2, msgY + 20);
+        ctx.fillText("VEHICLE ON PAD", st.width / 2, msgY);
+        ctx.fillText("PRESS LAUNCH", st.width / 2, msgY + 20);
         return;
       }
 

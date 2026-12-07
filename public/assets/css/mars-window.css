@@ -104,7 +104,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.4;
   padding: 0.8rem 0.95rem;
   min-height: 3rem;
@@ -131,7 +131,7 @@
 .mw-text {
   margin: 0;
   color: var(--type);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -152,7 +152,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -165,7 +165,7 @@
 
 .mw-skip {
   margin: 1rem 0 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .mw-table th.num,
@@ -192,11 +192,6 @@
 .mw-numbers[hidden] {
   display: none;
 }
-
-.mw-caption-link {
-  white-space: nowrap;
-}
-
 /* On a phone the stage is the page width, the panel sits straight under it,
    and the exhibit gives up its side padding to the .frame gutter alone. */
 @media (max-width: 880px) {
@@ -240,6 +235,6 @@
   }
 
   .stage-caption {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 }

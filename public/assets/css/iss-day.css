@@ -124,12 +124,12 @@
 .id-ask-hint {
   margin: 0;
   color: var(--type);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .id-ask-hint {
   color: var(--type-dim);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .id-options {
@@ -144,7 +144,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   min-height: 2.75rem;
   padding: 0.5rem 0.4rem;
   text-align: center;
@@ -186,7 +186,7 @@
 .id-text {
   margin: 0;
   color: var(--type);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -225,7 +225,7 @@
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--type-dim);
 }
 
@@ -252,7 +252,7 @@
   padding: 0;
   display: grid;
   gap: 0.35rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--type);
 }
 
@@ -282,7 +282,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .id-chip[data-visible="true"] {
@@ -296,7 +296,7 @@
 
 .id-skip {
   margin: 1rem 0 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 /* A text link, but a 44 px tall target on a phone. */
@@ -340,7 +340,7 @@
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--type-faint);
@@ -364,7 +364,7 @@
 .id-table-note {
   margin: 0.6rem 0 1.5rem;
   color: var(--type-faint);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -447,7 +447,7 @@
   .id-table td::before {
     content: attr(data-label) ": ";
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--type-faint);
@@ -477,6 +477,6 @@
   }
 
   .stage-caption {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 }

@@ -24,22 +24,38 @@ export const NAV_ITEMS = [
     label: "Space Lab",
     href: "/space-lab/index.html",
     groups: [
-      // Both wings use the same two group names, in the same order, and the wing pages
-      // (assets/data/wing-map.json) use them too. "Read and learn" is pages with
-      // nothing to press; "Play and try" is pages with controls. Each group is
-      // ordered from simplest to hardest. Vehicles is on the top bar, not here.
+      // Each wing has two reading groups, then "Play and try" (Flight Lab then
+      // adds "3D models"). The reading groups are named for their topic, and
+      // differ between the wings, because eight links was the most one list could
+      // hold before it stopped being easy to scan. The wing pages
+      // (assets/data/wing-map.json) use the same names in the same order, and
+      // tools/nav-check.mjs fails if they drift apart or if a group goes past 8
+      // links. Reading groups are mostly for reading (Rockets, in the second
+      // one, has a launch to fly); "Play and try" has controls. Each group is ordered from simplest to hardest. Vehicles is
+      // on the top bar, not here.
       {
-        label: "Read and learn",
+        label: "Earth, sky and Moon",
         items: [
           { label: "Space words", href: "/space-lab/words.html" },
-          { label: "How rockets work", href: "/space-lab/how-rockets-work.html" },
           { label: "Where does space begin?", href: "/space-lab/where-space-begins.html" },
+          { label: "What is a shooting star?", href: "/space-lab/shooting-stars.html" },
+          { label: "What are the northern lights?", href: "/space-lab/northern-lights.html" },
           { label: "Why do astronauts float?", href: "/space-lab/why-astronauts-float.html" },
-          { label: "See the space station", href: "/space-lab/spot-the-station.html" },
+          { label: "Why does the Moon change shape?", href: "/space-lab/moon-phases.html" },
+          { label: "Why is the sky blue, and space black?", href: "/space-lab/sky-colour.html" },
+          { label: "Why do we have seasons?", href: "/space-lab/seasons.html" },
+        ],
+      },
+      {
+        label: "Rockets and spacecraft",
+        items: [
+          { label: "How rockets work", href: "/space-lab/how-rockets-work.html" },
           { label: "Apollo 11 in plain words", href: "/space-lab/apollo-11-story.html" },
           { label: "Spacecraft", href: "/space-lab/spacecraft.html" },
           { label: "Space Stations", href: "/space-lab/space-stations.html" },
+          { label: "See the space station", href: "/space-lab/spot-the-station.html" },
           { label: "Planetary Missions", href: "/space-lab/planetary-missions.html" },
+          { label: "Rockets", href: "/space-lab/rockets.html" },
         ],
       },
       {
@@ -53,7 +69,6 @@ export const NAV_ITEMS = [
           { label: "Park a telescope at L2", href: "/space-lab/webb-l2.html" },
           { label: "Satellites", href: "/space-lab/satellites.html" },
           { label: "CubeSats", href: "/space-lab/cubesats.html" },
-          { label: "Rockets", href: "/space-lab/rockets.html" },
         ],
       },
     ],
@@ -64,16 +79,26 @@ export const NAV_ITEMS = [
     href: "/flight-lab/index.html",
     groups: [
       {
-        label: "Read and learn",
+        label: "Flying in plain words",
         items: [
           { label: "How a plane stays up", href: "/flight-lab/how-planes-fly.html" },
+          { label: "Why do planes take off into the wind?", href: "/flight-lab/into-the-wind.html" },
           { label: "Why do planes leave white trails?", href: "/flight-lab/white-trails.html" },
+          { label: "Why do your ears pop on a plane?", href: "/flight-lab/ears-pop.html" },
+          { label: "Why do planes get bumpy?", href: "/flight-lab/turbulence.html" },
+          { label: "What is a plane's black box?", href: "/flight-lab/black-box.html" },
+          { label: "How can a plane land in fog?", href: "/flight-lab/landing-in-fog.html" },
+        ],
+      },
+      {
+        label: "Kinds of aircraft",
+        items: [
           { label: "Commercial Aircraft", href: "/flight-lab/commercial-aircraft.html" },
           { label: "Private Aviation", href: "/flight-lab/private-aviation.html" },
           { label: "Military Aircraft", href: "/flight-lab/military-aircraft.html" },
-          { label: "Aircraft Systems", href: "/flight-lab/aircraft-systems.html" },
-          { label: "Helicopter Aerodynamics", href: "/flight-lab/helicopter-aerodynamics.html" },
           { label: "What Makes a Fighter Different", href: "/flight-lab/fighter-aircraft.html" },
+          { label: "Helicopter Aerodynamics", href: "/flight-lab/helicopter-aerodynamics.html" },
+          { label: "Aircraft Systems", href: "/flight-lab/aircraft-systems.html" },
         ],
       },
       {
