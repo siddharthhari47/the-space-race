@@ -34,6 +34,9 @@ export function mount(container) {
       .cb-meter-track { background: var(--bg-alt, #0a0e1c); border: 1px solid var(--border, #202a4a); border-radius: var(--radius-pill, 999px); height: 10px; overflow: hidden; }
       .cb-meter-fill { height: 100%; background: var(--accent, #5eead4); transition: width 0.2s ease, background 0.2s ease; }
       .cb-meter-fill.over { background: #f87171; }
+      /* Shadow DOM: the page-wide :focus-visible rule does not reach in here. */
+      button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--accent, #5eead4); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { .cb-meter-fill { transition: none; } }
       .cb-meter-value { display: block; font-size: 0.95rem; color: var(--text, #e8ecf5); margin-top: 0.3rem; }
       .cb-caption { color: var(--text, #e8ecf5); font-size: 0.95rem; margin: 0.8rem 0 0; }
     </style>

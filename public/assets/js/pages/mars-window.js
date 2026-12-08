@@ -378,7 +378,7 @@ function renderNumbers() {
     real:
       `Real flights are in the same range. Curiosity left on 26 November 2011 and landed on 6 August 2012, ${cDays} days. Perseverance left on 30 July 2020 and landed on 18 February 2021, ${pDays} days, covering about 471 million km. The half ellipse here is about ${nums.ellipse} million km long, so Perseverance flew a shorter, faster path.`,
     why:
-      `The model uses circles. Mars's real orbit is squashed enough that its distance from the Sun runs from 206.7 to 249.3 million km, and it is tilted 1.85° to Earth's, so a real window is not exactly this window. Missions also pay for speed. The Hohmann transfer is the minimum-energy path, and a faster trajectory that sweeps less than 180° around the Sun (JPL calls that Type I) shortens the trip by spending more propellant.`,
+      `The model uses circles. Mars's real orbit is squashed enough that its distance from the Sun runs from 206.7 to 249.3 million km, and it is tilted 1.85° to Earth's, so a real window is not exactly this window. JPL calls a path that carries the spacecraft less than 180° around the Sun Type I; the Hohmann half ellipse is the least-propellant path.`,
   };
   for (const [key, text] of Object.entries(copy)) {
     const el = $(`[data-copy="${key}"]`);

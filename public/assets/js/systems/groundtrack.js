@@ -97,11 +97,11 @@ export function groundTrack({ altKm, incDeg, raanDeg = 0, orbits = 3, samples = 
 
 /** Launch sites, with the latitude that sets their minimum easterly inclination. */
 export const LAUNCH_SITES = [
-  { name: "Kourou", lat: 5.2, lon: -52.8, note: "French Guiana. Closest to the equator of the major sites, which is why ESA launches geostationary payloads from here." },
-  { name: "Sriharikota", lat: 13.7, lon: 80.2, note: "India's launch site, on the east coast so spent stages fall into the Bay of Bengal." },
+  { name: "Kourou", lat: 5.2, lon: -52.8, note: "French Guiana. Close to the equator, where the ground already moves at over 1,650 km/h (NASA, Basics of Space Flight ch. 14)." },
+  { name: "Sriharikota", lat: 13.7, lon: 80.2, note: "India's launch site, on the east coast." },
   { name: "Cape Canaveral", lat: 28.5, lon: -80.6, note: "Launches east over the Atlantic. Its latitude is the floor on inclination for anything going up from here without a plane change." },
-  { name: "Baikonur", lat: 45.6, lon: 63.3, note: "Landlocked, so its launch corridors are constrained by where debris may fall. The ISS's 51.6-degree inclination was chosen so Soyuz could reach it from here." },
-  { name: "Plesetsk", lat: 62.9, lon: 40.6, note: "Far north, which suits the high-inclination and polar orbits it mostly serves." },
+  { name: "Baikonur", lat: 45.6, lon: 63.3, note: "Cosmodrome in Kazakhstan, far from the equator, so the lowest inclination reachable from here is high." },
+  { name: "Plesetsk", lat: 62.9, lon: 40.6, note: "Far north, so the lowest inclination reachable from here is high." },
 ];
 
 /**

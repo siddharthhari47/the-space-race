@@ -28,11 +28,11 @@ class ExpandableDiagram extends HTMLElement {
       </div>
       <div class="diagram-callout" hidden>
         <button type="button" class="callout-close" aria-label="Close">&times;</button>
-        <h4></h4>
+        <div class="pin-title"></div>
         <p></p>
       </div>
       <dialog class="diagram-dialog">
-        <h4></h4>
+        <div class="pin-title"></div>
         <p></p>
         <button type="button" class="dialog-close">Close</button>
       </dialog>
@@ -98,7 +98,7 @@ class ExpandableDiagram extends HTMLElement {
 
     const isSmallViewport = window.matchMedia("(max-width: 640px)").matches;
     if (isSmallViewport) {
-      this._dialog.querySelector("h4").textContent = pin.label;
+      this._dialog.querySelector(".pin-title").textContent = pin.label;
       this._dialog.querySelector("p").textContent = pin.description;
       this._dialog.showModal();
       return;
@@ -118,7 +118,7 @@ class ExpandableDiagram extends HTMLElement {
     callout.style.top = `${pin.y}%`;
     callout.classList.toggle("side-left", pin.x > 55);
     callout.classList.toggle("side-right", pin.x <= 55);
-    callout.querySelector("h4").textContent = pin.label;
+    callout.querySelector(".pin-title").textContent = pin.label;
     callout.querySelector("p").textContent = pin.description;
   }
 

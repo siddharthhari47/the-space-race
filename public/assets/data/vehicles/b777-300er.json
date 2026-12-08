@@ -11,7 +11,7 @@
       "unit": "m",
       "note": "242 ft 4 in.",
       "source": "boeing-acap",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "From nose to tail."
     },
     {
@@ -20,7 +20,7 @@
       "unit": "m",
       "note": "212 ft 7 in.",
       "source": "boeing-acap",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "From one wingtip to the other."
     },
     {
@@ -29,7 +29,7 @@
       "unit": "kg",
       "note": "775,000 lb.",
       "source": "boeing-acap",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "The most the plane is designed to weigh when it leaves the ground."
     },
     {
@@ -38,7 +38,7 @@
       "unit": "nautical miles",
       "note": "13,890 km, Boeing's \"up to\" figure.",
       "source": "boeing-777",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "How far it can fly without landing. A nautical mile is the distance used at sea and in the air, a little longer than an ordinary mile."
     },
     {
@@ -47,7 +47,7 @@
       "unit": "seats",
       "note": "From Boeing's 777 page. Its planning document shows one typical two-class layout of 339 (56 first, 283 economy).",
       "source": "boeing-777",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "How many passengers it seats, with two kinds of seat (first and economy)."
     },
     {
@@ -56,7 +56,7 @@
       "unit": "",
       "note": "115,300 lb thrust class. Boeing's planning document writes the engine as GE90-115B1 in its engine table and GE90-115BL in its chart headings.",
       "source": "boeing-acap",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "It has two engines. Thrust is how hard an engine pushes, and \"pounds of thrust\" is how that push is measured in the USA."
     },
     {
@@ -65,7 +65,7 @@
       "unit": "",
       "note": "Airport positions are the FAA's; the pairing is this site's own choice.",
       "source": "faa-airports",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "One flight this site uses as an example: JFK is New York and HNL is Honolulu."
     }
   ],

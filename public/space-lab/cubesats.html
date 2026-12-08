@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CubeSats — Space Lab — The Space Race</title>
-  <meta name="description" content="How a 10cm cube standard opened space to universities, startups, and small nations — with an exploded view, a builder, and live simulators." />
+  <meta name="description" content="How a 10cm cube standard opened space to university teams — with an exploded view, a builder, and live simulators." />
   <link rel="icon" href="../assets/images/logo-header.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,8 +34,8 @@
 
     <callout-box type="did-you-know">
       <p>The CubeSat standard was co-created by Bob Twiggs at Stanford and Jordi Puig-Suari at Cal
-      Poly, alongside Cal Poly's P-POD deployer, as a way for university students to build and fly
-      real spacecraft.</p>
+      Poly, alongside Cal Poly's P-POD deployer, to give the university science community
+      affordable access to space, according to NASA's CubeSat 101 guide.</p>
     </callout-box>
 
     <div class="post-body">
@@ -44,17 +44,14 @@
       deployer is a container with a door that opens on the launch vehicle's command and ejects
       the CubeSat into space.</p>
 
-      <p>Building to that standard is dramatically cheaper than designing a satellite from
-      scratch, and that's what opened the door. Universities, startups, and small national space
-      programmes — several flying their first ever satellite as a CubeSat with help from
-      international partnerships like Japan's BIRDS Project — have all used the same standard to
-      reach orbit for a fraction of what a traditional satellite costs.</p>
+      <p>NASA's guide says the original aim has worked: many major universities now have a space
+      programme, and so do some high schools and smaller schools.</p>
 
       <h2>Exploded View</h2>
-      <p>A CubeSat looks deceptively simple from the outside: a metal box roughly the size of a
-      Rubik's Cube. Open it up and every cubic centimeter is fought over: solar panels,
+      <p>A CubeSat looks simple from the outside: a box, 10cm on each side for a single unit.
+      Open it up and every cubic centimeter is fought over: solar panels,
       batteries, a radio, a flight computer, sometimes an entire scientific instrument, all
-      stacked into less room than a shoebox. Pull it apart layer by layer and see what actually
+      stacked into a few units. Pull it apart layer by layer and see what actually
       fits.</p>
       <simulation-container type="cubesat-exploded-view"></simulation-container>
 
@@ -68,7 +65,7 @@
 
       <h2>Power Budget</h2>
       <p>Every CubeSat has to generate at least as much power as it uses, averaged over an orbit
-      that includes roughly a third spent in Earth's shadow, with the solar panels producing
+      that includes time in Earth's shadow, with the solar panels producing
       nothing at all.</p>
       <simulation-container type="power-budget-simulator"></simulation-container>
       <p>A budget that just barely balances on paper often fails in orbit. Batteries degrade,
@@ -76,14 +73,12 @@
       in a spreadsheet evaporates fast.</p>
 
       <h2>Orbit Simulator</h2>
-      <p>Altitude decides almost everything about a CubeSat's life: how fast it moves, how long
-      it survives before atmospheric drag drags it back down, and how often it passes over a
+      <p>Altitude decides almost everything about a CubeSat's life: how fast it moves and how often it passes over a
       ground station that can actually hear it. Adjust altitude and inclination and watch the
       orbit — and its period — change in real time.</p>
       <simulation-container type="orbit-simulator"></simulation-container>
-      <p>Notice how a CubeSat at low altitudes only stays up a few years before drag brings it
-      down. That's not a flaw. It's a feature engineers actually rely on: dead satellites
-      eventually clear themselves out of orbit instead of piling up as debris forever.</p>
+      <p>A CubeSat in low orbit does not stay up forever. NASA's guide asks teams to show it will
+      deorbit in a reasonable amount of time and burn up on reentry.</p>
 
       <h2>More Tools</h2>
       <p>Now put the pieces together. Plan a day of ground-station contacts, then find out whether your radio can get the data home. Change the assumptions and see which budget runs out first.</p>

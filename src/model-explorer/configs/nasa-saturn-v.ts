@@ -13,7 +13,7 @@ export const nasaSaturnV: ModelExplorerConfig = {
     modelUrl: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Saturn%20V",
     modelUrlLabel: "NASA 3D Resources, Saturn V",
     author: "NASA",
-    licenseLabel: "Public domain (NASA 3D Resources: free and without copyright)",
+    licenseLabel: "NASA 3D Resources: free and without copyright",
     licenseUrl: "https://github.com/nasa/NASA-3D-Resources",
   },
   cameraDefault: {

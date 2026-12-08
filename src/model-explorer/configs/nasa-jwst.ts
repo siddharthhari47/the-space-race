@@ -13,7 +13,7 @@ export const nasaJwst: ModelExplorerConfig = {
     modelUrl: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/James%20Webb%20Space%20Telescope%20%28B%29",
     modelUrlLabel: "NASA 3D Resources, James Webb Space Telescope (B)",
     author: "NASA",
-    licenseLabel: "Public domain (NASA 3D Resources: free and without copyright)",
+    licenseLabel: "NASA 3D Resources: free and without copyright",
     licenseUrl: "https://github.com/nasa/NASA-3D-Resources",
   },
   cameraDefault: {

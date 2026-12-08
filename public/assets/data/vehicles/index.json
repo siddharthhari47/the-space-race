@@ -40,7 +40,7 @@
       "name": "Falcon 9 with Dragon",
       "wing": "space",
       "group": "Rockets",
-      "tagline": "A reusable two-stage rocket and the capsule it launches, with their numbers taken from SpaceX's own pages.",
+      "tagline": "A reusable two-stage rocket and the spacecraft it launches, with their numbers taken from SpaceX's own pages.",
       "href": "/vehicles/falcon9-dragon.html"
     },
     {
@@ -56,7 +56,7 @@
       "name": "James Webb Space Telescope",
       "wing": "space",
       "group": "Telescopes",
-      "tagline": "A telescope that follows the Earth round the Sun from 1.5 million km away, kept cold behind a five-layer sunshield.",
+      "tagline": "A telescope that orbits the Sun, not the Earth, from 1.5 million km away, kept cold behind a five-layer sunshield.",
       "href": "/vehicles/jwst.html"
     },
     {

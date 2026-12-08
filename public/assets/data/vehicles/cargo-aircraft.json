@@ -11,7 +11,7 @@
       "unit": "turboprops",
       "note": "Four propeller discs on the model.",
       "source": "explorer",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "Turboprops are engines that spin propellers."
     },
     {
@@ -19,7 +19,7 @@
       "value": "High, full span",
       "unit": "",
       "source": "explorer",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "The wing sits on top of the body."
     },
     {
@@ -28,7 +28,7 @@
       "unit": "parts",
       "note": "Seven sit on the model's own geometry; the flight deck and rear ramp are placed by estimate.",
       "source": "explorer",
-      "retrieved": "2026-11-20",
+      "retrieved": "2026-12-07",
       "plain": "The glowing circles on the 3D model that you can tap to learn about a part."
     }
   ],

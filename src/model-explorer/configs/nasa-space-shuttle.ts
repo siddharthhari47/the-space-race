@@ -13,7 +13,7 @@ export const nasaSpaceShuttle: ModelExplorerConfig = {
     modelUrl: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Space%20Shuttle%20%28A%29",
     modelUrlLabel: "NASA 3D Resources, Space Shuttle (A)",
     author: "NASA",
-    licenseLabel: "Public domain (NASA 3D Resources: free and without copyright)",
+    licenseLabel: "NASA 3D Resources: free and without copyright",
     licenseUrl: "https://github.com/nasa/NASA-3D-Resources",
   },
   cameraDefault: {

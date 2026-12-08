@@ -3,7 +3,7 @@
   "name": "James Webb Space Telescope",
   "wing": "space",
   "group": "Telescopes",
-  "tagline": "A telescope that follows the Earth round the Sun from 1.5 million km away, kept cold behind a five-layer sunshield.",
+  "tagline": "A telescope that orbits the Sun, not the Earth, from 1.5 million km away, kept cold behind a five-layer sunshield.",
   "readouts": [
     {
       "label": "Distance from Earth",
@@ -11,8 +11,8 @@
       "unit": "km",
       "note": "1 million miles. It orbits the Sun at the second Lagrange point, L2, not the Earth.",
       "source": "nasa-webb",
-      "retrieved": "2026-11-30",
-      "plain": "L2 (the second Lagrange point) is a spot 1.5 million km from Earth, on the side away from the Sun. The telescope stays there in step with the Earth as the Earth goes round the Sun."
+      "retrieved": "2026-12-07",
+      "plain": "L2 (the second Lagrange point) is a spot 1.5 million km from Earth. The telescope orbits the Sun from there, not the Earth."
     },
     {
       "label": "Primary mirror",
@@ -20,7 +20,7 @@
       "unit": "m",
       "note": "Approximately, in 18 segments.",
       "source": "nasa-webb-fact",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-07",
       "plain": "The big mirror that collects the light."
     },
     {
@@ -29,7 +29,7 @@
       "unit": "m",
       "note": "NASA gives 21.197 m by 14.162 m (69.5 ft by 46.5 ft).",
       "source": "nasa-webb-fact",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-07",
       "plain": "A set of thin layers that keeps the Sun, Earth and Moon from warming the telescope."
     },
     {
@@ -37,7 +37,7 @@
       "value": "5",
       "unit": "layers",
       "source": "nasa-webb",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-07",
       "plain": "How many separate layers the shield has."
     },
     {
@@ -46,7 +46,7 @@
       "unit": "kelvin",
       "note": "NASA gives -370 F.",
       "source": "nasa-webb-fact",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-07",
       "plain": "How cold it works. Kelvin is a temperature scale that starts at the coldest possible point. 50 kelvin is about minus 223 degrees Celsius, far colder than any freezer."
     },
     {
@@ -54,8 +54,8 @@
       "value": "0.6 to 28.5",
       "unit": "microns",
       "source": "nasa-webb-fact",
-      "retrieved": "2026-11-30",
-      "plain": "The colours of light it can see. A micron is a thousandth of a millimetre."
+      "retrieved": "2026-12-07",
+      "plain": "The range of light wavelengths it detects. A micron is a thousandth of a millimetre."
     },
     {
       "label": "Launched",
@@ -63,7 +63,7 @@
       "unit": "",
       "note": "On an Ariane 5 ECA rocket.",
       "source": "nasa-webb-fact",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-07",
       "plain": "The day it left the ground."
     }
   ],

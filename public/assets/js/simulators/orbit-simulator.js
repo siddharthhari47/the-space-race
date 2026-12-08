@@ -115,6 +115,7 @@ export function mount(container) {
 
     const maxLat = inclination <= 90 ? inclination : 180 - inclination;
     container.querySelector('[data-out="coverage"]').textContent = `up to ±${maxLat.toFixed(1)}° latitude`;
+    if (reduceMotion) placeDot();
   }
 
   function frame(timestamp) {
@@ -125,12 +126,20 @@ export function mount(container) {
     const angularVelocity = (2 * Math.PI * TIME_SCALE) / periodSeconds;
     theta += angularVelocity * deltaSeconds;
 
+    placeDot();
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  // With "reduce motion" on, the satellite does not circle. It sits at one
+  // point on the orbit and moves only when a slider changes the ellipse.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function placeDot() {
     const x = CENTER + rx * Math.cos(theta);
     const y = CENTER + ry * Math.sin(theta);
     satDot.setAttribute("cx", x.toFixed(1));
     satDot.setAttribute("cy", y.toFixed(1));
-
-    rafId = requestAnimationFrame(frame);
   }
 
   altitudeInput.addEventListener("input", () => {
@@ -147,7 +156,8 @@ export function mount(container) {
   });
 
   recomputeOrbit();
-  rafId = requestAnimationFrame(frame);
+  if (reduceMotion) placeDot();
+  else rafId = requestAnimationFrame(frame);
 
   container._cancelOrbitFrame = () => {
     if (rafId !== null) cancelAnimationFrame(rafId);

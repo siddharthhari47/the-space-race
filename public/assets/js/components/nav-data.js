@@ -54,6 +54,7 @@ export const NAV_ITEMS = [
           { label: "Spacecraft", href: "/space-lab/spacecraft.html" },
           { label: "Space Stations", href: "/space-lab/space-stations.html" },
           { label: "See the space station", href: "/space-lab/spot-the-station.html" },
+          { label: "What do astronauts eat?", href: "/space-lab/space-food.html" },
           { label: "Planetary Missions", href: "/space-lab/planetary-missions.html" },
           { label: "Rockets", href: "/space-lab/rockets.html" },
         ],
@@ -88,6 +89,7 @@ export const NAV_ITEMS = [
           { label: "Why do planes get bumpy?", href: "/flight-lab/turbulence.html" },
           { label: "What is a plane's black box?", href: "/flight-lab/black-box.html" },
           { label: "How can a plane land in fog?", href: "/flight-lab/landing-in-fog.html" },
+          { label: "How do pilots find their way?", href: "/flight-lab/find-the-way.html" },
         ],
       },
       {

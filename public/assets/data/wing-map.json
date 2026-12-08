@@ -20,7 +20,7 @@
         {
           "id": "craft",
           "label": "Rockets and spacecraft",
-          "note": "How rockets, spacecraft and stations work, how to spot the station from the ground, and the first Moon landing. Most pages are for reading; the Rockets page has a launch to fly.",
+          "note": "How rockets, spacecraft and stations work, how to spot the station from the ground, what astronauts eat, and the first Moon landing. Most pages are for reading; the Rockets page has a launch to fly.",
           "span": 6
         },
         {
@@ -136,6 +136,14 @@
           "href": "/space-lab/spot-the-station.html",
           "desc": "How to watch the space station cross the evening sky with your own eyes.",
           "group": "sky",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "What do astronauts eat?",
+          "href": "/space-lab/space-food.html",
+          "desc": "Dried food, pouches and a little fresh food: how a meal is made on the space station.",
+          "group": "craft",
           "kind": "room",
           "vehicles": []
         },
@@ -323,6 +331,14 @@
           "title": "How can a plane land in fog?",
           "href": "/flight-lab/landing-in-fog.html",
           "desc": "How a plane is guided down to a runway it cannot see: the left-right and up-down radio guides, in five steps.",
+          "group": "plain",
+          "kind": "room",
+          "vehicles": []
+        },
+        {
+          "title": "How do pilots find their way?",
+          "href": "/flight-lab/find-the-way.html",
+          "desc": "Landmarks, sums, radio stations and satellites: how pilots know where they are, in five steps.",
           "group": "plain",
           "kind": "room",
           "vehicles": []

@@ -372,7 +372,7 @@ mission-card .meta {
   margin-bottom: 0.5rem;
 }
 
-.post-card h3,
+.post-card :is(h2, h3),
 mission-card h3 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.15rem;
@@ -531,7 +531,7 @@ mission-card p.excerpt {
   padding: 1.2rem 1.3rem;
 }
 
-.matters-grid .item h4 {
+.matters-grid .item :is(h3, h4) {
   font-family: "Space Grotesk", sans-serif;
   color: var(--accent);
   margin: 0 0 0.5rem;
@@ -930,7 +930,7 @@ footer.site-footer a {
   border-radius: var(--radius-md);
 }
 
-.footer-contact h3 {
+.footer-contact h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
   color: var(--text);
@@ -1228,7 +1228,7 @@ a.info-card-inner:hover {
   line-height: 1;
 }
 
-.info-card-inner h3 {
+.info-card-inner :is(h2, h3) {
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
   margin: 0;
@@ -1254,7 +1254,7 @@ a.info-card-inner:hover {
 }
 
 info-card[status="coming-soon"] .info-card-inner {
-  opacity: 0.65;
+  opacity: 0.85;
   cursor: default;
 }
 
@@ -1415,7 +1415,7 @@ timeline-event[side="right"] .timeline-dot {
   font-family: "Space Grotesk", sans-serif;
 }
 
-.timeline-card h4 {
+.timeline-card :is(h2, h3, h4) {
   margin: 0 0 0.3rem;
   font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
@@ -2076,7 +2076,8 @@ model-viewer-embed {
   transform: translate(calc(-100% - 20px), -50%);
 }
 
-.diagram-callout h4 {
+.diagram-callout .pin-title {
+  font-weight: 700;
   margin: 0 0 0.4rem;
   font-family: "Space Grotesk", sans-serif;
   color: var(--accent);
@@ -2120,7 +2121,8 @@ model-viewer-embed {
   background: rgba(2, 4, 10, 0.7);
 }
 
-.diagram-dialog h4 {
+.diagram-dialog .pin-title {
+  font-weight: 700;
   font-family: "Space Grotesk", sans-serif;
   color: var(--accent);
   margin: 0 0 0.6rem;

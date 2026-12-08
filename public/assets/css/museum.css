@@ -73,7 +73,7 @@
      type rather than by colour, which is where it mostly was anyway --
      .tag is 0.68rem uppercase mono at 0.16em tracking against body copy at
      1rem, and those do not read as the same tier at any brightness. */
-  --type-faint: #728198;
+  --type-faint: #738299;
 
   /* Motion. Aerospace hardware doesn't bounce, so nothing here overshoots.
      The long curve is for camera-like moves, the short one for UI state. */
@@ -160,6 +160,12 @@ body[data-world] {
 
 body[data-world] a {
   color: var(--w-accent);
+}
+
+/* The Phase 51 fix: the line above also reached .btn-primary, whose fill is
+   the teal accent, and left it pale blue-grey on teal at 1.4:1. */
+body[data-world] a.btn-primary {
+  color: var(--bg);
 }
 
 /* The site header sits over live canvases on these pages, so it loses its
@@ -1352,7 +1358,6 @@ lab-readout[data-state="live"] {
   margin-top: 0.6rem;
   font-size: var(--fs-small);
   line-height: 1.6;
-  opacity: 0.78;
 }
 
 .first-step-credit code {

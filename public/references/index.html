@@ -631,9 +631,8 @@
         span, 5.9 m tall, 86.3 kN dry and 142.2 kN in afterburner.
       </info-card>
       <info-card title="SpaceNews: the first Falcon 9 re-flight" href="https://spacenews.com/spacex-demonstrates-rocket-reusability-with-ses-10-launch-and-booster-landing/">
-        Used to correct a real error on the Rockets page. The booster landed in December 2015 was
-        retired to display and never flew again; the March 2017 SES-10 re-flight used a different
-        booster, recovered from CRS-8 in April 2016.
+        Behind the Rockets page's re-flight line: the March 2017 SES-10 launch used a booster
+        first flown in April 2016 on a Dragon cargo mission for NASA. Re-checked 7 December 2026.
       </info-card>
       <info-card title="NASA: Ingenuity's first flight" href="https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/">
         The first powered, controlled flight on another world, on 19 April 2021. Behind the
@@ -643,9 +642,10 @@
         Sojourner reaching the surface on 4 July 1997 as the first wheeled vehicle to explore
         another planet.
       </info-card>
-      <info-card title="NASA JPL: the Voyagers, 40 years on" href="https://www.jpl.nasa.gov/edu/resources/teachable-moment/the-voyagers-are-still-exploring-40-years-later/">
-        Both probes launched in 1977 (Voyager 2 in August, Voyager 1 in September) and still
-        transmitting from interstellar space.
+      <info-card title="NASA: Voyager 1 and the Voyager mission" href="https://science.nasa.gov/mission/voyager/voyager-1/">
+        Launched in 1977, both probes are in interstellar space (Voyager 1 in 2012, Voyager 2 in
+        2018), more than 16 billion miles out for Voyager 1, and about a light-day away. Re-checked
+        7 December 2026.
       </info-card>
       <info-card title="NASA NTRS: helicopter transmission design" href="https://ntrs.nasa.gov/api/citations/19830011853/downloads/19830011853.pdf">
         Used to make two helicopter figures concrete rather than vague: a Black Hawk main
@@ -684,7 +684,7 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="mars-window" eyebrow="Checked 17 October 2026" title="Space Lab: Hit the window to Mars"></section-header>
+    <section-header id="mars-window" eyebrow="Checked 7 December 2026" title="Space Lab: Hit the window to Mars"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/mars-window.html">Mars window exhibit</a>. Every constant is a NASA figure opened on the date above; every other number on that page is computed from them by <code>systems/transfer.js</code> and tested in <code>tools/mars-window-check.mjs</code>. What the exhibit simplifies or chooses itself is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="NASA Planetary Fact Sheet: Mars" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">
@@ -697,21 +697,21 @@
         The Hohmann transfer (leaving Earth along its direction of travel at Earth&rsquo;s distance from the Sun, using the least propellant), the statement that a minimum-energy transfer opportunity to Mars comes about every 25 months, and the definition of Type I (less than 180&deg; around the Sun) and Type II trajectories. The chapter gives no flight times or phase angles; those on the exhibit are computed.
       </info-card>
       <info-card title="NASA: Mars 2020 Perseverance, and the JPL landing press kit" href="https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/">
-        <a href="https://science.nasa.gov/mission/mars-2020-perseverance/">The NASA mission page</a> gives launch 30 July 2020 and landing 18 February 2021. The press kit&rsquo;s Interplanetary Cruise section gives 203 days and about 293 million miles (471 million km) from Earth to Mars, and says the team planned four trajectory correction maneuvers. The 203 days on the exhibit is the difference of the two dates, which agrees with the press kit.
+        <a href="https://science.nasa.gov/mission/mars-2020-perseverance/">The NASA mission page</a> gives launch 30 July 2020 and landing 18 February 2021. The press kit&rsquo;s Interplanetary Cruise section gives 203 days and about 293 million miles (471 million km) from Earth to Mars, and says the team planned four trajectory correction maneuvers. The 203 days on the exhibit is the difference of the two dates, which agrees with the press kit. The JPL press kit returned a 403 to curl on 7 December 2026, so it was read as its web.archive.org copy.
       </info-card>
       <info-card title="NASA: Mars Science Laboratory, Curiosity" href="https://science.nasa.gov/mission/msl-curiosity/">
-        Launch 26 November 2011. The <a href="https://science.nasa.gov/mission/msl-curiosity/">NASA mission page</a> lists landing as 6 August 2012; the <a href="https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/">JPL mission page</a> gives the evening of 5 August Pacific time, which is the morning of 6 August Eastern. The exhibit counts 254 days between the two calendar dates. Neither page states a cruise distance, so none is shown.
+        Launch 26 November 2011. The <a href="https://science.nasa.gov/mission/msl-curiosity/">NASA mission page</a> lists landing as 6 August 2012; the <a href="https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/">JPL mission page</a> gives the evening of 5 August Pacific time, which is the morning of 6 August Eastern. The exhibit counts 254 days between the two calendar dates. Neither page states a cruise distance, so none is shown. The JPL page returned a 403 to curl on 7 December 2026 and was read as its web.archive.org copy (&ldquo;the evening of August 5, 2012, PDT (morning of August 6 EDT)&rdquo;).
       </info-card>
       <info-card title="What the exhibit chooses or leaves out">
         Circular orbits in one plane, at the mean distances above; no gravity of Earth or Mars; the transfer is a pure two-body ellipse. Real orbits are slightly elliptical and tilted, and real missions fly faster than the Hohmann path, so real flight times and window dates differ. The 2.5 million km hit threshold, the two starting angles (Mars 100&deg; or 20&deg; ahead of Earth on day 0) and the day numbers are this site&rsquo;s own teaching settings, not mission data. The 44.3&deg; lead, 258.9-day transfer, 779.9-day synodic period and the 587 million km length of the half ellipse are computed, not quoted. No delta-v is shown.
       </info-card>
     </feature-grid>
 
-    <section-header id="solar-system-scale" eyebrow="Checked 12 November 2026" title="Space Lab: The Solar System to scale"></section-header>
+    <section-header id="solar-system-scale" eyebrow="Checked 7 December 2026" title="Space Lab: The Solar System to scale"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/solar-system-scale.html">Solar System to scale exhibit</a>. Every constant was opened on the date above and is stored, with the row it came from, in <code>systems/solar-scale.js</code>; the light times, AU values, pixel sizes and bead-scale figures on that page are computed from them and tested in <code>tools/solar-scale-check.mjs</code>. What the exhibit chooses itself is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="NASA NSSDCA: Planetary Fact Sheet, metric" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">
-        Last updated 18 March 2025. The row &ldquo;Distance from Sun (10<sup>6</sup> km)&rdquo;: Mercury 57.9, Venus 108.2, Earth 149.6, Mars 228.0, Jupiter 778.5, Saturn 1432.0, Uranus 2867.0, Neptune 4515.0. The row &ldquo;Diameter (km)&rdquo;: 4879, 12,104, 12,756, 6792, 142,984, 120,536, 51,118, 49,528. Earth&rsquo;s perihelion and aphelion, 147.1 and 152.1 million km, are from the same table. The <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html">fact sheet notes</a> (updated 20 December 2021) define the distance as the average distance, also known as the semi-major axis, and the diameter as the equatorial diameter.
+        Last updated 13 November 2026 (the planet values are unchanged from the 18 March 2025 copy). The row &ldquo;Distance from Sun (10<sup>6</sup> km)&rdquo;: Mercury 57.9, Venus 108.2, Earth 149.6, Mars 228.0, Jupiter 778.5, Saturn 1432.0, Uranus 2867.0, Neptune 4515.0. The row &ldquo;Diameter (km)&rdquo;: 4879, 12,104, 12,756, 6792, 142,984, 120,536, 51,118, 49,528. Earth&rsquo;s perihelion and aphelion, 147.1 and 152.1 million km, are from the same table. The <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html">fact sheet notes</a> (updated 20 December 2021) define the distance as the average distance, also known as the semi-major axis, and the diameter as the equatorial diameter.
       </info-card>
       <info-card title="NASA NSSDCA: Sun Fact Sheet" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">
         Last updated 9 May 2024. Volumetric mean radius 695,700 km. The exhibit doubles it to 1,391,400 km for the Sun&rsquo;s diameter, which is a mean diameter, where the planets&rsquo; figures are equatorial, and sets that to 40 pixels, which fixes the scale at 34,785 km per pixel.
@@ -733,7 +733,7 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="find-a-planet" eyebrow="Checked 12 November 2026" title="Space Lab: Find a planet"></section-header>
+    <section-header id="find-a-planet" eyebrow="Checked 7 December 2026" title="Space Lab: Find a planet"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/find-a-planet.html">Find a planet exhibit</a>. Every constant was opened on the date above and is stored, with the row or column it came from, in <code>systems/transit.js</code>; the depths, radii and the last column of the results table are computed from them and tested in <code>tools/find-a-planet-check.mjs</code>. The light curves themselves are simulated, and what the exhibit chooses is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="Seager &amp; Mall&eacute;n-Ornelas 2003: the transit depth" href="https://arxiv.org/abs/astro-ph/0206228">
@@ -762,7 +762,7 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="reentry" eyebrow="Checked 12 November 2026" title="Space Lab: Bring it home"></section-header>
+    <section-header id="reentry" eyebrow="Checked 7 December 2026" title="Space Lab: Bring it home"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/reentry.html">Bring it home exhibit</a>. Every constant is stored in <code>systems/reentry.js</code> with the table, figure or page it came from, and the page marks each number as either a model value (worked out by the exhibit) or a real mission number (from a report below). The model is tested in <code>tools/reentry-check.mjs</code>. It is a simplified model, and what it chooses and leaves out is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="NASA TN D-6725: Apollo Experience Report, Entry Mission Planning" href="https://ntrs.nasa.gov/api/citations/19720013191/downloads/19720013191.pdf">
@@ -788,7 +788,7 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="iss-day" eyebrow="Checked 13 November 2026" title="Space Lab: A day on the ISS"></section-header>
+    <section-header id="iss-day" eyebrow="Checked 7 December 2026" title="Space Lab: A day on the ISS"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/iss-day.html">A day on the ISS exhibit</a>. Every constant is stored in <code>systems/iss-day.js</code> with where it came from, and the page marks each number as a model value (worked out by the exhibit) or a real number (quoted below). The model is tested in <code>tools/iss-day-check.mjs</code>. It is a simplified model, and what it chooses and leaves out is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="NASA: International Space Station" href="https://www.nasa.gov/reference/international-space-station/">
@@ -835,21 +835,21 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="spot-the-station" eyebrow="Checked 4 December 2026" title="Space Lab: See the space station from your garden"></section-header>
-    <p class="lab-intro">Sources for the <a href="../space-lab/spot-the-station.html">See the space station from your garden page</a>. All retrieved 2026-12-04.</p>
+    <section-header id="spot-the-station" eyebrow="Checked 7 December 2026" title="Space Lab: See the space station from your garden"></section-header>
+    <p class="lab-intro">Sources for the <a href="../space-lab/spot-the-station.html">See the space station from your garden page</a>. All re-opened 2026-12-07.</p>
     <feature-grid columns="3">
       <info-card title="NASA: Spot the Station" href="https://www.nasa.gov/spot-the-station/">
-        NASA, retrieved 2026-12-04. Looks like an airplane or a very bright star moving across the night sky, with no flashing lights, no change of direction and much faster than a plane; every sighting within a few hours of sunrise or sunset because the Sun reflects off the station against a darker sky; the free NASA app tracks the station and sends notifications.
+        NASA, re-opened 2026-12-07. Looks like an airplane or a very bright star moving across the night sky, with no flashing lights, no change of direction and much faster than a plane; every sighting within a few hours of sunrise or sunset because the Sun reflects off the station against a darker sky; the NASA app tracks the station and sends notifications (the FAQ card below says it is free to download and use).
       </info-card>
       <info-card title="NASA: Spot the Station, frequently asked questions" href="https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/">
-        NASA, retrieved 2026-12-04. Seen by reflected sunlight, like the Moon; not bright enough to see in daytime; about 17,500 mph and one orbit every 90 minutes; chances range from one a month to several a week; alerts give date, time, duration and viewing conditions; the app shows the highest point and where the station appears and disappears, rounded to the nearest compass point; bare eyes, no extra equipment.
+        NASA, re-opened 2026-12-07. Seen by reflected sunlight, like the Moon; not bright enough to see in daytime; about 17,500 mph and one orbit every 90 minutes; chances range from one a month to several a week; alerts give date, time, duration and visibility conditions; the app shows the maximum height above the horizon and where the station appears and disappears, rounded to the nearest compass point; bare eyes, no extra equipment.
       </info-card>
       <info-card title="NASA: International Space Station facts and figures" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/">
-        NASA, retrieved 2026-12-04. About every 90 minutes round the Earth; 16 orbits and 16 sunrises and sunsets in 24 hours; look up at dawn or dusk and see the station fly over your home.
+        NASA, re-opened 2026-12-07. About every 90 minutes round the Earth; 16 orbits and 16 sunrises and sunsets in 24 hours; look up at dawn or dusk and see the station fly over your home.
       </info-card>
     </feature-grid>
 
-    <section-header id="webb-l2" eyebrow="Checked 14 November 2026" title="Space Lab: Park a telescope at L2"></section-header>
+    <section-header id="webb-l2" eyebrow="Checked 7 December 2026" title="Space Lab: Park a telescope at L2"></section-header>
     <p class="lab-intro">Sources for the <a href="../space-lab/webb-l2.html">Park a telescope at L2 exhibit</a>. Every constant is stored in <code>systems/webb-l2.js</code> with where it came from, and the page marks each number as a model value (worked out by the exhibit) or a real number (quoted below). The model is tested in <code>tools/webb-l2-check.mjs</code>. It is a simplified model of the Sun and Earth alone, and what it chooses and leaves out is set out in the last card.</p>
     <feature-grid columns="3">
       <info-card title="NASA: Webb&rsquo;s Orbit" href="https://science.nasa.gov/mission/webb/orbit/">
@@ -877,7 +877,7 @@
         The propellant was loaded for 10.5 years; four years in, the page says what is left supports more than 20 additional years. Station-keeping uses small thrusters.
       </info-card>
       <info-card title="Dichmann, Alberding and Yu: Stationkeeping Monte Carlo Simulation for the James Webb Space Telescope (ISSFD 24, 2014)" href="https://www.issfd.org/ISSFD_2014/ISSFD24_Paper_S13-1_dichmann.pdf">
-        A planned station-keeping cadence of 21 days, a manoeuvre of the order of 10 to 12 cm/s (the paper says &ldquo;on the order of 12 cm/sec&rdquo; in one place and a typical 10 cm/sec in another; 12 cm/s is its threshold for the choice of thruster and for skipping a burn), and a budget of 25.5 m/s over 10.5 years, which is 2.43 m/s a year. A pre-launch plan. The post-launch report in the next card gives 26.5 m/s and 2.5 m/s a year, a slightly different allotment, and the exhibit uses that one.
+        A planned station-keeping cadence of 21 days, a manoeuvre of the order of 10 to 12 cm/s (the paper says &ldquo;on the order of 12 cm/sec&rdquo; in one place and a typical 10 cm/sec in another; 12 cm/s is its threshold for the choice of thruster and for skipping a burn), and a budget of 25.5 m/s over 10.5 years, which is 2.43 m/s a year. A pre-launch plan. The post-launch report in the next card gives 26.5 m/s and 2.5 m/s a year, a slightly different allotment, and the exhibit uses that one. The issfd.org address failed on 7 December 2026 (expired certificate), so the paper was read as its web.archive.org copy.
       </info-card>
       <info-card title="Richon, Petersen and Nicholson: Flight dynamics for JWST (AAS 22-611, preprint)" href="https://ntrs.nasa.gov/api/citations/20220010259/downloads/Final%20AAS_22-611%20Flight%20Dynamics%20Planning%20and%20Operations%20Support%20for%20the%20JWST%20Mission.pdf">
         After launch: 26.5 m/s allotted for station-keeping over 10.5 years (2.5 m/s a year); the four station-keeping burns it lists for 2022 (SK-001, 003, 005 and 006; 002 and 004 were skipped), of 10.49, 8.78, 8.70 and 3.18 cm/s; and propellant for more than 20 years. The exhibit&rsquo;s real-numbers panel and results table use these.
@@ -975,7 +975,7 @@
     <section-header eyebrow="Attribution" title="3D Model Credits"></section-header>
     <p class="post-body">
       The Creative Commons models below are used in Flight Lab. The homepage's Saturn V is
-      not one of them &mdash; it is NASA's own, public domain rather than CC&nbsp;BY, and it is
+      not one of them &mdash; it is NASA's own, free and without copyright rather than CC&nbsp;BY, and it is
       credited under <em>NASA 3D Resources</em> above.
     </p>
     <p class="post-body">
@@ -1106,12 +1106,12 @@
 
     <section id="rocket-timeline" class="post-body">
       <h2>Rocket and Shuttle timeline: what each source was checked for</h2>
-      <p>All fourteen events on the <a href="../timeline/rocket-development.html">development timeline</a> list their sources beside them and in a references list at the foot of that page. Checked 17 October 2026: Goddard (16 March 1926, 2.5-second flight), the first successful A-4 (3 October 1942, fourth test vehicle), Sputnik 1 (4 October 1957), Apollo 4 (9 November 1967, all objectives achieved), the Shuttle decision (5 January 1972), Enterprise (12 August 1977), STS-1 (12 April 1981, Young and Crippen), Challenger (28 January 1986, 73 seconds), STS-26 (29 September 1988), Columbia (1 February 2003, seven crew), STS-114 (26 July 2005), STS-135 (21 July 2011; 135 missions over 30 years), SES-10 (30 March 2017) and Artemis I (16 November 2022).</p>
-      <p>For SES-10 the three sources do different jobs. The SpaceX mission page supports the launch date only. The SES half-year 2017 results give 30 March 2017 and call it the first geostationary satellite launched on a flight-proven first-stage booster. SpaceX’s Falcon Payload User’s Guide, in its reusability paragraph, says SpaceX pioneered reusability with the first re-flight of an orbital class rocket in 2017.</p>
+      <p>All fourteen events on the <a href="../timeline/rocket-development.html">development timeline</a> list their sources beside them and in a references list at the foot of that page. Re-checked 7 December 2026 against the sources (first checked 17 October 2026): Goddard (16 March 1926, 2.5-second flight), the first successful A-4 (3 October 1942, fourth test vehicle), Sputnik 1 (4 October 1957), Apollo 4 (9 November 1967, all objectives achieved), the Shuttle decision (5 January 1972), Enterprise (12 August 1977), STS-1 (12 April 1981, Young and Crippen), Challenger (28 January 1986, 73 seconds), STS-26 (29 September 1988), Columbia (1 February 2003, seven crew), STS-114 (26 July 2005), STS-135 (21 July 2011; 135 missions over 30 years), SES-10 (30 March 2017) and Artemis I (16 November 2022).</p>
+      <p>For SES-10 the sources do different jobs. The SpaceX mission page is built in the browser and curl returns an empty shell (the web.archive.org copy too), so it was not re-read on 7 December and the page text no longer leans on it. The SES half-year 2017 results give 30 March 2017 and call it the first geostationary satellite launched on a flight-proven first-stage booster. SpaceX’s Falcon Payload User’s Guide, in its reusability paragraph, says SpaceX pioneered reusability with the first re-flight of an orbital class rocket in 2017.</p>
     </section>
 
-    <section-header id="vehicle-iss" eyebrow="Checked 20 November 2026" title="Vehicles: International Space Station"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/iss.html">International Space Station dashboard</a>. Every number on it is in <code>assets/data/vehicles/iss.json</code> beside the source it came from and the date it was read (20 November 2026).</p>
+    <section-header id="vehicle-iss" eyebrow="Retrieved 7 December 2026" title="Vehicles: International Space Station"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/iss.html">International Space Station dashboard</a>. Every number on it is in <code>assets/data/vehicles/iss.json</code> beside the source it came from and the date it was read (7 December 2026).</p>
     <feature-grid columns="3">
       <info-card title="NASA: International Space Station" href="https://www.nasa.gov/reference/international-space-station/">
         Altitude of 370 to 460 kilometres, inclination of 51.6 degrees and a crew of seven. NASA gives a range for altitude because the station sinks slowly and is boosted back up, so the dashboard shows the range and not one figure. This page also rounds the pressurised volume to about 900 cubic metres and the mass to over 400,000 kilograms; the facts-and-figures page below gives exact values, and the dashboard shows those and says the two differ.
@@ -1124,8 +1124,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-777" eyebrow="Checked 20 November 2026" title="Vehicles: Boeing 777-300ER"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/b777-300er.html">Boeing 777-300ER dashboard</a>. Numbers are in <code>assets/data/vehicles/b777-300er.json</code>, read on 20 November 2026.</p>
+    <section-header id="vehicle-777" eyebrow="Retrieved 7 December 2026" title="Vehicles: Boeing 777-300ER"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/b777-300er.html">Boeing 777-300ER dashboard</a>. Numbers are in <code>assets/data/vehicles/b777-300er.json</code>, read again on 7 December 2026.</p>
     <feature-grid columns="3">
       <info-card title="Boeing: 777-200LR / 777-300ER / 777 Freighter Airplane Characteristics for Airport Planning, D6-58329-2, Revision G, December 2024" href="https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf">
         Length 73.86 metres (242 ft 4 in), wingspan 64.80 metres (212 ft 7 in), maximum design takeoff weight 351,534 kilograms (775,000 lb) and the GE90-115 engine for the -300ER (115,300 lb thrust; the engine table on page 1-3 writes it GE90-115B1 and the chart headings write GE90-115BL). The same document shows one typical two-class layout of 339 seats (56 first, 283 economy), where Boeing&rsquo;s 777 page gives 350 to 425 as a range. The table text in the PDF extracts badly, so the figures were checked against the drawing page.
@@ -1138,7 +1138,7 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-cargo" eyebrow="Checked 20 November 2026" title="Vehicles: Cargo aircraft"></section-header>
+    <section-header id="vehicle-cargo" eyebrow="Checked 7 December 2026" title="Vehicles: Cargo aircraft"></section-header>
     <p class="lab-intro">The <a href="../vehicles/cargo-aircraft.html">Cargo aircraft dashboard</a> has no outside numbers on purpose. The 3D model is a stylised freighter, not a real type, so it has no range, runway length or route that would be true.</p>
     <feature-grid columns="3">
       <info-card title="This site: Interactive Cargo Aircraft Explorer" href="../flight-lab/interactive-cargo-aircraft.html">
@@ -1146,24 +1146,24 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-saturn-v" eyebrow="Checked 30 November 2026" title="Vehicles: Saturn V"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/saturn-v.html">Saturn V dashboard</a>. Every number on it is in <code>assets/data/vehicles/saturn-v.json</code> beside the source it came from and the date it was read (30 November 2026). It has no map because none of its figures is a position or a range.</p>
+    <section-header id="vehicle-saturn-v" eyebrow="Retrieved 7 December 2026" title="Vehicles: Saturn V"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/saturn-v.html">Saturn V dashboard</a>. Every number on it is in <code>assets/data/vehicles/saturn-v.json</code> beside the source it came from and the date it was read (7 December 2026). It has no map because none of its figures is a position or a range.</p>
     <feature-grid columns="3">
       <info-card title="NASA: What Was the Saturn V?" href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/">
         Height of 111 metres (363 feet), a fuelled liftoff mass of 2.8 million kilograms, 34.5 million newtons of thrust at launch, about 118,000 kilograms to Earth orbit and about 43,500 kilograms to the Moon. Three stages on the Apollo missions and two on the Skylab launch; first launched in 1967 (Apollo 4) and last in 1973 (Skylab). This is a NASA page written for students, so its figures are rounded.
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-hubble" eyebrow="Checked 30 November 2026" title="Vehicles: Hubble Space Telescope"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/hubble.html">Hubble dashboard</a>. Every number on it is in <code>assets/data/vehicles/hubble.json</code> beside the source it came from and the date it was read (30 November 2026).</p>
+    <section-header id="vehicle-hubble" eyebrow="Retrieved 7 December 2026" title="Vehicles: Hubble Space Telescope"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/hubble.html">Hubble dashboard</a>. Every number on it is in <code>assets/data/vehicles/hubble.json</code> beside the source it came from and the date it was read (7 December 2026).</p>
     <feature-grid columns="3">
       <info-card title="NASA: About Hubble" href="https://science.nasa.gov/mission/hubble/overview/about-hubble/">
-        Orbit at about 300 miles (483 km), inclined 28.5 degrees to the equator, about 95 minutes per orbit, about 17,000 mph (27,000 km/h), a 2.4 metre primary mirror, a length of 13.2 metres and a mass of about 12,200 kilograms after the last servicing mission. The ground track on the map is computed, not copied: a circular orbit at 483 kilometres inclined 28.5 degrees, using the same equations as the Satellites room. It is labelled as a model on the page. NASA&rsquo;s James Webb mission page (<a href="https://science.nasa.gov/mission/webb/">science.nasa.gov/mission/webb</a>) gives 560 kilometres for Hubble&rsquo;s height, so NASA&rsquo;s pages differ; the dashboard uses the Hubble page and says so.
+        Orbit at about 300 miles (483 km), inclined 28.5 degrees to the equator, about 95 minutes per orbit, about 17,000 mph (27,000 km/h), a 2.4 metre primary mirror, a length of 13.2 metres and a mass of about 12,200 kilograms after servicing mission 4 (the table says &ldquo;post-SM4&rdquo;; the page does not say whether that was the last). The ground track on the map is computed, not copied: a circular orbit at 483 kilometres inclined 28.5 degrees, using the same equations as the Satellites room. It is labelled as a model on the page. NASA&rsquo;s James Webb mission page (<a href="https://science.nasa.gov/mission/webb/">science.nasa.gov/mission/webb</a>) gives 560 kilometres for Hubble&rsquo;s height, so NASA&rsquo;s pages differ; the dashboard uses the Hubble page and says so.
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-jwst" eyebrow="Checked 30 November 2026" title="Vehicles: James Webb Space Telescope"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/jwst.html">James Webb Space Telescope dashboard</a>. Every number on it is in <code>assets/data/vehicles/jwst.json</code> beside the source it came from and the date it was read (30 November 2026). It has no map, because Webb orbits the Sun at L2 and not the Earth; the <a href="#webb-l2">L2 exhibit sources</a> above cover that.</p>
+    <section-header id="vehicle-jwst" eyebrow="Retrieved 7 December 2026" title="Vehicles: James Webb Space Telescope"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/jwst.html">James Webb Space Telescope dashboard</a>. Every number on it is in <code>assets/data/vehicles/jwst.json</code> beside the source it came from and the date it was read (7 December 2026). It has no map, because Webb orbits the Sun at L2 and not the Earth; the <a href="#webb-l2">L2 exhibit sources</a> above cover that.</p>
     <feature-grid columns="3">
       <info-card title="NASA: Webb fact sheet" href="https://science.nasa.gov/mission/webb/fact-sheet/">
         Launched 25 December 2021 on an Ariane 5 ECA; a primary mirror of about 6.5 metres in 18 segments; a sunshield of 21.197 by 14.162 metres; wavelengths of 0.6 to 28.5 microns; an operating temperature under 50 K; 1.5 million kilometres from Earth at L2.
@@ -1173,16 +1173,19 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-space-shuttle" eyebrow="Checked 1 December 2026" title="Vehicles: Space Shuttle"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/space-shuttle.html">Space Shuttle dashboard</a>. Every number on it is in <code>assets/data/vehicles/space-shuttle.json</code> beside the source it came from and the date it was read (1 December 2026). It has no map, because the page gives the height of the orbit but no inclination.</p>
+    <section-header id="vehicle-space-shuttle" eyebrow="Retrieved 7 December 2026" title="Vehicles: Space Shuttle"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/space-shuttle.html">Space Shuttle dashboard</a>. Every number on it is in <code>assets/data/vehicles/space-shuttle.json</code> beside the source it came from and the date it was read (7 December 2026). It has no map, because the page gives the height of the orbit but no inclination.</p>
     <feature-grid columns="3">
       <info-card title="NASA: The Space Shuttle" href="https://www.nasa.gov/reference/the-space-shuttle/">
-        The &ldquo;Shuttle Basics&rdquo; table: 184 feet for the whole Shuttle and 122 feet for the orbiter, a wingspan of 78 feet, a liftoff weight of 4.5 million pounds (it varied with payload and supplies), an orbit 115 to 386 statute miles up and a velocity of 17,321 mph. The dashboard converts these to metric and says so. The page also gives the design range as 115 to 400 miles, and the dashboard notes both. STS-135 is named on the page as the 135th Shuttle flight, in July 2011.
+        The &ldquo;Shuttle Basics&rdquo; table: 184 feet for the whole Shuttle and 122 feet for the orbiter, a wingspan of 78 feet, a liftoff weight of 4.5 million pounds (it varied with payload and supplies), an orbit 115 to 386 statute miles up and a velocity of 17,321 mph. The dashboard converts these to metric and says so. The page also gives the design range as 115 to 400 miles, and the dashboard notes both. The page names STS-135 as the final mission of the Shuttle Program and gives no count of flights, so the flight count comes from the card below.
+      </info-card>
+      <info-card title="NASA: Space Shuttle" href="https://www.nasa.gov/space-shuttle/">
+        &ldquo;From the first launch on April 12, 1981 to the final landing on July 21, 2011, NASA&rsquo;s space shuttle fleet flew 135 missions&rdquo; (the page says the final mission, STS-135, ended on July 21, 2011). This is the only source for the Flights number on the dashboard.
       </info-card>
     </feature-grid>
 
-    <section-header id="vehicle-falcon9-dragon" eyebrow="Checked 1 December 2026" title="Vehicles: Falcon 9 with Dragon"></section-header>
-    <p class="lab-intro">Sources for the <a href="../vehicles/falcon9-dragon.html">Falcon 9 with Dragon dashboard</a>. Every number on it is in <code>assets/data/vehicles/falcon9-dragon.json</code> beside the source it came from and the date it was read (1 December 2026). Both sources are SpaceX&rsquo;s own pages, so they are the maker&rsquo;s figures and not an outside check. It has no map, because the pages give no orbit.</p>
+    <section-header id="vehicle-falcon9-dragon" eyebrow="Retrieved 7 December 2026" title="Vehicles: Falcon 9 with Dragon"></section-header>
+    <p class="lab-intro">Sources for the <a href="../vehicles/falcon9-dragon.html">Falcon 9 with Dragon dashboard</a>. Every number on it is in <code>assets/data/vehicles/falcon9-dragon.json</code> beside the source it came from and the date it was read (1 December 2026). Both sources are SpaceX&rsquo;s own pages, so they are the maker&rsquo;s figures and not an outside check. Both pages draw their numbers with JavaScript, so a plain fetch returns an empty shell; the figures were read from the page&rsquo;s own script files, the same data the page displays. The two pages give Dragon&rsquo;s height as 26.7 feet (Dragon page) and 26.6 feet (Falcon 9 page). It has no map, because the pages give no orbit.</p>
     <feature-grid columns="3">
       <info-card title="SpaceX: Falcon 9" href="https://www.spacex.com/vehicles/falcon-9">
         A height of 70 metres, a mass of 549,054 kilograms, 22,800 kilograms to low Earth orbit, and nine Merlin engines on the first stage burning liquid oxygen and RP-1. The page also shows running totals of missions, landings and reflights; they change with every launch, so the dashboard does not copy them.
@@ -1192,34 +1195,37 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="how-rockets-work" eyebrow="Retrieved 4 December 2026" title="Space Lab: How a rocket gets to space"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/how-rockets-work.html">How a rocket gets to space</a>, all retrieved on 2026-12-04. The orbit speeds on the page (about 28,000 km/h for the station and about 27,000 km/h for Hubble) are the ones already on the vehicle dashboards; NASA gives 28,000 km/h for the station on the microgravity page.</p>
+    <section-header id="how-rockets-work" eyebrow="Retrieved 7 December 2026" title="Space Lab: How a rocket gets to space"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/how-rockets-work.html">How a rocket gets to space</a>, all re-opened on 2026-12-07. The orbit speeds on the page come from NASA: 28,000 km/h for the station (Glenn microgravity page) and 27,000 km/h for Hubble (Hubble overview, last card). Step 6 covers Apollo only, because no page opened for this section covers the Dragon heat shield.</p>
     <feature-grid columns="3">
       <info-card title="NASA Glenn: Rocket Principles" href="https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/rocket_principles.html">
-        Newton&rsquo;s third law as it applies to a rocket: the action is the gas pushed out of the engine and the reaction is the rocket moving the other way; rockets work better in space because the exhaust has no air to push through; and for liftoff the thrust must be greater than the weight of the rocket. Behind steps 1 and 3 of <a href="../space-lab/how-rockets-work.html">How a rocket gets to space</a>.
+        Newton&rsquo;s third law as it applies to a rocket: the action is the gas pushed out of the engine and the reaction is the rocket moving the other way; rockets work better in space because the exhaust has no air to push through; and for liftoff the thrust from the engine &ldquo;must be greater than the mass of the rocket&rdquo; (the page says mass; the weight wording is on the Booster Staging and Flight to Orbit cards). Behind steps 1 and 3 of <a href="../space-lab/how-rockets-work.html">How a rocket gets to space</a>.
       </info-card>
       <info-card title="NASA Glenn: Liquid Rocket Engine" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/">
         A liquid rocket carries both its fuel and its oxidiser on board, because it does not take in outside air, so it can make thrust in a vacuum where there is no other oxygen. Behind step 2.
       </info-card>
       <info-card title="NASA Glenn: Rocket Thrust" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust/">
-        Stored fuel and stored oxidiser are burned in a combustion chamber and the hot exhaust leaves through a nozzle; thrust is produced according to Newton&rsquo;s third law; rockets do not take in air and can work in a vacuum. Behind steps 1 and 2.
+        Stored fuel and stored oxidiser are burned in a combustion chamber and the hot exhaust leaves through a nozzle; thrust is produced according to Newton&rsquo;s third law; rockets do not take in air and can work in a vacuum; turbine engines and propellers rely on the atmosphere for air and for the oxygen in it. Behind steps 1 and 2.
       </info-card>
       <info-card title="NASA Glenn: Booster Staging" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/stage/">
-        Most of a launcher&rsquo;s liftoff weight is propellant; discarding spent sections helps it reach orbital speed. The Saturn V&rsquo;s spent stages were never recovered, while the Space Shuttle&rsquo;s solid rocket boosters were recovered from the ocean and reused. Behind step 4.
+        All rockets use thrust to overcome the weight of the rocket; most of a launcher&rsquo;s liftoff weight is propellant; discarding spent sections helps it reach orbital speed. The Saturn V&rsquo;s spent stages were never recovered, while the Space Shuttle&rsquo;s solid rocket boosters were recovered from the ocean and reused. Behind step 4.
       </info-card>
       <info-card title="NASA Glenn: Flight to Orbit" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/flight-to-orbit/">
-        After liftoff the rocket pitches over so its path tilts toward horizontal; the first stage is dropped and the upper stage keeps accelerating sideways until it reaches the right altitude and speed; orbit is a combination of altitude and horizontal speed. Behind step 5.
+        After liftoff the rocket pitches over so its path tilts toward horizontal; the first stage is dropped and the upper stage keeps accelerating sideways until it reaches the right altitude and speed; orbit is a combination of altitude and horizontal speed; at launch the thrust is greater than the weight of the rocket. Behind steps 3 and 5.
       </info-card>
       <info-card title="NASA Glenn: What is microgravity?" href="https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/">
         Orbit is continuous free fall: the station is &ldquo;falling around&rdquo; the Earth, and everything inside falls with it. The station and its contents travel at about 17,500 miles per hour (28,000 km per hour). Behind step 5. Also cited under the A day on the ISS exhibit.
       </info-card>
       <info-card title="NASA SP-2011-593: Coming Home: Reentry and Recovery from Space" href="https://www.nasa.gov/wp-content/uploads/2015/04/695726main_cominghome-ebook.pdf">
-        Opened the introduction (first 12 of 339 pages). Returning from space means dealing with the friction of the atmosphere; the blunt-body capsule with an ablative heat shield and parachutes was used for Mercury and Apollo, ending in a water landing. Behind step 6.
+        Opened the introduction (first 12 of 339 pages). Returning from space means dealing with the friction of the atmosphere; the blunt-body capsule with an ablative heat shield and parachutes was used for Mercury and Apollo, ending in a water landing; the intro also says NASA used the same parachute approach in Apollo. Behind step 6.
+      </info-card>
+      <info-card title="NASA Science: Hubble overview" href="https://science.nasa.gov/mission/hubble/overview/">
+        Hubble&rsquo;s speed is about 17,000 mph (27,000 kph). Behind step 5.
       </info-card>
     </feature-grid>
 
-    <section-header id="how-planes-fly" eyebrow="Retrieved 4 December 2026" title="Flight Lab: How a plane stays up"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/how-planes-fly.html">How a plane stays up</a>, all from NASA Glenn&rsquo;s Beginner&rsquo;s Guide to Aeronautics and all retrieved on 2026-12-04. The page repeats NASA&rsquo;s own statements and adds no numbers of its own beyond NASA&rsquo;s &ldquo;within about 10 degrees&rdquo; for thin wings.</p>
+    <section-header id="how-planes-fly" eyebrow="Retrieved 7 December 2026" title="Flight Lab: How a plane stays up"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/how-planes-fly.html">How a plane stays up</a>, all from NASA Glenn&rsquo;s Beginner&rsquo;s Guide to Aeronautics and all re-opened on 2026-12-07. The page repeats NASA&rsquo;s own statements and adds no numbers of its own beyond NASA&rsquo;s &ldquo;within about 10 degrees&rdquo; for thin wings.</p>
     <feature-grid columns="3">
       <info-card title="NASA Glenn: Four Forces on an Airplane" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/">
         Weight is gravity pulling toward the centre of the Earth; lift opposes weight and comes mainly from the wings; drag points against the direction of flight; thrust from the propulsion system overcomes drag. Balanced forces mean steady cruise, unbalanced forces mean acceleration toward the largest, and the wings, not the engines, do the lifting. Behind step 1.
@@ -1253,8 +1259,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="where-space-begins" eyebrow="Retrieved 4 December 2026" title="Space Lab: Where does space begin?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/where-space-begins.html">Where does space begin?</a>, each opened on 2026-12-04. The &ldquo;minutes at 100 km/h&rdquo; lines on the ladder are the page&rsquo;s own arithmetic (altitude divided by 100), not a sourced figure. The Federation Aeronautique Internationale and Britannica pages on the 100 km line could not be opened, so the page does not credit the line to either; it gives only what the arXiv abstract says.</p>
+    <section-header id="where-space-begins" eyebrow="Retrieved 7 December 2026" title="Space Lab: Where does space begin?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/where-space-begins.html">Where does space begin?</a>, each re-opened on 2026-12-07. NOAA&rsquo;s JetStream page answers a plain command-line request with 403 but opens normally with a browser user agent. The NASA NTRS record page would not load, so the cruise-height sentence was confirmed in the paper&rsquo;s PDF (ntrs.nasa.gov/api/citations/20110008150/downloads/20110008150.pdf). The &ldquo;minutes at 100 km/h&rdquo; lines on the ladder are the page&rsquo;s own arithmetic (altitude divided by 100), not a sourced figure. The Federation Aeronautique Internationale and Britannica pages on the 100 km line could not be opened, so the page does not credit the line to either; it gives only what the arXiv abstract says.</p>
     <feature-grid columns="3">
       <info-card title="NOAA JetStream: Layers of the Atmosphere" href="https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere">
         Troposphere from the surface to about 6 km at the poles, 9 km at 50 degrees north or south and 18 to 20 km at the equator, with almost all weather there; stratosphere above it to 50 km; mesosphere 50 to 85 km, where meteors burn up; thermosphere 85 to 600 km; exosphere above that, where satellites orbit. Behind steps 2, 3 and 4.
@@ -1266,7 +1272,7 @@
         Everest towers approximately 8848 meters (29,029 feet) above sea level. Behind steps 1 and 2.
       </info-card>
       <info-card title="NASA Ames (AIAA paper): Aircraft Trajectory Optimization and Contrails Avoidance in the Presence of Winds" href="https://ntrs.nasa.gov/citations/20110008150">
-        The cruise altitude of most commercial aircraft varies between 29,000 feet and 41,000 feet; the page rounds this to 9 to 12 km. Behind step 2.
+        The cruise altitude of most commercial aircraft varies between 29,000 feet and 41,000 feet (read in the PDF body); the page rounds this to about 9 to 12 km and says the lowest cruise height is about as high as Everest (29,029 feet). Behind step 2.
       </info-card>
       <info-card title="arXiv 1807.07894: The edge of space: Revisiting the Karman Line" href="https://arxiv.org/abs/1807.07894">
         Abstract only: calls 100 km the currently popular Von Karman line and proposes 80 km as a more appropriate boundary. Behind step 4.
@@ -1282,8 +1288,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="white-trails" eyebrow="Retrieved 5 December 2026" title="Flight Lab: Why do planes leave white trails?"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/white-trails.html">Why do planes leave white trails?</a>, each opened on 2026-12-05. The drawing is the page&rsquo;s own, not to scale. The meanings of vapour, condensing and relative humidity as &ldquo;invisible gas&rdquo;, &ldquo;turns into tiny drops&rdquo; and &ldquo;how full of water the air is&rdquo;, and the line that drier air clears the ice quickly while damper air lets it stay, are the page&rsquo;s own wording, not NOAA&rsquo;s or NASA&rsquo;s. The page says nothing about how hot the exhaust is, or about contrails and climate, because the FAA contrails page, NASA Earthdata&rsquo;s &ldquo;On the Trail of Contrails&rdquo; and a NASA Langley contrails page refused or could not be opened.</p>
+    <section-header id="white-trails" eyebrow="Retrieved 7 December 2026" title="Flight Lab: Why do planes leave white trails?"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/white-trails.html">Why do planes leave white trails?</a>, each re-opened on 2026-12-07. The two GLOBE pages returned 504 (gateway timeout) from globe.gov on 7 December, on several tries; their text was read in an Internet Archive copy of the same two pages (web.archive.org, 2024 snapshot) and matches the claims below. The drawing is the page&rsquo;s own, not to scale. The meanings of vapour, condensing and relative humidity as &ldquo;invisible gas&rdquo;, &ldquo;turns into tiny drops&rdquo; and &ldquo;how full of water the air is&rdquo;, and the line that drier air clears the ice quickly while damper air lets it stay, are the page&rsquo;s own wording, not NOAA&rsquo;s or NASA&rsquo;s. The page says nothing about how hot the exhaust is, or about contrails and climate, because the FAA contrails page, NASA Earthdata&rsquo;s &ldquo;On the Trail of Contrails&rdquo; and a NASA Langley contrails page refused or could not be opened.</p>
     <feature-grid columns="3">
       <info-card title="NOAA NESDIS: Contrail Simulation" href="https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/contrail-simulation">
         Contrails form when water vapor from an airplane&rsquo;s exhaust condenses and freezes, forming clouds made of ice crystals; &ldquo;contrail&rdquo; is short for &ldquo;condensation trail&rdquo;; most commercial jets fly at 26,000 feet or higher; contrails form at these altitudes because it is cold enough for water vapor to condense and freeze into ice; the simulation lets you change relative humidity (how quickly contrails dissipate) and wind speed (how quickly they spread). Page dated 29 August 2025. Behind steps 1, 3 and 4.
@@ -1296,8 +1302,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="ears-pop" eyebrow="Retrieved 5 December 2026" title="Flight Lab: Why do your ears pop on a plane?"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/ears-pop.html">Why do your ears pop on a plane?</a>, each opened on 2026-12-05. The drawing is the page&rsquo;s own, not to scale. The sentence that cabin pressure altitude is &ldquo;the height on the ground whose air pressure matches the pressure inside the plane&rdquo;, and the line that the opening of the tube is &ldquo;the pop&rdquo;, are the page&rsquo;s own wording. The page does not say that air pressure falls as you climb, or that landing is harder than take-off, because no page opened for it says either in those words. The FAA &ldquo;Ears, Altitude and Airplane Travel&rdquo; brochure returned 403 and was not read. The CDC Yellow Book was not opened.</p>
+    <section-header id="ears-pop" eyebrow="Retrieved 7 December 2026" title="Flight Lab: Why do your ears pop on a plane?"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/ears-pop.html">Why do your ears pop on a plane?</a>, each re-opened on 2026-12-07. The drawing is the page&rsquo;s own, not to scale. The sentence that cabin pressure altitude is &ldquo;the height on the ground whose air pressure matches the pressure inside the plane&rdquo;, and the line that the opening of the tube is &ldquo;the pop&rdquo;, are the page&rsquo;s own wording. The page does not say that air pressure falls as you climb, or that landing is harder than take-off, because no page opened for it says either in those words. The FAA &ldquo;Ears, Altitude and Airplane Travel&rdquo; brochure returned 403 and was not read. The CDC Yellow Book was not opened.</p>
     <feature-grid columns="3">
       <info-card title="MedlinePlus: Ear barotrauma" href="https://medlineplus.gov/ency/article/001064.htm">
         Ear barotrauma causes discomfort due to pressure differences between the inside and outside of the eardrum; the eustachian tube connects the middle ear to the back of the nose and upper throat; swallowing or yawning opens it and lets air flow into or out of the middle ear, equalizing pressure on either side of the eardrum; air pressure in the middle ear is most often the same as outside the body; a blocked tube makes the pressures differ; it often happens with altitude changes such as flying, scuba diving or driving in the mountains; a congested nose makes it more likely; to open the tube, chew gum, suck on candy, yawn, or breathe in then gently breathe out with nostrils held closed and mouth shut; when flying do not sleep as the plane prepares to land; for infants and small children nursing or sips of a drink may help; see a provider if discomfort does not ease within a few hours; contact a provider for drainage or bleeding from the ear, fever or severe ear pain. Review date 29 April 2026. Behind steps 1, 3, 4 and 5.
@@ -1310,8 +1316,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="why-astronauts-float" eyebrow="Retrieved 5 December 2026" title="Space Lab: Why do astronauts float?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/why-astronauts-float.html">Why do astronauts float?</a>, each opened on 2026-12-05. The cannon-on-a-mountain picture is the page&rsquo;s own drawing, not to scale. The sentences that explain weight as the floor pushing up, and that read 1 &times; 10<sup>-6</sup> g as about one millionth of ground gravity, are the page&rsquo;s own wording, not NASA&rsquo;s. NASA&rsquo;s microgravity page has no figure for the time of one orbit, so the 90 minutes and 16 orbits come from the facts page. The page has no lift comparison, because no opened source mentions one.</p>
+    <section-header id="why-astronauts-float" eyebrow="Retrieved 7 December 2026" title="Space Lab: Why do astronauts float?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/why-astronauts-float.html">Why do astronauts float?</a>, each re-opened on 2026-12-07. The cannon-on-a-mountain picture is the page&rsquo;s own drawing, not to scale. The sentences that explain weight as the floor pushing up, and that read 1 &times; 10<sup>-6</sup> g as about one millionth of ground gravity, are the page&rsquo;s own wording, not NASA&rsquo;s. NASA&rsquo;s microgravity page has no figure for the time of one orbit, so the 90 minutes and 16 orbits come from the facts page. The page has no lift comparison, because no opened source mentions one.</p>
     <feature-grid columns="3">
       <info-card title="NASA: What is microgravity?" href="https://www.nasa.gov/missions/station/what-is-microgravity/">
         Everything falls together: the apple, the astronaut and the station; microgravity comes about whenever an object is in free fall; things appear to float in a state we call zero gravity, or more accurately microgravity (1&times;10<sup>-6</sup> g); Earth&rsquo;s gravity about 250 miles up is 88.8 percent of its surface strength; objects aboard travel at 17,500 miles an hour (28,000 km an hour); many amusement park rides create brief periods of free fall. Behind steps 1, 2, 3, 4 and 5.
@@ -1327,39 +1333,39 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="moon-phases" eyebrow="Retrieved 5 December 2026" title="Space Lab: Why does the Moon change shape?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/moon-phases.html">Why does the Moon change shape?</a>, each opened on 2026-12-05. The drawing is the page&rsquo;s own, not to scale; its eight Moon positions and the eight small pictures follow the diagram idea on both NASA pages but are redrawn here. The sentence about looking at place 5 and place 1 in the drawing is the page&rsquo;s own wording. The page does not say what causes the phases other than the Moon&rsquo;s position, and it does not name any cause that the pages do not give. It has no Apollo 11 tie-in, because no page opened for it gives the Moon&rsquo;s phase on that day.</p>
+    <section-header id="moon-phases" eyebrow="Retrieved 7 December 2026" title="Space Lab: Why does the Moon change shape?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/moon-phases.html">Why does the Moon change shape?</a>, each re-opened on 2026-12-07. The drawing is the page&rsquo;s own, not to scale; its eight Moon positions and the eight small pictures follow the diagram idea on both NASA pages but are redrawn here. The sentence about looking at place 5 and place 1 in the drawing is the page&rsquo;s own wording. The page does not say what causes the phases other than the Moon&rsquo;s position, and it does not name any cause that the pages do not give. It has no Apollo 11 tie-in, because no page opened for it gives the Moon&rsquo;s phase on that day.</p>
     <feature-grid columns="3">
       <info-card title="NASA Science: Moon Phases" href="https://science.nasa.gov/moon/moon-phases/">
-        The only object in the solar system that shines with its own light is the Sun, and moonlight is reflected sunlight; the eight phases in order are new Moon, waxing crescent, first quarter, waxing gibbous, full Moon, waning gibbous, third quarter and waning crescent; the cycle repeats about once a month (every 29.5 days); the Sun always illuminates half of the Moon while the other half stays dark, and how much of the lit half we can see changes as the Moon travels its orbit; a last quarter Moon is also known as a third quarter Moon; at first quarter you see half of the illuminated side, a quarter of the whole Moon; at full Moon the Moon is opposite the Sun as viewed from Earth; at new Moon the illuminated side faces the Sun and the night side faces Earth. Page read 5 December 2026. Behind steps 1, 2, 3, 4 and 5.
+        The only object in the solar system that shines with its own light is the Sun, and moonlight is reflected sunlight; the eight phases in order are new Moon, waxing crescent, first quarter, waxing gibbous, full Moon, waning gibbous, third quarter and waning crescent; the cycle repeats about once a month (every 29.5 days); the Sun always illuminates half of the Moon while the other half stays dark, and how much of the lit half we can see changes as the Moon travels its orbit; a last quarter Moon is also known as a third quarter Moon; at first quarter you see half of the illuminated side, a quarter of the whole Moon; at full Moon the Moon is opposite the Sun as viewed from Earth; at new Moon the illuminated side faces the Sun and the night side faces Earth. Page read 7 December 2026. Behind steps 1, 2, 3, 4 and 5.
       </info-card>
       <info-card title="NASA Space Place: What Are the Moon&rsquo;s Phases?" href="https://spaceplace.nasa.gov/moon-phases/en/">
         The shape of the Moon does not change through the month, our view of it does; the Moon does not produce its own light and without the Sun it would be completely dark; the Sun always lights one half of the Moon, the half facing the Sun; what we see of the lit part depends on where the Moon is in its orbit around Earth; the eight phases (new, waxing crescent, first quarter, waxing gibbous, full, waning gibbous, third quarter, waning crescent); in the Northern Hemisphere the waxing crescent is a thin crescent of light on the right and the waning crescent is on the left; waxing means getting bigger and waning means getting smaller; it takes about 27.3 days for the Moon to orbit Earth and about 29.5 days to go from one new moon to the next, because of how sunlight hits the Moon. Article last updated 12 June 2023. Behind steps 1, 2, 3, 4 and 5.
       </info-card>
     </feature-grid>
 
-    <section-header id="turbulence" eyebrow="Retrieved 5 December 2026" title="Flight Lab: Why do planes get bumpy?"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/turbulence.html">Why do planes get bumpy?</a>, each opened on 2026-12-05. The drawing is the page&rsquo;s own, not to scale. The comparison to a boat crossing waves, and the one-line meanings of &ldquo;convection&rdquo;, &ldquo;jet stream&rdquo; and &ldquo;clear-air turbulence&rdquo; in the word box, are the page&rsquo;s own wording. The NWS JetStream turbulence address returned only the JetStream home page, the FAA newsroom address returned 404 and the Aviation Weather Center turbulence address returned 404, so none of those was read. NASA was not opened for this page. The page gives no injury total: the totals row of the FAA table (207) does not match its own rows for 2022, so only the 2024 row is used.</p>
+    <section-header id="turbulence" eyebrow="Retrieved 7 December 2026" title="Flight Lab: Why do planes get bumpy?"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/turbulence.html">Why do planes get bumpy?</a>, each re-opened on 2026-12-07. The drawing is the page&rsquo;s own, not to scale. The comparison to a boat crossing waves, and the one-line meanings of &ldquo;convection&rdquo;, &ldquo;jet stream&rdquo; and &ldquo;clear-air turbulence&rdquo; in the word box, are the page&rsquo;s own wording. The NWS JetStream turbulence address returned only the JetStream home page, the FAA newsroom address returned 404 and the Aviation Weather Center turbulence address returned 404, so none of those was read. NASA was not opened for this page. The page gives no injury total: the totals row of the FAA table (207) does not match its own rows for 2022, so only the 2024 row is used.</p>
     <feature-grid columns="3">
       <info-card title="FAA: Turbulence: Staying Safe" href="https://www.faa.gov/travelers/fly_safe/turbulence">
-        Turbulence is air movement that normally cannot be seen and often occurs unexpectedly; it can be created by atmospheric pressure, jet streams, air around mountains, cold or warm weather fronts or thunderstorms, and can occur when the sky appears clear; it is normal and happens often, but can be dangerous, and passengers not wearing seat belts can be thrown from their seats without warning; passengers can prevent injuries by keeping the seat belt buckled at all times and listening to pilots and flight attendants; FAA regulations (14 CFR 121.317) require passengers to be seated with seat belts fastened when the airplane leaves the gate and climbs after takeoff, during landing and taxi, and whenever the seat belt sign is lit; aircraft are created to withstand turbulence, the body is not; the FAA is working with NCAR on 15-minute turbulence forecasts for pilots and dispatchers and on better pilot reports; the Part 121 serious-injury table for 2024 lists 3 passengers and 20 crew, with the NTSB definition of a serious injury (hospitalised more than 48 hours, most bone fractures and similar). Page last updated 20 March 2026. Behind steps 1, 4 and 5.
+        Turbulence is air movement that normally cannot be seen and often occurs unexpectedly; it can be created by atmospheric pressure, jet streams, air around mountains, cold or warm weather fronts or thunderstorms, and can occur when the sky appears clear; it is normal and happens often, but can be dangerous, and passengers not wearing seat belts can be thrown from their seats without warning; passengers can prevent injuries by keeping the seat belt buckled at all times and listening to pilots and flight attendants; FAA regulations (14 CFR 121.317) require passengers to be seated with seat belts fastened when the airplane leaves the gate and climbs after takeoff, during landing and taxi, and whenever the seat belt sign is lit; the FAA developed with NCAR a turbulence &ldquo;nowcast&rdquo; of rapidly updated 15-minute forecasts for pilots and airline dispatchers, and is working on better pilot reports; the Part 121 serious-injury table has a 2024 row of 3 passengers and 20 crew, with the NTSB definition of a serious injury (hospitalised more than 48 hours, most bone fractures and similar). Page last updated 20 March 2026. The older line that aircraft are made to withstand turbulence is no longer on the page, so the site does not use it. Behind steps 1, 4 and 5.
       </info-card>
       <info-card title="NTSB: Preventing Turbulence-Related Injuries in Air Carrier Operations (SS-21/01)" href="https://www.ntsb.gov/safety/safety-studies/Documents/SS2101.pdf">
-        Turbulence arises from eddies in the atmosphere and is typically categorised by source: convection, nonconvective wind shears in clear air, mountain waves, surface features and aircraft wake vortices; an eddy is a circular air current typically moving in a different direction than the main air current; mountain waves are disturbances in the horizontal air flow that cause oscillations on the downwind side of mountains and other high ground; wake vortices are disturbances that form behind an aircraft as it passes through the air; being seated with the seat belt fastened is the most effective way to prevent a turbulence-related injury. Adopted 10 August 2021. Only the first 32 of 115 pages were read. Behind steps 1, 3, 4 and 5.
+        Turbulence arises from eddies in the atmosphere and is typically categorised by source: convection, nonconvective wind shears in clear air, mountain waves, surface features and aircraft wake vortices; an eddy is a circular air current typically moving in a different direction than the main air current; mountain waves are disturbances in the horizontal air flow that cause oscillations on the downwind side of mountains and other high ground; wake vortices are disturbances that form behind an aircraft as it passes through the air; being seated with the seat belt fastened is the most effective way to prevent a turbulence-related injury. Adopted 10 August 2021. All 115 pages were searched for the phrases used (eddy footnote, mountain-wave and wake-vortex footnotes, seat-belt finding). Behind steps 1, 3, 4 and 5.
       </info-card>
       <info-card title="National Weather Service (Houston/Galveston): Turbulence" href="https://www.weather.gov/source/zhu/ZHU_Training_Page/turbulence_stuff/turbulence/turbulence.htm">
         Light turbulence is a slight bumpiness with a slight strain against seat belts; uneven heating of the ground (barren, rocky and sandy ground more rapidly than grass, and much more rapidly than water) sets up rising warm air and sinking cooler air that bump a plane flying in and out of it; smooth conditions are found above the convection layer; convective currents are often strong enough to produce thunderstorms, with which severe turbulence is associated; wind blowing up the windward slope of a mountain is relatively smooth and its upward current helps carry an aircraft over the peak, while the lee side flows downward with considerable turbulence; mountain waves may extend 100 miles or more downstream from mountain crests; clear air turbulence is turbulence not associated with cumuliform clouds, including thunderstorms, at or above 15,000 feet, and at high altitude it is associated with the jet stream; a jet stream is a core of strong horizontal winds. Behind steps 1, 2, 3 and 4. This is a training page on a regional office site and carries no date.
       </info-card>
     </feature-grid>
 
-    <section-header id="apollo-11-plain" eyebrow="Retrieved 4 December 2026" title="Space Lab: Apollo 11 in plain words"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/apollo-11-story.html">Apollo 11 in plain words</a>, each opened on 2026-12-04. The Mission Report PDF was too large to open here, so its figures come only from the existing cards above. The page does not give a clock time for the landing or the first step, because no page opened this session gave one. &ldquo;About eight days&rdquo; and &ldquo;a little over three days&rdquo; are the page&rsquo;s own arithmetic from the dates and times listed here.</p>
+    <section-header id="apollo-11-plain" eyebrow="Retrieved 7 December 2026" title="Space Lab: Apollo 11 in plain words"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/apollo-11-story.html">Apollo 11 in plain words</a>, each re-opened on 2026-12-07, including the Mission Report and Apollo by the Numbers PDFs and the Moon Fact Sheet (last card). The page does not give a clock time for the landing or the first step, because no page opened this session gave one. &ldquo;About eight days&rdquo; and &ldquo;a little over three days&rdquo; are the page&rsquo;s own arithmetic from the dates and times listed here.</p>
     <feature-grid columns="3">
       <info-card title="NASA: Apollo 11" href="https://www.nasa.gov/mission/apollo-11/">
         Crew: Neil Armstrong commander, Buzz Aldrin lunar module pilot, Michael Collins command module pilot. Launch 16 July 1969 from Kennedy Space Center, landing 20 July, splashdown 24 July, a 22-hour stay on the Moon, and the lunar module named Eagle. The primary objective was a crewed lunar landing and return to Earth. Behind steps 1, 2, 4, 5 and 6.
       </info-card>
       <info-card title="Apollo Flight Journal: Day 1, part 1, Launch" href="https://www.apollojournals.org/afj/ap11fj/01launch.html">
-        Launch from Pad 39A at Complex 39, planned liftoff 9:32 a.m. Eastern Daylight (the page does not give the actual time or date; the site&rsquo;s 13:32 UTC comes from Apollo by the Numbers, cited above). Staging at 000:02:44, parking orbit insertion at 000:11:45. Behind step 2.
+        Launch from Pad 39A at Complex 39, planned liftoff 9:32 a.m. Eastern Daylight (the page does not give the actual time or date; the site&rsquo;s 13:32 UTC comes from Apollo by the Numbers, cited above). Armstrong at 000:02:44, &ldquo;Staging. The S-IC first stage has shut down and separated from the S-II second stage&rdquo;; parking orbit insertion at 000:11:45. Behind step 2.
       </info-card>
       <info-card title="Apollo Flight Journal: Day 1, part 2, Earth Orbit and Translunar Injection" href="https://www.apollojournals.org/afj/ap11fj/02earth-orbit-tli.html">
         The burn began at 002:44:16 and was planned to raise inertial velocity from 7,800 to 11,000 metres a second. The actual end time was not in the part read, so the page gives only the start and the plan. Behind step 2.
@@ -1371,7 +1377,7 @@
         The titles of the Day pages, used for the order of events from checking Eagle to the burn that headed for Earth, and for the name Columbia. Behind steps 1, 3 and 6.
       </info-card>
       <info-card title="Apollo Flight Journal: Day 9, part 2, Entry and Splashdown" href="https://www.apollojournals.org/afj/ap11fj/27day9-entry.html">
-        Splashdown at 195:18:21 by the unofficial time (the Mission Report says 195:18:35), in the Pacific south-west of Hawaii; recovery ship USS Hornet; 36,237 feet per second at blackout; Armstrong&rsquo;s debrief figure of 6.5 g for the first peak. Behind step 6.
+        Splashdown in the Pacific Ocean south-west of Hawaii (the page gives only the date, 24 July; its event table lists other times that this site does not use); recovery ship USS Hornet (named in the Mission Report); 36,237 feet per second at blackout; Armstrong&rsquo;s debrief figure of 6.5 g for the first peak. Behind step 6.
       </info-card>
       <info-card title="Apollo Lunar Surface Journal: The First Lunar Landing" href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html">
         The 1202 alarm at 102:38:26 and the &ldquo;Go on that alarm&rdquo; reply; fuel at &ldquo;five percent&rdquo; at 102:44:45; the landing about 3 miles long of the target; about 770 pounds of fuel left by later analysis; and the call at 102:45:58, &ldquo;Houston, Tranquility Base here. The Eagle has landed.&rdquo; with the reply at 102:46:06. Behind step 4.
@@ -1380,12 +1386,12 @@
         First step at about 109:24:17, the wording &ldquo;That&rsquo;s one small step for (a) man; one giant leap for mankind&rdquo; and Armstrong&rsquo;s intent to say &ldquo;for a man&rdquo;, the surface described as fine and powdery, and Aldrin reaching the surface about 109:43:47. Only the first 100,000 characters of the page were read. Behind step 5.
       </info-card>
       <info-card title="Reused from above" href="#apollo-landing">
-        Apollo by the Numbers (separation from Eagle at 100:12:00, launch at 13:32 UTC on 16 July 1969), the Apollo 11 Mission Report (landing at 102:45:40) and the NASA Moon Fact Sheet (about 384,400 km) are cited in the cards above and were not opened again for this page, so the page uses only the figures those cards already record. Behind steps 2, 3 and 4.
+        All three were opened again on 2026-12-07. Apollo by the Numbers (NASA SP-4029): undocking at 100:12:00.0. Apollo 11 Mission Report: launch &ldquo;at a Range Zero time of 13:32:00 GMT (09:32:00 a.m. EDT) on 16 July 1969&rdquo;; &ldquo;Landing on the surface occurred at 102:45:39.9&rdquo;, which the page gives as 102 hours 45 minutes 40 seconds. NASA Moon Fact Sheet: semimajor axis 0.3844 million km (about 384,400 km), perigee 0.3633. Behind steps 2, 3 and 4.
       </info-card>
     </feature-grid>
 
-    <section-header id="sky-colour" eyebrow="Retrieved 5 December 2026" title="Space Lab: Why is the sky blue, and space black?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/sky-colour.html">Why is the sky blue, and space black?</a>, each opened on 2026-12-05. The drawing is the page&rsquo;s own, not to scale. The line that with no air the Sun&rsquo;s light has nothing to scatter joins the Space Place and StarChild statements and is the page&rsquo;s own wording. SciJinks did not load, and the NOAA JetStream and NWS addresses returned 403, so none of those was read. The page does not say why the sky is lighter near the horizon, or anything about dust and pollution at sunset or about Mars.</p>
+    <section-header id="sky-colour" eyebrow="Retrieved 7 December 2026" title="Space Lab: Why is the sky blue, and space black?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/sky-colour.html">Why is the sky blue, and space black?</a>, each re-opened on 2026-12-07. The drawing is the page&rsquo;s own, not to scale. The line that with no air the Sun&rsquo;s light has nothing to scatter joins the Space Place and StarChild statements and is the page&rsquo;s own wording. SciJinks did not load, and the NOAA JetStream and NWS addresses returned 403, so none of those was read. The page does not say why the sky is lighter near the horizon, or anything about dust and pollution at sunset or about Mars.</p>
     <feature-grid columns="3">
       <info-card title="NASA Space Place: Why Is the Sky Blue?" href="https://spaceplace.nasa.gov/blue-sky/en/">
         Sunlight looks white but is made of all the colours of the rainbow; a prism splits white light into its colours; light travels in waves and blue waves are shorter than red; light travels in a straight line unless it is reflected, bent or scattered by molecules of gas in the atmosphere; sunlight reaching the atmosphere is scattered in all directions and blue is scattered more than other colours because it travels as shorter, smaller waves, which is why the sky is blue most of the time; as the Sun gets lower its light passes through more atmosphere, more blue is scattered, and reds and yellows pass straight through. Article last updated 29 August 2022. Behind steps 1, 2, 3 and 4.
@@ -1398,8 +1404,8 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="black-box" eyebrow="Retrieved 6 December 2026" title="Flight Lab: What is a plane&rsquo;s black box?"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/black-box.html">What is a plane&rsquo;s black box?</a>, each opened on 2026-12-06. The drawing is the page&rsquo;s own, not to scale, and puts both recorders side by side for simplicity; the NTSB only says they are usually in the tail section. The one-line meanings in the word box are the page&rsquo;s own wording. The FAA site refused automated access (403), and the NTSB Vehicle Recorder Division addresses tried returned &ldquo;page not found&rdquo;, so neither was read. 14 CFR 121.343 (flight data recorder) was not opened, so the page states the bright orange or yellow rule for the cockpit voice recorder only. The page gives no accident examples, and leaves out the NTSB&rsquo;s remarks on how long cockpit audio is kept and how it is released.</p>
+    <section-header id="black-box" eyebrow="Retrieved 7 December 2026" title="Flight Lab: What is a plane&rsquo;s black box?"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/black-box.html">What is a plane&rsquo;s black box?</a>, each re-opened on 2026-12-07. The drawing is the page&rsquo;s own, not to scale, and puts both recorders side by side for simplicity; the NTSB only says they are usually in the tail section. The one-line meanings in the word box are the page&rsquo;s own wording. The FAA site refused automated access (403), and the NTSB Vehicle Recorder Division addresses tried returned &ldquo;page not found&rdquo;, so neither was read. 14 CFR 121.343 (flight data recorder) was not opened, so the page states the bright orange or yellow rule for the cockpit voice recorder only. The page gives no accident examples, and leaves out the NTSB&rsquo;s remarks on how long cockpit audio is kept and how it is released.</p>
     <feature-grid columns="3">
       <info-card title="NTSB: Cockpit Voice Recorders (CVR) and Flight Data Recorders (FDR)" href="https://www.ntsb.gov/news/Pages/cvr_fdr.aspx">
         Large commercial aircraft and some smaller aircraft are required by the FAA to carry two &ldquo;black boxes&rdquo;, installed to help reconstruct events; the CVR records radio transmissions and cockpit sounds such as pilots&rsquo; voices and engine noises, with a microphone usually on the overhead panel between the pilots; sounds can show engine rpm, system failures and timing; it also records air traffic control talk and talk between pilots and crew; a committee from the NTSB, FAA, operator, manufacturers and pilots&rsquo; union listens and writes a transcript; the FDR monitors parameters such as altitude, airspeed and heading, newly built aircraft must monitor at least 88 parameters, some record more than 1,000 others (flap position, autopilot mode, smoke alarms), and the data can drive a computer-animated reconstruction; both recorders sit in the most crash-survivable part of the aircraft, usually the tail section; each has an underwater locator beacon (&ldquo;pinger&rdquo;) that starts in water, sends an acoustic signal at 37.5 kHz and can transmit from depths to 14,000 feet; recorders go to NTSB headquarters in Washington, D.C., where the data is extracted and translated; the Investigator-in-Charge uses it as one of many tools; the specifications table gives fire resistance of 1100 degC for 30 minutes and submersion to 20,000 ft. Behind steps 1 to 5. The page carries no date.
@@ -1408,7 +1414,7 @@
         Investigations do not end at the determination of a probable cause; in many cases they reveal safety issues that the NTSB addresses with safety recommendations, which can be directed to regulatory agencies, manufacturers, state and local bodies, companies and other organizations; after they are issued, NTSB staff stay in contact with recipients to track adoption and advocate for the issues. Behind step 5. The page carries no date.
       </info-card>
       <info-card title="eCFR: 14 CFR 121.359 Cockpit voice recorders" href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121/subpart-X/section-121.359">
-        Paragraph (c)(2): after 1 September 1980 each cockpit voice recorder container must be either bright orange or bright yellow, have reflective tape on the outside to help find it under water, and have an approved underwater locating device on or next to it. Behind step 4. Read on the eCFR site on 2026-12-06 as the current text.
+        Paragraph (c)(2): after 1 September 1980 each cockpit voice recorder container must be either bright orange or bright yellow, have reflective tape on the outside to help find it under water, and have an approved underwater locating device on or next to it. Behind step 4. Read on 2026-12-07 from the eCFR API text dated 3 December 2026 (the title was up to date as of that day); the container rule is in paragraph (c)(2).
       </info-card>
     </feature-grid>
 
@@ -1432,22 +1438,50 @@
       </info-card>
     </feature-grid>
 
+    <section-header id="space-stations" eyebrow="Retrieved 7 December 2026" title="Space Lab: Space stations"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/space-stations.html">Space stations</a>, opened on 2026-12-07. Britannica blocks plain downloads, so its Salyut article was read in an Internet Archive copy (2025). Mir is named on the page without dates or details, because no source we could open on 7 December gave them. The docking simulator's limits are the page's own game settings.</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: International Space Station" href="https://www.nasa.gov/international-space-station/">
+        Launched in 1998 and involving the U.S., Russia, Canada, Japan and the participating countries of ESA; November 2, 2025, marked 25 years of continuous human presence aboard the station.
+      </info-card>
+      <info-card title="NASA: Space Station Facts and Figures" href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/">
+        The space station has been continuously occupied since November 2000; the crew travels at a speed of five miles per second, orbiting Earth about every 90 minutes.
+      </info-card>
+      <info-card title="Britannica: Salyut (Internet Archive copy)" href="https://web.archive.org/web/2025/https://www.britannica.com/technology/Salyut">
+        Salyut 1, launched April 19, 1971, was the world’s first space station; it had a single docking port; after a record-breaking 23 days aboard in June 1971, the first crew died while returning to Earth when their Soyuz inadvertently lost its air.
+      </info-card>
+      <info-card title="NASA: Skylab, America’s first space station" href="https://www.nasa.gov/skylab/">
+        Skylab was America’s first space station.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="space-food" eyebrow="Retrieved 7 December 2026" title="Space Lab: What do astronauts eat?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/space-food.html">What do astronauts eat?</a>, each opened on 2026-12-07 as the current text on nasa.gov. The drawing is the page&rsquo;s own, not to scale. The bands across the packets are the page&rsquo;s own way of showing them held in place; the sources only say a meal tray lets the crew restrain packages. The meanings in the word box (freeze-dried, rehydrate, heat-stabilized, microgravity) are the page&rsquo;s own wording. The 2000 paper describes the station as it was in its first months, and its dried-food package, straw, salt and pepper and tray lines are listed under the Shuttle food system; the page says so. The page leaves out taste changes, where the station&rsquo;s water comes from, and any detail on how packages are held today, because the sources opened do not cover them.</p>
+    <feature-grid columns="3">
+      <info-card title="NASA: Space Food Systems" href="https://www.nasa.gov/space-station/space-station-research-and-technology/space-food-systems/">
+        The Space Food Systems Laboratory produces freeze-dried food and packages beverage powders, cookies, candy and other dried goods; beverage containers are sealed at the top with a one-way plastic valve so water can be injected on orbit; the Space Food Research Facility produces heat-stabilized foods in pouches, similar to military Meals-Ready-to-Eat. Behind steps 1 and 2.
+      </info-card>
+      <info-card title="NASA: Food on the International Space Station" href="https://www.nasa.gov/history/space-station-20th-food-on-iss/">
+        Crew members can choose from about 200 items for their standard menu; no dedicated refrigerators or freezers for food other than a chiller for beverages and condiments; fresh fruits and vegetables are the most difficult foods to provide, and a limited supply arrives with each visiting vehicle; Veggie lettuce was tried and declared delicious; Apollo sandwiches caused crumbs that would float away and possibly harm sensitive equipment or get in the eyes or lungs; tortillas did not create crumbs and are standard fare aboard ISS. Behind steps 1, 3 and 4.
+      </info-card>
+      <info-card title="NASA: International Space Station Food System (V. Kloeris, October 2000, PDF)" href="https://ntrs.nasa.gov/api/citations/20110000670/downloads/20110000670.pdf">
+        The Service Module includes a rehydration station for adding water to foods and some heaters; the US provides a suitcase style food warmer that plugs into an outlet; the early ISS menu was an approximate 50/50 mix of US Shuttle and Russian foods; the Shuttle rehydratable package has a septum that serves as a one way valve, and after rehydration the crew member cuts open the lid and eats with a fork or spoon; the Shuttle drink straw has a clamp used between sips to pinch off the flow of liquid in the microgravity environment; under the Shuttle food system, the meal tray permitted the crew member to restrain packages, and food accessories included liquid salt and pepper dispensed by dropper bottle. Behind steps 2, 4 and 5.
+      </info-card>
+    </feature-grid>
+
     <section-header id="shooting-stars" eyebrow="Retrieved 7 December 2026" title="Space Lab: What is a shooting star?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/shooting-stars.html">What is a shooting star?</a>, each opened on 2026-12-07 as the current text on nasa.gov. The drawing is the page&rsquo;s own, not to scale. The meanings in the word box, including the short description of a comet, are the page&rsquo;s own wording. The line that a meteor shower night has &ldquo;many more&rdquo; meteors than usual, and the remark that a dark place is the better choice, are the page&rsquo;s own plain-words reading of the sources. The page uses no meteor speeds or hourly counts; the Perseids page lists two different hourly figures, and the page leaves both out.</p>
+    <p class="lab-intro">Sources for <a href="../space-lab/shooting-stars.html">What is a shooting star?</a>, each opened on 2026-12-07 as the current text on nasa.gov. The drawing is the page&rsquo;s own, not to scale. The meanings in the word box, including the short description of a comet, are the page&rsquo;s own wording. The page uses no meteor speeds or hourly counts.</p>
     <feature-grid columns="3">
       <info-card title="NASA Science: Meteors and Meteorites: Facts" href="https://science.nasa.gov/solar-system/meteors-meteorites/facts/">
         Meteoroids are space rocks ranging from dust grains to small asteroids, a term that applies only while they are still in space; when they enter Earth&rsquo;s atmosphere at high speed and burn up they are called meteors, also &ldquo;shooting stars&rdquo;; a meteoroid that survives and hits the ground is a meteorite, typically between the size of a pebble and a fist; several meteors per hour can usually be seen on any clear night; showers occur as Earth passes through the trail of dusty debris left by a comet; most comet debris is between a grain of sand and a pea in size; the Perseids peak around August 12 every year and every Perseid is a tiny piece of comet Swift-Tuttle. Behind steps 1 to 4.
       </info-card>
       <info-card title="NASA Space Place: What Is a Meteor Shower?" href="https://spaceplace.nasa.gov/meteor-shower/en/">
-        As the rock falls the drag of the air makes it extremely hot, and the bright streak is not the rock but the glowing hot air; as a comet nears the Sun some of its icy surface boils off, strewing dust and rock along its path, and several times a year Earth&rsquo;s orbit crosses a comet&rsquo;s orbit; the meteoroids are almost always small enough to burn up quickly; no telescope or binoculars needed, lie down in your own back yard; relax your eyes and do not look at one spot; be patient, you might see a meteor every few minutes or not that often; the show depends on the shower, the time, the sky conditions and the phase of the Moon, and a full or near full Moon may mean few meteors. Behind steps 1, 3, 4 and 5.
-      </info-card>
-      <info-card title="NASA Science: Perseids Meteor Shower" href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">
-        The fast facts list the rate as &ldquo;Observed Under Dark Skies&rdquo;. Behind step 5. The page&rsquo;s numbers are not used.
+        As the rock falls the drag of the air makes it extremely hot, and the bright streak is not the rock but the glowing hot air; as a comet nears the Sun some of its icy surface boils off, strewing dust and rock along its path, and several times a year Earth&rsquo;s orbit crosses a comet&rsquo;s orbit; the meteoroids are almost always small enough to burn up quickly; no telescope or binoculars needed, lie down in your own back yard; relax your eyes and do not look at one spot; be patient, you might see a meteor every few minutes or not that often; the show depends on the shower, the time, the sky conditions and the phase of the Moon, and if the moon is full or near full, you may not see many meteors. Behind steps 1, 3, 4 and 5.
       </info-card>
     </feature-grid>
 
     <section-header id="northern-lights" eyebrow="Retrieved 7 December 2026" title="Space Lab: What are the northern lights?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/northern-lights.html">What are the northern lights?</a>, each opened on 2026-12-07 as the current text on nasa.gov and noaa.gov. The drawing is the page&rsquo;s own, not to scale. The meanings in the word box (solar wind, solar storm, magnetic field) are the page&rsquo;s own wording. The line that this is why the lights gather near the poles, and the remark that the two kinds of lights are the same thing, are the page&rsquo;s own plain-words reading of the sources. The page leaves out the other NOAA detail on proton aurora, the Kp numbers and the lights&rsquo; shapes.</p>
+    <p class="lab-intro">Sources for <a href="../space-lab/northern-lights.html">What are the northern lights?</a>, each opened on 2026-12-07 as the current text on nasa.gov and noaa.gov. The drawing is the page&rsquo;s own, not to scale. The meanings in the word box (solar wind, solar storm, magnetic field) are the page&rsquo;s own wording. The page leaves out the other NOAA detail on proton aurora, the Kp numbers and the lights&rsquo; shapes.</p>
     <feature-grid columns="3">
       <info-card title="NASA Space Place: What Is an Aurora?" href="https://spaceplace.nasa.gov/aurora/en/">
         Near the North Pole an aurora is called aurora borealis or northern lights, near the South Pole aurora australis or southern lights; the Sun sends energy and small particles and Earth&rsquo;s magnetic field shields us from most of them; there is a constant streaming solar wind and also solar storms; in a coronal mass ejection the Sun burps out a huge bubble of electrified gas that can travel through space at high speeds; some energy and particles become trapped in Earth&rsquo;s magnetic field, gain energy, and travel down field lines near the North and South Poles into the atmosphere; oxygen gives off green and red light, nitrogen glows blue and purple. Behind steps 1 to 4.
@@ -1461,7 +1495,7 @@
     </feature-grid>
 
     <section-header id="landing-in-fog" eyebrow="Retrieved 7 December 2026" title="Flight Lab: How can a plane land in fog?"></section-header>
-    <p class="lab-intro">Sources for <a href="../flight-lab/landing-in-fog.html">How can a plane land in fog?</a>, each opened on 2026-12-07 as the current text on faa.gov. The drawing is the page&rsquo;s own, not to scale; the slope is drawn far steeper than the real one. The meanings in the word box, the line that the pilot&rsquo;s job is to keep the needle near the middle, and the plain-words reading that a plane can only use the lower limits when airport, plane and crew are all approved, are the page&rsquo;s own wording. The page leaves out the other parts of the system (marker beacons, distance equipment), signal ranges and frequencies, the special-approval 150 foot case, runway visual range, and what happens when a guide fails.</p>
+    <p class="lab-intro">Sources for <a href="../flight-lab/landing-in-fog.html">How can a plane land in fog?</a>, each opened on 2026-12-07 as the current text on faa.gov. The drawing is the page&rsquo;s own, not to scale; the slope is drawn far steeper than the real one. The meanings in the word box, and the plain-words reading that a plane can only use the lower limits when airport, plane and crew are all approved, are the page&rsquo;s own wording. The page leaves out the other parts of the system (marker beacons, distance equipment), signal ranges and frequencies, the special-approval 150 foot case, runway visual range, and what happens when a guide fails.</p>
     <feature-grid columns="3">
       <info-card title="FAA: Aeronautical Information Manual, 1-1-9 Instrument Landing System (ILS)" href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html">
         The ILS is designed to provide an approach path for exact alignment and descent of an aircraft on final approach to a runway; guidance information is the localizer and glide slope; localizer signals provide course guidance to the runway centerline and are transmitted at the far end of the runway; the glide slope signal provides descent information, and its glide path projection angle is normally adjusted to 3 degrees above horizontal; the lowest authorized minimums list Category I with a decision height of 200 feet and Category II with 100 feet, Category IIIa as no decision height or one below 100 feet, IIIb as none or below 50 feet and IIIc as none, with special authorization and equipment required for Categories II and III. Behind steps 1 to 3 and 5.
@@ -1480,8 +1514,22 @@
       </info-card>
     </feature-grid>
 
-    <section-header id="seasons" eyebrow="Retrieved 6 December 2026" title="Space Lab: Why do we have seasons?"></section-header>
-    <p class="lab-intro">Sources for <a href="../space-lab/seasons.html">Why do we have seasons?</a>, each opened on 2026-12-06. The drawing is the page&rsquo;s own, not to scale; it shows the tilt at about 23.5 degrees, and draws the path as an oval to show it from a little above. The one-line meanings in the word box are the page&rsquo;s own wording. The NWS Flagstaff page has its own mix-up of winter and summer solstice in one sentence, so the page takes no solstice dates from it. NASA Science addresses for a solstice page, and two NOAA addresses tried, returned &ldquo;not found&rdquo; or 403, so they were not read. The page gives no dates for the solstices and equinoxes, nothing about the other planets, and nothing about the seasons near the equator or the poles.</p>
+    <section-header id="find-the-way" eyebrow="Retrieved 7 December 2026" title="Flight Lab: How do pilots find their way?"></section-header>
+    <p class="lab-intro">Sources for <a href="../flight-lab/find-the-way.html">How do pilots find their way?</a>, each opened on 2026-12-07 as the current text on faa.gov (the handbook as a PDF read with pypdf, the manual as web pages). The drawing is the page&rsquo;s own, not to scale. The meanings in the word box, the plain readings &ldquo;flown by sight&rdquo; (for the handbook&rsquo;s visual flight rules), &ldquo;the range grows with height&rdquo; and &ldquo;travel in straight lines&rdquo; (for line-of-sight), &ldquo;position in all three directions, up and down too&rdquo; (for a three-dimensional position), &ldquo;directions to fly&rdquo; (for radar vectors) and &ldquo;point it a little to the left&rdquo; (the handbook says a number of degrees) are the page&rsquo;s own wording. The page leaves out the radio beacon (NDB) and distance equipment, VOR classes and frequencies, GPS accuracy checks and satellite-failure warnings, charts, fuel sums, the magnetic compass, and the flight plan form.</p>
+    <feature-grid columns="3">
+      <info-card title="FAA: Pilot&rsquo;s Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Chapter 16, Navigation" href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/phak/18_phak_ch16.pdf">
+        The chapter&rsquo;s methods are pilotage, navigating by reference to landmarks or checkpoints, dead reckoning, and radio navigation; the checkpoints should be prominent features readily identified, such as roads, rivers, railroad tracks, lakes and power lines; never place complete reliance on any single checkpoint, and if one is missed look for the next while maintaining the heading; heading is the direction in which the nose of the aircraft points; dead reckoning is navigation solely by means of computations based on time, airspeed, distance and direction, whose products adjusted by wind are heading and groundspeed, the heading taking the aircraft along the intended path and the groundspeed establishing the time to arrive at each checkpoint and the destination; an aircraft flying eastward at an airspeed of 120 knots with the air moving eastward at 20 knots has a groundspeed of 140, and with the air moving westward at 20 knots a groundspeed of 100; a knot is 1 nautical mile per hour, and the conversion factor to mph is 1.15; if the wind is from the left the correction is made by pointing the aircraft to the left a certain number of degrees; the VOR is a VHF radio transmitting ground station that projects straight line courses (radials) from the station in all directions, like spokes from the hub of a wheel; VHF signals are subject to line-of-sight restrictions so range varies in direct proportion to the altitude of the receiving equipment, and at 1,000 feet above ground level the reception range is about 40 to 45 miles; the course deviation needle moves to the right or left if the aircraft is flown or drifting away from the radial set in the course selector; the GPS is a satellite-based radio navigation system developed and operated by the U.S. Department of Defense, it broadcasts a signal used by receivers to determine precise position anywhere in the world, and the satellites broadcast ranging signals allowing users to estimate their position in a passive, listen-only mode; a minimum of four satellites is necessary to establish an accurate three-dimensional position; VFR pilots should never rely solely on one system of navigation, and GPS navigation must be integrated with other forms of electronic navigation, as well as pilotage and dead reckoning; filing a flight plan is not required by regulations, but it is a good operating practice since the information can be used in search and rescue in the event of an emergency; for a lost pilot, if a town or city cannot be seen the first thing to do is climb, since an increase in altitude increases radio and navigation reception range and also increases radar coverage; communicate with any available facility, and if contact is made with a controller, radar vectors may be offered, and the controller can give vectors to a suitable landing site. Behind steps 1 to 5.
+      </info-card>
+      <info-card title="FAA: Aeronautical Information Manual, 1-1-3 VHF Omni-directional Range (VOR)" href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html">
+        VORs operate within the 108.0 to 117.95 MHz band, are subject to line-of-sight restrictions, and the range varies proportionally to the altitude of the receiving equipment; as flight procedures and route structure based on VORs are gradually being replaced with performance-based navigation procedures, which are primarily enabled by GPS and its augmentation systems (collectively GNSS), the FAA is removing selected VORs from service, and is retaining a limited network of VORs, called the VOR MON, to provide a basic conventional navigation service for operators to use if GNSS becomes unavailable. Behind steps 3 and 4.
+      </info-card>
+      <info-card title="FAA: Aeronautical Information Manual, 1-1-17 Global Positioning System (GPS)" href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html">
+        The GPS is a space-based radio navigation system used to determine precise position anywhere in the world; a minimum of four satellites is necessary for receivers to establish an accurate three-dimensional position; the Department of Defense is responsible for operating the GPS satellite constellation; VFR pilots should integrate GPS navigation with electronic navigation as well as pilotage and dead reckoning. Behind step 4.
+      </info-card>
+    </feature-grid>
+
+    <section-header id="seasons" eyebrow="Retrieved 7 December 2026" title="Space Lab: Why do we have seasons?"></section-header>
+    <p class="lab-intro">Sources for <a href="../space-lab/seasons.html">Why do we have seasons?</a>, each re-opened on 2026-12-07. The page says &ldquo;torch&rdquo; where the NWS page says &ldquo;flashlight&rdquo;. The drawing is the page&rsquo;s own, not to scale; it shows the tilt at about 23.5 degrees, and draws the path as an oval to show it from a little above. The one-line meanings in the word box are the page&rsquo;s own wording. The NWS Flagstaff page has its own mix-up of winter and summer solstice in one sentence, so the page takes no solstice dates from it. NASA Science addresses for a solstice page, and two NOAA addresses tried, returned &ldquo;not found&rdquo; or 403, so they were not read. The page gives no dates for the solstices and equinoxes, nothing about the other planets, and nothing about the seasons near the equator or the poles.</p>
     <feature-grid columns="3">
       <info-card title="NASA Space Place: What Causes the Seasons?" href="https://spaceplace.nasa.gov/seasons/en/">
         Earth&rsquo;s tilted axis causes the seasons; many people think Earth is closer to the Sun in summer, which is incorrect; Earth&rsquo;s orbit is a bit lop-sided, with perihelion 91,400,000 miles and aphelion 94,500,000 miles, and aphelion is in July and perihelion in January, so the distance is not the cause of the seasons; Earth&rsquo;s axis is an imaginary pole through the centre of Earth from top to bottom, and Earth turns once around it each day, giving day and night; as Earth orbits the Sun its tilted axis always points in the same direction; the poles are on opposite ends of Earth, so they have opposite timing for the seasons. Article last updated 29 July 2025. Behind steps 1, 2 and 4.
@@ -1496,7 +1544,7 @@
         Solstices happen twice a year, at the points in Earth&rsquo;s orbit where the tilt is most pronounced; these days are the longest in the summer hemisphere and the shortest in the winter hemisphere. Published 20 June 2023. Behind step 5.
       </info-card>
       <info-card title="NWS Flagstaff: Why Do We Have The Seasons?" href="https://www.weather.gov/fgz/Seasons">
-        Earth&rsquo;s spin axis is tilted with respect to its orbital plane, which causes the seasons; when the axis points toward the Sun it is summer for that hemisphere, and when it points away winter can be expected; a torch shone straight onto paper lights a small circle, and on a tilted sheet the same light spreads over more paper, so less light falls on each square centimetre; the Sun is higher where the axis points toward it; solstice is Latin for &ldquo;the sun stands&rdquo; and equinox is Latin for &ldquo;equal night&rdquo;. The page carries no date. Behind steps 3 and 5.
+        Earth&rsquo;s spin axis is tilted with respect to its orbital plane, which causes the seasons; when the axis points toward the Sun it is summer for that hemisphere, and when it points away winter can be expected; a flashlight shone straight onto paper lights a circle, and on a tilted sheet the same light spreads over more paper, so less light falls on each square centimetre; the Sun is higher where the axis points toward it; solstice is Latin for &ldquo;the sun stands&rdquo; and equinox is Latin for &ldquo;equal night&rdquo;. The page carries no date. Behind steps 3 and 5.
       </info-card>
     </feature-grid>
 

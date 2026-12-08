@@ -16,6 +16,10 @@ class SimulationContainer extends HTMLElement {
         .sim-title { font-family: "Space Grotesk", sans-serif; margin: 0 0 0.4rem; }
         .sim-status { font-size: 1rem; font-weight: 600; }
         .sim-panel p { margin: 0.6rem 0 0; font-size: 1rem; }
+        /* Shadow DOM: the page-wide :focus-visible rule in style.css stops at
+           the shadow edge, so every simulator needs its own. A simulator that
+           draws a different ring (widget-kit does) sets it later and wins. */
+        button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent, #5eead4); outline-offset: 3px; }
       </style>
       <div part="panel" class="sim-panel">
         <div class="sim-status">Loading…</div>

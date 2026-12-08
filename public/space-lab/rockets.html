@@ -53,7 +53,7 @@
 
       <div class="pad-lab">
         <div class="stage pad-stage">
-          <canvas id="launch-canvas"></canvas>
+          <canvas id="launch-canvas" role="img" aria-label="Side view of a rocket flying from the launch pad towards orbit above the curve of the Earth."></canvas>
           <div class="pad-hud">
             <lab-readout data-out="ft" label="T+" unit="s" decimals="0"></lab-readout>
             <lab-readout data-out="falt" label="Altitude" unit="km" decimals="1"></lab-readout>
@@ -76,7 +76,8 @@
               <button class="ctrl" type="button" data-preset="atlas">Atlas V</button>
             </div>
             <p class="engine-note">
-              Real stage masses and real engines. This bench only models two stages, so the
+              Each preset borrows engines from a real rocket; its stage masses are rounded teaching
+              values. This bench only models two stages, so the
               Saturn V preset is its S-IC and S-II — the pair that did the work of reaching
               orbit. The S-IVB that pushed Apollo on to the Moon is not here.
             </p>
@@ -121,7 +122,7 @@
               <dt>Push vs weight (TWR)</dt>
               <dd>The engines' push divided by the rocket's weight. It has to be above 1 or the rocket stays on the pad.</dd>
               <dt>&Delta;v (delta-v)</dt>
-              <dd>The total speed change the rocket can make. Low orbit needs about 9.4 km/s.</dd>
+              <dd>The total speed change the rocket can make. In this model, low orbit takes about 9.4 km/s.</dd>
               <dt>Isp (shown in the engine notes)</dt>
               <dd>How much push you get from each bit of fuel. A higher number means a more efficient engine.</dd>
             </dl>
@@ -207,10 +208,10 @@
         </p>
 
         <p class="note">
-          Roughly 7.8 km/s of that is the orbit itself. The rest — about 1.5 to 2 km/s on a real
-          launch, and the simulation above reports its own figure every flight — is lost to
+          Roughly 7.8 km/s of that is the orbit itself (ESA gives about 7.8 km/s for low Earth orbit).
+          The rest, and the simulation above reports its own figure every flight, is lost to
           gravity while the vehicle is still climbing, and to dragging a fuselage through thick
-          air on the way out. Add them up and low orbit costs somewhere near 9.4 km/s of ideal
+          air on the way out. In this model low orbit costs somewhere near 9.4 km/s of ideal
           delta-v. That number is the whole design brief.
         </p>
 
@@ -246,17 +247,13 @@
 
       <div class="exhibit-body reveal">
         <p class="note">
-          For decades none of that hardware came back. Every stage burned up, fell into the
-          ocean, or was written off after one flight. That changed in December 2015, when SpaceX
-          landed a Falcon 9 first stage on solid ground after it had already delivered its
-          payload toward orbit.
+          Most rocket stages were thrown away after one flight. SpaceX changed that with the
+          Falcon 9, whose first stage can fly again after it lands.
         </p>
 
         <p class="note">
-          That particular booster never flew again, as it happens — it was retired and put on
-          display outside SpaceX's headquarters in Hawthorne. The first actual reflight came in
-          March 2017, using a different booster recovered from a mission the year before. That
-          is the moment reusability stopped being a demonstration.
+          The first re-flight of an orbital-class rocket came in March 2017, with a Falcon 9
+          booster that had first flown in April 2016 on a Dragon cargo mission for NASA.
         </p>
 
         <callout-box type="did-you-know">

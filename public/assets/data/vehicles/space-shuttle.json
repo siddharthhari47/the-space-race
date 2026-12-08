@@ -11,7 +11,7 @@
       "unit": "m",
       "note": "184 ft for the whole Shuttle with its tank and boosters. The orbiter alone is 122 ft (37 m).",
       "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "retrieved": "2026-12-07",
       "plain": "From nose to tail of the whole stack."
     },
     {
@@ -20,7 +20,7 @@
       "unit": "m",
       "note": "78 ft.",
       "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "retrieved": "2026-12-07",
       "plain": "The orbiter is the winged part that carried the crew. This is how wide its wings are."
     },
     {
@@ -29,7 +29,7 @@
       "unit": "kg",
       "note": "About. NASA gives 4.5 million pounds, and says it varied with the payload and the supplies on board.",
       "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "retrieved": "2026-12-07",
       "plain": "How much the whole stack weighed on the pad."
     },
     {
@@ -38,7 +38,7 @@
       "unit": "km",
       "note": "NASA's table gives 115 to 386 statute miles. A later paragraph on the same page gives the design range as 115 to 400 miles (about 643 km at the top).",
       "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "retrieved": "2026-12-07",
       "plain": "How high above the ground it flew. This is low Earth orbit (LEO), just above the air, a few hundred km up."
     },
     {
@@ -47,16 +47,16 @@
       "unit": "km/h",
       "note": "NASA gives 17,321 mph.",
       "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "retrieved": "2026-12-07",
       "plain": "How fast it moved as it went round the Earth."
     },
     {
       "label": "Flights",
       "value": "135",
       "unit": "flights",
-      "note": "The first orbital flight, STS-1, was in 1981. STS-135 in July 2011 was the last.",
-      "source": "nasa-shuttle",
-      "retrieved": "2026-12-01",
+      "note": "NASA counts 135 missions, from the first launch (STS-1) on 12 April 1981 to the landing of STS-135, the last, on 21 July 2011.",
+      "source": "nasa-shuttle-overview",
+      "retrieved": "2026-12-07",
       "plain": "How many times it flew."
     }
   ],
@@ -82,6 +82,12 @@
       "id": "nasa-shuttle",
       "title": "The Space Shuttle",
       "url": "https://www.nasa.gov/reference/the-space-shuttle/",
+      "publisher": "NASA"
+    },
+    {
+      "id": "nasa-shuttle-overview",
+      "title": "Space Shuttle",
+      "url": "https://www.nasa.gov/space-shuttle/",
       "publisher": "NASA"
     }
   ]

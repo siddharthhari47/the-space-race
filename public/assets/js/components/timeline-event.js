@@ -61,11 +61,13 @@ class TimelineEvent extends HTMLElement {
 
     const date = data?.date ?? this.getAttribute("date") ?? "";
     const title = data?.title ?? this.getAttribute("title") ?? "";
+    // 3 under an h2 section; level="2" when the cards sit straight under the h1.
+    const level = this.getAttribute("level") === "2" ? 2 : 3;
     const description = data?.blurb ?? this.innerHTML.trim();
 
     const body = `
       ${date ? `<span class="timeline-date">${date}</span>` : ""}
-      <h4>${title}</h4>
+      <h${level}>${title}</h${level}>
       ${description ? `<p>${description}</p>` : ""}
     `;
 
